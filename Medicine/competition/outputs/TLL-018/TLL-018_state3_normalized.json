@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "asset": "TLL-018",
+    "asset_name_cn": "吉诺昔替尼",
+    "version": "1.5.0",
+    "updated": "2026-01-28",
+    "state": "STATE 3 Normalized"
+  },
+  "target_asset": {
+    "drug_name": "TLL-018",
+    "inn_name": "ginoxitinib",
+    "name_cn": "吉诺昔替尼",
+    "company": "高光制药",
+    "target": "JAK1/TYK2",
+    "mechanism": "JAK1/TYK2 双靶点抑制剂",
+    "indications": [
+      {
+        "name": "RA",
+        "name_cn": "类风湿关节炎",
+        "phase": "P2",
+        "status": "completed"
+      },
+      {
+        "name": "CSU",
+        "name_cn": "慢性自发性荨麻疹",
+        "phase": "P3",
+        "status": "completed"
+      }
+    ],
+    "dosing": {
+      "RA": "10-30mg BID",
+      "CSU": "10mg BID"
+    },
+    "efficacy": {
+      "RA": {
+        "ACR50_12w_30mg": { "value": 72.0, "unit": "%", "source": "卖方材料", "confidence": "low" },
+        "ACR50_12w_20mg": { "value": 65.4, "unit": "%", "source": "卖方材料", "confidence": "low" },
+        "ACR50_12w_10mg": { "value": 48.0, "unit": "%", "source": "卖方材料", "confidence": "low" },
+        "ACR70_12w": { "value": null, "note": "卖方未提供", "red_flag": true }
+      },
+      "CSU": {
+        "UAS7_change_12w": { "value": -24.8, "unit": "points", "source": "卖方材料", "confidence": "low" },
+        "UAS7_zero_12w": { "value": null, "note": "卖方未提供", "red_flag": true }
+      }
+    },
+    "safety": {
+      "SAE_rate": { "value": 1.3, "unit": "%", "source": "卖方材料", "confidence": "low" },
+      "discontinuation_AE": { "value": 0, "unit": "%", "source": "卖方材料", "confidence": "low" },
+      "VTE_rate": { "value": null, "note": "卖方未提供", "red_flag": true },
+      "infection_rate": { "value": null, "note": "卖方未提供", "red_flag": true }
+    }
+  },
+  "indications": {
+    "RA": {
+      "competitors": [
+        {
+          "drug_name": "upadacitinib",
+          "inn_name": "upadacitinib",
+          "name_cn": "乌帕替尼",
+          "brand_name": "Rinvoq",
+          "company": "AbbVie",
+          "target": "JAK1",
+          "phase": "Approved",
+          "dosing": "15mg QD",
+          "efficacy": {
+            "ACR50_12w": { "value": 52, "unit": "%", "source": "SELECT-EARLY", "pmid": "32638504", "confidence": "high" },
+            "ACR70_12w": { "value": 33, "unit": "%", "source": "SELECT-EARLY", "pmid": "32638504", "confidence": "high" }
+          }
+        },
+        {
+          "drug_name": "upadacitinib_30mg",
+          "inn_name": "upadacitinib",
+          "name_cn": "乌帕替尼",
+          "brand_name": "Rinvoq",
+          "company": "AbbVie",
+          "target": "JAK1",
+          "phase": "Approved",
+          "dosing": "30mg QD",
+          "efficacy": {
+            "ACR50_12w": { "value": 56, "unit": "%", "source": "SELECT-EARLY", "pmid": "32638504", "confidence": "high" },
+            "ACR70_12w": { "value": 37, "unit": "%", "source": "SELECT-EARLY", "pmid": "32638504", "confidence": "high" }
+          }
+        },
+        {
+          "drug_name": "tofacitinib",
+          "inn_name": "tofacitinib",
+          "name_cn": "托法替布",
+          "brand_name": "Xeljanz",
+          "company": "Pfizer",
+          "target": "JAK1/JAK3",
+          "phase": "Approved",
+          "dosing": "5mg BID",
+          "efficacy": {
+            "ACR50_6m": { "value": 46, "unit": "%", "source": "ORAL Strategy", "pmid": "28629665", "confidence": "high" },
+            "ACR70_12w": { "value": 22, "unit": "%", "source": "ORAL系列", "pmid": "28629665", "confidence": "high" }
+          }
+        },
+        {
+          "drug_name": "baricitinib",
+          "inn_name": "baricitinib",
+          "name_cn": "巴瑞替尼",
+          "brand_name": "Olumiant",
+          "company": "Eli Lilly",
+          "target": "JAK1/JAK2",
+          "phase": "Approved",
+          "dosing": "4mg QD",
+          "efficacy": {
+            "ACR50_12w": { "value": 42, "unit": "%", "source": "PERFECTRA", "pmid": "38816210", "confidence": "high" },
+            "ACR70_12w": { "value": 19, "unit": "%", "source": "RA-BEAM", "pmid": "27013170", "confidence": "high" }
+          }
+        },
+        {
+          "drug_name": "adalimumab",
+          "inn_name": "adalimumab",
+          "name_cn": "阿达木单抗",
+          "brand_name": "Humira",
+          "company": "AbbVie",
+          "target": "TNF-α",
+          "phase": "Approved",
+          "dosing": "40mg Q2W SC",
+          "efficacy": {
+            "ACR50_1y": { "value": 62, "unit": "%", "source": "PREMIER", "pmid": "16385520", "confidence": "high", "note": "+MTX" },
+            "ACR70_1y": { "value": 34, "unit": "%", "source": "PREMIER", "pmid": "16385520", "confidence": "high" }
+          }
+        },
+        {
+          "drug_name": "tocilizumab",
+          "inn_name": "tocilizumab",
+          "name_cn": "托珠单抗",
+          "brand_name": "Actemra",
+          "company": "Roche",
+          "target": "IL-6R",
+          "phase": "Approved",
+          "dosing": "162mg QW SC",
+          "efficacy": {
+            "ACR50_24w": { "value": 40, "unit": "%", "source": "BREVACTA", "pmid": "24942540", "confidence": "high" }
+          }
+        }
+      ]
+    },
+    "CSU": {
+      "competitors": [
+        {
+          "drug_name": "remibrutinib",
+          "inn_name": "remibrutinib",
+          "name_cn": "瑞米布替尼",
+          "brand_name": "Riemser",
+          "company": "Novartis",
+          "target": "BTK",
+          "phase": "Approved",
+          "dosing": "25mg BID",
+          "efficacy": {
+            "UAS7_change_12w": { "value": -20.0, "unit": "points", "source": "REMIX-1", "pmid": "40043237", "confidence": "high" },
+            "UAS7_zero_12w": { "value": 31.1, "unit": "%", "source": "REMIX-1", "pmid": "40043237", "confidence": "high" },
+            "UAS7_lte6_12w": { "value": 49.8, "unit": "%", "source": "REMIX-1", "pmid": "40043237", "confidence": "high" }
+          }
+        },
+        {
+          "drug_name": "barzolvolimab",
+          "inn_name": "barzolvolimab",
+          "name_cn": "barzolvolimab",
+          "company": "Celldex",
+          "target": "c-Kit",
+          "phase": "P3",
+          "dosing": "150mg Q4W SC",
+          "efficacy": {
+            "UAS7_change_12w": { "value": -23.4, "unit": "points", "source": "卖方材料", "confidence": "low" },
+            "UAS7_zero_12w": { "value": 41, "unit": "%", "source": "EAACI 2025", "confidence": "medium" }
+          }
+        },
+        {
+          "drug_name": "omalizumab",
+          "inn_name": "omalizumab",
+          "name_cn": "奥马珠单抗",
+          "brand_name": "Xolair",
+          "company": "Novartis/Roche",
+          "target": "IgE",
+          "phase": "Approved",
+          "dosing": "300mg Q4W SC",
+          "efficacy": {
+            "UAS7_change_12w": { "value": -20.75, "unit": "points", "source": "标签", "confidence": "high" },
+            "UAS7_zero_12w": { "value": 20, "unit": "%", "source": "ASTERIA系列", "confidence": "high" }
+          }
+        },
+        {
+          "drug_name": "dupilumab",
+          "inn_name": "dupilumab",
+          "name_cn": "度普利尤单抗",
+          "brand_name": "Dupixent",
+          "company": "Sanofi/Regeneron",
+          "target": "IL-4Rα",
+          "phase": "P3",
+          "dosing": "300mg Q2W SC",
+          "efficacy": {
+            "UAS7_diff_vs_pbo": { "value": -8.5, "unit": "points", "source": "CUPID Study A", "pmid": "38431226", "confidence": "high" }
+          }
+        },
+        {
+          "drug_name": "ligelizumab",
+          "inn_name": "ligelizumab",
+          "name_cn": "ligelizumab",
+          "company": "Novartis",
+          "target": "IgE",
+          "phase": "P3",
+          "dosing": "120mg Q4W SC",
+          "efficacy": {
+            "UAS7_lte6_12w": { "value": 57.5, "unit": "%", "source": "Allergy", "confidence": "high" }
+          }
+        }
+      ]
+    }
+  }
+}
