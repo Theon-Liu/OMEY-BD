@@ -47,7 +47,52 @@
       "WebFetch(domain:pmc.ncbi.nlm.nih.gov)",
       "WebFetch(domain:www.nejm.org)",
       "WebFetch(domain:acrjournals.onlinelibrary.wiley.com)",
-      "WebFetch(domain:ir.celldex.com)"
+      "WebFetch(domain:ir.celldex.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Skill(*)",
+      "Bash(npx:*)",
+      "Bash(npm search:*)",
+      "Bash(npm view:*)",
+      "Bash(uvx mcp-server-sqlite:*)",
+      "Bash(uv tool run:*)",
+      "Bash(echo:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/Theon/Documents/CladueProject/Medicine/competition/.claude/hooks/scripts/load_knowledge_vault.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/Theon/Documents/CladueProject/Medicine/competition/.claude/hooks/scripts/validate_output.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "检查当前任务是否完成。如果是管线评估任务，检查是否完成了当前 STATE 的所有步骤。如果任务未完成，返回 {\"ok\": false, \"reason\": \"说明未完成的内容和下一步操作\"}。如果已完成，返回 {\"ok\": true}。",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
