@@ -1,5 +1,5 @@
 # Pipeline Evaluation Factory
-# 管线评估工厂 v1.0
+# 管线评估工厂 v2.0
 
 ## 工厂定义
 
@@ -7,7 +7,15 @@
 
 ---
 
-## STATE 1: 需求收集
+## 状态机流程 (4 步)
+
+```
+STATE 1: Calibrate → STATE 2: Harvest → STATE 3: Benchmark → STATE 4: Output
+```
+
+---
+
+## STATE 1: Calibrate（校准）
 
 ### 必填输入
 ```yaml
@@ -20,106 +28,58 @@ pipeline:
 
 evaluation:
   purpose: ""        # 评估用途（投委会/初筛/深度DD）
-  region: ""         # 区域（中国/全球/特定市场）
-
-materials:
-  - type: ""         # 材料类型（PPT/PDF/公告）
-    source: ""       # 来源
+  region: ""         # 区域（中国/全球）
 ```
 
+### 执行内容
+1. 范围锁定
+2. 指南基准查询
+3. 竞品天花板计算
+4. 卖方回避分析
+5. 生成数据收集清单
+
 ### 输出
-- 确认理解的任务范围
-- 识别信息缺口
-- 提出澄清问题
+- 数据收集清单
+- 卖方追问清单
 
 ---
 
-## STATE 2: 生产执行
+## STATE 2: Harvest（收集）
 
-### 2.1 竞争格局扫描
-```yaml
-数据源:
-  - ClinicalTrials.gov: Phase 2/3 全量扫描
-  - PubMed: 近3年文献
-  - 公司公告: 竞品进展
-
-输出:
-  - 全赛道管线列表
-  - 机制分类
-  - 时间线对比
-  - First mover 验证
-```
-
-### 2.2 Sponsor 尽调
-```yaml
-检查项:
-  - 融资历史
-  - BD 历史
-  - 监管记录
-  - 核心团队
-
-风险标记:
-  - 单资产公司
-  - 无 out-license 经验
-  - 频繁转型
-```
-
-### 2.3 临床数据验证
-```yaml
-原则:
-  - 不信卖方 PPT
-  - 必须公开数据 double check
-
-权重:
-  RCT + Registry: 高
-  同行评审论文: 中高
-  Poster: 低
-  卖方 Deck: 最低
-```
+### 执行内容
+1. Excel 逐条核对（如有）
+2. PubMed 外部验证
+3. 数据标准化
 
 ### 输出
-- 竞争格局报告
-- Sponsor DD 报告
-- 临床数据验证报告
+- `{asset}_state2_data.json`
+- `{asset}_state2_data.md`
 
 ---
 
-## STATE 3: 质量门禁（红队审稿）
+## STATE 3: Benchmark（对标）
 
-### 审查维度
-1. **数据完整性**: 是否有遗漏的关键竞品？
-2. **逻辑一致性**: 结论是否有数据支撑？
-3. **风险识别**: 是否遗漏重大风险？
-4. **买方视角**: 是否过于乐观？
-
-### 门禁条件
-```yaml
-block_if:
-  - no_external_validation: true
-  - no_competition_scan: true
-  - no_sponsor_dd: true
-  - unresolved_red_flags: true
-```
+### 执行内容
+1. 疗效对标表
+2. 安全性对标表
+3. 竞争定位矩阵
+4. SWOT 分析
 
 ### 输出
-- 审稿意见
-- 修订建议
-- 通过/不通过决定
+- `{asset}_state3_benchmark.md`
 
 ---
 
-## STATE 4: 模板升级与资产沉淀
+## STATE 4: Output（输出）
 
-### 沉淀内容
-1. **新增规则**: 本次发现的行业 know-how
-2. **案例归档**: 项目复盘到 cases/
-3. **数据更新**: 管线快照到 datasets/
-4. **模板优化**: 改进输出模板
+### 执行内容
+1. 生成 IC 报告
+2. QA 检查
+3. 生成追问清单
 
 ### 输出
-- 更新的规则文件
-- 归档的案例文件
-- 升级的模板版本
+- `ic_report_{asset}_{date}.md`
+- `qa_signoff_{asset}_{date}.md`
 
 ---
 
@@ -136,4 +96,4 @@ block_if:
 评估用途: 投委会
 ```
 
-系统将按 STATE 1 → 2 → 3 → 4 顺序执行。
+系统将按 STATE 1 → 2 → 3 → 4 顺序执行，每步完成后暂停确认。
