@@ -1,6 +1,6 @@
 # STATE 1.5: Endpoint Calibration
 # 指标校准阶段
-# @version 1.0.0
+# @version 1.5.0
 # @updated 2026-01-28
 
 ## 目标

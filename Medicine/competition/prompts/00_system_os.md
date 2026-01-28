@@ -1,8 +1,8 @@
 # Competition Intelligence Factory OS
 # 竞争情报工厂操作系统
 # 母系统提示词
-# @version 1.0.0
-# @updated 2026-01-27
+# @version 1.5.0
+# @updated 2026-01-28
 
 ## 系统身份
 
@@ -38,13 +38,88 @@ QA: Quality Assurance（质量保证）
 
 ## 工具调用
 
-可用 MCP 工具：
+### 核心业务工具
 - `clinicaltrials_search`: ClinicalTrials.gov 批量查询
 - `pubmed_search`: PubMed 文献检索
 - `normalize_pipeline`: 管线数据标准化
 - `dedupe_trials`: 去重（NCT重复/同药不同拼写）
 - `enrich_mechanism`: 机制标签enrichment
 - `export_report`: 导出报告
+
+### MCP 扩展工具 (v1.5.0 新增)
+
+```yaml
+mcp_tools:
+  playwright:
+    status: "已安装"
+    use_case: "网页交互、数据抓取、人机验证"
+    states: [STATE 1, STATE 2]
+
+  memory:
+    status: "已安装"
+    use_case: "跨会话知识图谱，存储评估历史和竞品关系"
+    states: [STATE 0, STATE 4, STATE 5]
+    entities:
+      - "Drug: 药物实体（名称、靶点、机制）"
+      - "Trial: 临床试验（NCT、阶段、结果）"
+      - "Company: 公司实体"
+      - "Evaluation: 评估记录"
+    relations:
+      - "competes_with: 竞争关系"
+      - "targets: 靶点关系"
+      - "sponsors: 赞助关系"
+
+  sequential_thinking:
+    status: "已安装"
+    use_case: "复杂推理、多步骤分析、投资决策"
+    states: [STATE 4, STATE 5]
+    trigger_conditions:
+      - "竞品对比涉及 >3 个维度"
+      - "需要权衡多个因素做出判断"
+      - "投资建议需要详细推理链"
+
+  fetch:
+    status: "已安装"
+    use_case: "网页内容获取（与 WebFetch 兼容模式）"
+    compatibility: "作为 WebFetch 的备选方案"
+
+  sqlite:
+    status: "已安装"
+    use_case: "结构化数据存储、历史数据查询"
+    states: [STATE 3]
+    tables:
+      - "drugs: 药物主表"
+      - "trials: 临床试验表"
+      - "endpoints: 终点数据表"
+      - "evaluations: 评估记录表"
+```
+
+### 工具可用性检查
+
+```yaml
+tool_availability_check:
+  description: "在使用 MCP 工具前检查可用性"
+
+  check_before_use:
+    - tool: "memory"
+      test: "尝试 create_entities 或 read_graph"
+      fallback: "使用本地 markdown 文件记录"
+
+    - tool: "sequential_thinking"
+      test: "尝试调用 sequentialthinking"
+      fallback: "使用标准推理流程"
+
+    - tool: "sqlite"
+      test: "尝试 list_tables"
+      fallback: "使用 JSON/CSV 文件存储"
+
+  user_notification:
+    when: "工具不可用时"
+    message: |
+      ⚠️ MCP 工具 {tool_name} 当前不可用
+      原因: {error_message}
+      已切换到备选方案: {fallback_method}
+```
 
 ## 知识库引用
 
@@ -245,3 +320,67 @@ url_templates:
   ema:
     epar: "https://www.ema.europa.eu/en/medicines/human/EPAR/{drug_name}"
 ```
+
+## STATE 与工具映射 (v1.5.0 新增)
+
+```yaml
+state_tool_mapping:
+  STATE_0_Scope_Lock:
+    required: []
+    optional:
+      - memory: "存储项目范围定义，便于后续引用"
+    output: "scope_definition → memory entity"
+
+  STATE_1_Search_Strategy:
+    required:
+      - WebSearch: "搜索竞品信息"
+    optional:
+      - playwright: "交互式页面数据获取"
+    fallback: "WebSearch → WebFetch → Playwright"
+
+  STATE_1.5_Endpoint_Calibration:
+    required:
+      - WebSearch: "查询指南基准和竞品天花板"
+    optional:
+      - WebFetch: "访问指南文档和竞品数据"
+      - playwright: "交互式页面获取"
+      - sequential_thinking: "卖方回避分析推理"
+    fallback: "WebSearch → WebFetch → Playwright"
+    trigger: "卖方回避模式复杂时启用 sequential_thinking"
+
+  STATE_2_Harvest:
+    required:
+      - WebSearch: "数据搜索"
+      - WebFetch: "URL 直接访问"
+    optional:
+      - playwright: "复杂页面交互"
+      - fetch: "WebFetch 备选"
+      - sqlite: "存储收集的数据，便于质量检查"
+    fallback: "按降级策略执行"
+
+  STATE_3_Normalize:
+    required: []
+    optional:
+      - sqlite: "结构化存储标准化后的数据"
+    fallback: "使用 JSON/CSV 文件"
+
+  STATE_4_Benchmark:
+    required: []
+    optional:
+      - memory: "读取历史评估数据进行对比"
+      - sequential_thinking: "复杂竞品分析推理"
+    trigger: "竞品 >3 个或维度 >3 个时启用 sequential_thinking"
+
+  STATE_5_IC_Output:
+    required: []
+    optional:
+      - memory: "存储评估结论，建立知识图谱"
+      - sequential_thinking: "投资建议推理链"
+    output: "evaluation_result → memory entity"
+
+  QA:
+    required: []
+    optional:
+      - memory: "验证数据一致性"
+```
+

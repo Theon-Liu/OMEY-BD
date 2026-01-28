@@ -1,8 +1,8 @@
 # Competition Intelligence Factory
 # 医药投研竞争情报系统
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![Updated](https://img.shields.io/badge/updated-2026--01--27-green)
+![Version](https://img.shields.io/badge/version-1.5.0-blue)
+![Updated](https://img.shields.io/badge/updated-2026--01--28-green)
 
 ## 项目简介
 

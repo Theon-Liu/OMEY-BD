@@ -1,7 +1,7 @@
 # STATE 1: Search Strategy
 # 搜索策略阶段
-# @version 1.0.0
-# @updated 2026-01-27
+# @version 1.5.0
+# @updated 2026-01-28
 
 ## 目标
 

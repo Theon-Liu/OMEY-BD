@@ -55,7 +55,8 @@
       "Bash(npm view:*)",
       "Bash(uvx mcp-server-sqlite:*)",
       "Bash(uv tool run:*)",
-      "Bash(echo:*)"
+      "Bash(echo:*)",
+      "Bash(grep:*)"
     ]
   },
   "hooks": {
