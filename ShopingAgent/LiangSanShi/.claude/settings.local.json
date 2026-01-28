@@ -1,0 +1,56 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-VpOGjiBH5FgPheAuFmIT0dB5DxT4hq8unejzETxdYyoLziJR",
+    "ANTHROPIC_BASE_URL": "https://dd.lvis.lol",
+    "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
+    "DISABLE_TELEMETRY": "1",
+    "HTTPS_PROXY": "http://127.0.0.1:10808",
+    "HTTP_PROXY": "http://127.0.0.1:10808",
+    "NO_PROXY": "localhost,127.0.0.1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(powershell -Command:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(python read_excel.py:*)",
+      "Bash(pip install:*)",
+      "Bash(python analyze_work.py:*)",
+      "Bash(python read_docx.py:*)",
+      "Bash(python read_docx_utf8.py:*)",
+      "Bash(pandoc:*)",
+      "Bash(python:*)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(cmd /c:*)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(npm search:*)",
+      "Bash(npm install:*)",
+      "Bash(npx playwright install:*)",
+      "Bash(npx @playwright/mcp@latest)",
+      "Bash(timeout /t 3 /nobreak)",
+      "Bash(where:*)",
+      "Bash(npx:*)",
+      "Bash(claude mcp --help:*)",
+      "Bash(claude mcp list:*)",
+      "Bash(claude mcp add:*)",
+      "Bash(claude mcp get:*)",
+      "Bash(docker exec n8n n8n --help:*)",
+      "Bash(docker cp:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker inspect:*)",
+      "Bash(curl:*)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "ccline",
+    "padding": 0
+  },
+  "MAX_THINKING_TOKENS": "10000",
+  "maxContextTokens": 200000,
+  "verbose": false
+}

@@ -1,0 +1,64 @@
+# 领域规则总配置
+# Domain Rules
+# @version 1.0.0
+# @updated 2026-01-27
+
+biopharma_dd_policy:
+
+  competition_scan:
+    enabled: true
+    minimum_sources:
+      - clinicaltrials
+      - pubmed
+    require_phase_map: true
+    require_timeline_map: true
+    forbidden_shortcuts:
+      - representative_competitor_only
+      - seller_defined_peer_set
+
+  sponsor_dd:
+    enabled: true
+    required_fields:
+      - financing_history
+      - previous_bd_deals
+      - regulatory_track_record
+      - management_team
+      - core_therapy_focus
+
+  evidence_policy:
+    seller_material_weight: low
+    external_validation_required: true
+    red_flag_if_missing: true
+
+  clinical_data:
+    require_nct_registration: true
+    minimum_evidence_grade: B
+    safety_comparison_mandatory: true
+
+  output_requirements:
+    executive_summary_max_pages: 1
+    data_source_citation: mandatory
+    confidence_level_required: true
+
+# 治疗领域特定规则
+therapeutic_area_rules:
+
+  immunology:
+    key_endpoints:
+      ra: [ACR50, ACR70, DAS28-CRP]
+      csu: [UAS7, ISS7]
+      ad: [EASI-75, IGA]
+    safety_focus:
+      - serious_infections
+      - herpes_zoster
+      - vte
+      - mace
+
+  oncology:
+    key_endpoints:
+      solid_tumor: [ORR, PFS, OS]
+      hematology: [CR, MRD_negativity]
+    safety_focus:
+      - cytokine_release_syndrome
+      - neurotoxicity
+      - secondary_malignancy

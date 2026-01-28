@@ -1,0 +1,117 @@
+# Sponsor 尽调规则
+# Sponsor DD Rules
+# @version 1.0.0
+# @updated 2026-01-27
+
+sponsor_dd_policy:
+  enabled: true
+  priority: high
+
+  # 必须检查项
+  mandatory_checks:
+    financing_history:
+      description: "融资历史"
+      check_items:
+        - total_raised
+        - latest_round
+        - investor_quality
+        - runway_estimate
+
+    prior_license_deals:
+      description: "既往 BD 历史"
+      check_items:
+        - out_license_count
+        - deal_terms
+        - partner_quality
+        - deal_outcomes
+
+    regulatory_track_record:
+      description: "监管记录"
+      check_items:
+        - approved_products
+        - clinical_holds
+        - warning_letters
+        - inspection_history
+
+    core_therapy_focus:
+      description: "核心治疗领域"
+      check_items:
+        - primary_focus_area
+        - years_in_field
+        - pipeline_depth
+        - platform_technology
+
+    management_team:
+      description: "管理团队"
+      check_items:
+        - ceo_background
+        - cso_background
+        - cmo_background
+        - team_stability
+
+  # 红旗警告
+  red_flags:
+    single_asset_company:
+      description: "单资产公司"
+      risk_level: high
+      action: "要求更高的交易保护条款"
+
+    no_prior_outlicensing:
+      description: "无 out-license 经验"
+      risk_level: medium
+      action: "评估执行能力风险"
+
+    serial_pivot_strategy:
+      description: "频繁转型"
+      risk_level: high
+      action: "深入调查转型原因"
+
+    management_turnover:
+      description: "管理层频繁变动"
+      risk_level: medium
+      action: "评估团队稳定性"
+
+    financial_distress:
+      description: "财务困境"
+      risk_level: critical
+      action: "评估交易紧迫性和议价空间"
+
+    litigation_history:
+      description: "诉讼历史"
+      risk_level: medium
+      action: "法务尽调"
+
+  # 估值调整
+  valuation_adjustments:
+    inexperienced_sponsor:
+      discount: 10-20%
+      reason: "执行风险溢价"
+
+    single_asset:
+      discount: 15-25%
+      reason: "集中风险溢价"
+
+    strong_track_record:
+      premium: 5-10%
+      reason: "执行能力溢价"
+
+  # 数据源
+  data_sources:
+    - company_website
+    - sec_filings
+    - crunchbase
+    - linkedin
+    - news_search
+    - patent_database
+
+  # 输出模板
+  output_format:
+    sections:
+      - company_overview
+      - financing_summary
+      - bd_history
+      - regulatory_record
+      - team_assessment
+      - red_flag_summary
+      - risk_rating
+      - valuation_impact

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>CherryStudio配置说明-Mac版</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20mm;
+            }
+            @page {
+                size: A4;
+                margin: 20mm;
+            }
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #333;
+            font-size: 14px;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #2c3e50;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 12px;
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 10px;
+            margin-top: 32px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #34495e;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            color: #34495e;
+        }
+
+        code {
+            background-color: #f5f5f5;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 0.9em;
+            color: #e74c3c;
+            border: 1px solid #e1e4e8;
+        }
+
+        pre {
+            background-color: #f8f8f8;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #e1e4e8;
+            page-break-inside: avoid;
+            line-height: 1.4;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #333;
+            border: none;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            page-break-inside: avoid;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+            margin: 12px 0;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        li input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #666;
+            background-color: #f9f9f9;
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin: 16px 0;
+        }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.2s;
+        }
+
+        a:hover {
+            border-bottom: 1px solid #3498db;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 32px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .print-button:hover {
+            background-color: #2980b9;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            transition: background-color 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: #7f8c8d;
+        }
+
+        @media print {
+            .print-button, .back-to-top {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            body {
+                background-color: white;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ 打印/保存PDF</button>
+    <button class="back-to-top" onclick="scrollToTop()">↑</button>
+
+    <div class="container">
+        <h1 id="cherry-studio-配置说明mac-版">Cherry Studio 配置说明（Mac 版）</h1>
+
+<h2 id="文档说明">📋 文档说明</h2>
+
+<p>本文档指导您在 Mac 上安装和配置 Cherry Studio，并连接到 DeerAPI 服务。</p>
+
+<p><strong>系统要求</strong>：macOS 10.15 (Catalina) 或更高版本</p>
+
+<hr />
+
+<h2 id="快速开始">🚀 快速开始</h2>
+
+<h3 id="方式一使用安装脚本推荐">方式一：使用安装脚本（推荐）</h3>
+
+<ol>
+<li><p><strong>打开终端</strong>：</p>
+
+<ul>
+<li>按 Command + 空格键</li>
+<li>输入"Terminal"并打开</li>
+</ul></li>
+<li><p><strong>进入资料包目录</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/Downloads/商家mac
+</code></pre>
+</div></li>
+<li><p><strong>添加执行权限</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>install-cherry-studio.sh
+</code></pre>
+</div></li>
+<li><p><strong>运行安装脚本</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code>./install-cherry-studio.sh
+</code></pre>
+</div></li>
+<li><p><strong>按照提示完成安装</strong></p></li>
+</ol>
+
+<h3 id="方式二手动安装">方式二：手动安装</h3>
+
+<ol>
+<li><p><strong>下载安装包</strong>：</p>
+
+<ul>
+<li>访问：https://github.com/kangfenmao/cherry-studio/releases/latest</li>
+<li>根据您的 Mac 芯片类型下载：
+<ul>
+<li>Apple Silicon (M1/M2/M3)：下载 <code>CherryStudio-mac-arm64.dmg</code></li>
+<li>Intel 芯片：下载 <code>CherryStudio-mac-x64.dmg</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>安装应用</strong>：</p>
+
+<ul>
+<li>双击下载的 .dmg 文件</li>
+<li>将 Cherry Studio 拖到"应用程序"文件夹</li>
+</ul></li>
+<li><p><strong>首次打开</strong>：</p>
+
+<ul>
+<li>在"应用程序"中找到 Cherry Studio</li>
+<li>双击打开</li>
+<li>如果提示安全警告，请参考下方"常见问题"</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<h2 id="配置-deerapi">⚙️ 配置 DeerAPI</h2>
+
+<h3 id="第一步打开设置">第一步：打开设置</h3>
+
+<ol>
+<li>启动 Cherry Studio</li>
+<li>点击左下角的<strong>设置图标</strong>（齿轮图标）</li>
+<li>或按快捷键：<strong>Command + ,</strong></li>
+</ol>
+
+<h3 id="第二步添加-deerapi-提供商">第二步：添加 DeerAPI 提供商</h3>
+
+<ol>
+<li>在设置界面，点击左侧的<strong>"模型提供商"</strong></li>
+<li>点击右上角的<strong>"添加提供商"</strong>按钮</li>
+<li>选择<strong>"自定义 OpenAI 兼容"</strong></li>
+</ol>
+
+<h3 id="第三步填写配置信息">第三步：填写配置信息</h3>
+
+<p>在弹出的配置窗口中填写：</p>
+
+<table>
+<thead>
+<tr>
+  <th>配置项</th>
+  <th>填写内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>名称</strong></td>
+  <td>DeerAPI（或任意您喜欢的名称）</td>
+</tr>
+<tr>
+  <td><strong>API 端点</strong></td>
+  <td><code>https://api.deerapi.com/v1</code></td>
+</tr>
+<tr>
+  <td><strong>API 密钥</strong></td>
+  <td>您的 DeerAPI 密钥（格式：sk-xxxxxx）</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>重要提示</strong>：<br />
+- API 端点地址必须完整，包括 <code>https://</code> 和 <code>/v1</code><br />
+- API 密钥从 DeerAPI 控制台获取<br />
+- 不要在密钥前后添加空格</p>
+
+<h3 id="第四步测试连接">第四步：测试连接</h3>
+
+<ol>
+<li>填写完配置后，点击<strong>"测试连接"</strong>按钮</li>
+<li>等待几秒钟</li>
+<li>如果显示<strong>"连接成功"</strong>，说明配置正确</li>
+<li>点击<strong>"保存"</strong>按钮</li>
+</ol>
+
+<h3 id="第五步选择模型">第五步：选择模型</h3>
+
+<ol>
+<li>返回主界面</li>
+<li>点击顶部的<strong>模型选择下拉菜单</strong></li>
+<li>选择 DeerAPI 提供的模型（如 Claude、GPT 等）</li>
+</ol>
+
+<hr />
+
+<h2 id="开始使用">💬 开始使用</h2>
+
+<h3 id="创建新对话">创建新对话</h3>
+
+<ol>
+<li>点击左上角的<strong>"+"</strong>按钮</li>
+<li>或按快捷键：<strong>Command + N</strong></li>
+<li>输入您的问题或指令</li>
+<li>按 <strong>Return</strong> 键发送</li>
+</ol>
+
+<h3 id="常用快捷键">常用快捷键</h3>
+
+<table>
+<thead>
+<tr>
+  <th>快捷键</th>
+  <th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Command + N</td>
+  <td>新建对话</td>
+</tr>
+<tr>
+  <td>Command + ,</td>
+  <td>打开设置</td>
+</tr>
+<tr>
+  <td>Command + K</td>
+  <td>快速搜索</td>
+</tr>
+<tr>
+  <td>Command + W</td>
+  <td>关闭当前对话</td>
+</tr>
+<tr>
+  <td>Command + Q</td>
+  <td>退出应用</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<h2 id="常见问题">❓ 常见问题</h2>
+
+<h3 id="q1无法打开-cherry-studio提示无法验证开发者">Q1：无法打开 Cherry Studio，提示"无法验证开发者"</h3>
+
+<p><strong>解决方法</strong>：</p>
+
+<p><strong>方法一（推荐）</strong>：<br />
+1. 打开"系统偏好设置"<br />
+2. 进入"安全性与隐私"<br />
+3. 在"通用"标签页中，找到关于 Cherry Studio 的提示<br />
+4. 点击"仍要打开"按钮</p>
+
+<p><strong>方法二</strong>：<br />
+在终端中运行：</p>
+
+<div class="codehilite">
+<pre><span></span><code>xattr<span class="w"> </span>-d<span class="w"> </span>com.apple.quarantine<span class="w"> </span><span class="s2">&quot;/Applications/Cherry Studio.app&quot;</span>
+</code></pre>
+</div>
+
+<h3 id="q2连接测试失败">Q2：连接测试失败</h3>
+
+<p><strong>可能原因和解决方法</strong>：</p>
+
+<ol>
+<li><p><strong>API 密钥错误</strong>：</p>
+
+<ul>
+<li>重新从 DeerAPI 控制台复制密钥</li>
+<li>确保没有多余的空格</li>
+</ul></li>
+<li><p><strong>API 端点地址错误</strong>：</p>
+
+<ul>
+<li>确认地址为：<code>https://api.deerapi.com/v1</code></li>
+<li>注意不要遗漏 <code>https://</code> 和 <code>/v1</code></li>
+</ul></li>
+<li><p><strong>网络连接问题</strong>：</p>
+
+<ul>
+<li>检查网络连接</li>
+<li>尝试在浏览器中访问 https://www.deerapi.com</li>
+</ul></li>
+<li><p><strong>账户余额不足</strong>：</p>
+
+<ul>
+<li>登录 DeerAPI 控制台检查余额</li>
+<li>如余额不足，请充值</li>
+</ul></li>
+</ol>
+
+<h3 id="q3发送消息后没有回复">Q3：发送消息后没有回复</h3>
+
+<p><strong>检查项</strong>：</p>
+
+<ol>
+<li><p><strong>模型是否选择正确</strong>：</p>
+
+<ul>
+<li>确认已选择 DeerAPI 提供的模型</li>
+</ul></li>
+<li><p><strong>API 密钥是否有效</strong>：</p>
+
+<ul>
+<li>在 DeerAPI 控制台检查密钥状态</li>
+</ul></li>
+<li><p><strong>账户余额是否充足</strong>：</p>
+
+<ul>
+<li>检查 DeerAPI 账户余额</li>
+</ul></li>
+<li><p><strong>查看错误信息</strong>：</p>
+
+<ul>
+<li>Cherry Studio 通常会显示错误提示</li>
+<li>根据错误信息排查问题</li>
+</ul></li>
+</ol>
+
+<h3 id="q4如何查看对话历史">Q4：如何查看对话历史？</h3>
+
+<p>Cherry Studio 会自动保存所有对话历史。</p>
+
+<p><strong>查看方法</strong>：<br />
+- 在左侧边栏可以看到所有历史对话<br />
+- 点击任意对话即可查看内容</p>
+
+<h3 id="q5如何删除对话">Q5：如何删除对话？</h3>
+
+<ol>
+<li>在左侧边栏找到要删除的对话</li>
+<li>右键点击对话</li>
+<li>选择"删除"</li>
+<li>或者将鼠标悬停在对话上，点击出现的删除图标</li>
+</ol>
+
+<hr />
+
+<h2 id="高级配置">🔧 高级配置</h2>
+
+<h3 id="自定义模型参数">自定义模型参数</h3>
+
+<p>在对话界面，您可以调整以下参数：</p>
+
+<ul>
+<li><p><strong>Temperature（温度）</strong>：控制回复的随机性（0-1）</p>
+
+<ul>
+<li>较低值：更确定、更一致的回复</li>
+<li>较高值：更有创意、更多样的回复</li>
+</ul></li>
+<li><p><strong>Max Tokens（最大令牌数）</strong>：控制回复的长度</p>
+
+<ul>
+<li>建议设置：1000-4000</li>
+</ul></li>
+<li><p><strong>Top P</strong>：控制回复的多样性（0-1）</p>
+
+<ul>
+<li>通常保持默认值即可</li>
+</ul></li>
+</ul>
+
+<h3 id="系统提示词">系统提示词</h3>
+
+<p>您可以为每个对话设置系统提示词，定义 AI 的角色和行为：</p>
+
+<ol>
+<li>在对话界面点击"设置"图标</li>
+<li>找到"系统提示词"输入框</li>
+<li>输入您的提示词</li>
+<li>例如："你是一个专业的电商文案撰写助手"</li>
+</ol>
+
+<hr />
+
+<h2 id="使用技巧">💡 使用技巧</h2>
+
+<h3 id="1-创建对话模板">1. 创建对话模板</h3>
+
+<p>为常用场景创建对话模板，提高效率：</p>
+
+<ul>
+<li>商品描述生成</li>
+<li>客服回复模板</li>
+<li>营销文案创作</li>
+<li>数据分析助手</li>
+</ul>
+
+<h3 id="2-使用快捷指令">2. 使用快捷指令</h3>
+
+<p>Cherry Studio 支持快捷指令功能，可以快速调用预设的提示词。</p>
+
+<h3 id="3-导出对话记录">3. 导出对话记录</h3>
+
+<p>您可以导出对话记录为文本文件，方便保存和分享。</p>
+
+<hr />
+
+<h2 id="获取帮助">📞 获取帮助</h2>
+
+<p>如果遇到问题：</p>
+
+<ol>
+<li><p><strong>查看 Cherry Studio 官方文档</strong>：</p>
+
+<ul>
+<li>https://github.com/kangfenmao/cherry-studio</li>
+</ul></li>
+<li><p><strong>查看 DeerAPI 文档</strong>：</p>
+
+<ul>
+<li>参考《DeerAPI购买配置指南.md》</li>
+</ul></li>
+<li><p><strong>联系支持</strong>：</p>
+
+<ul>
+<li>培训讲师</li>
+<li>DeerAPI 官方客服</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<h2 id="版本信息">📝 版本信息</h2>
+
+<ul>
+<li><strong>文档版本</strong>：v1.0 (Mac)</li>
+<li><strong>创建日期</strong>：2026-01-16</li>
+<li><strong>适用系统</strong>：macOS 10.15 或更高版本</li>
+<li><strong>Cherry Studio 版本</strong>：最新版本</li>
+</ul>
+
+<hr />
+
+<h2 id="配置完成检查清单">✅ 配置完成检查清单</h2>
+
+<p>完成配置后，请确认以下项目：</p>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Cherry Studio 已成功安装</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 可以正常启动应用</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已添加 DeerAPI 提供商</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已填写 API 密钥和端点</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 连接测试成功</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 可以创建新对话</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 可以发送消息并收到 AI 回复</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 对话历史正常保存</li>
+</ul>
+
+<p>全部完成后，您就可以开始使用 Cherry Studio 了！🎉</p>
+
+    </div>
+
+    <script>
+        // Back to top button
+        window.onscroll = function() {
+            var btn = document.querySelector('.back-to-top');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Keyboard shortcut for printing
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>

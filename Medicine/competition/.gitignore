@@ -1,0 +1,61 @@
+# Claude 会话数据（不提交到版本控制）
+.claude-sessions/
+
+# Node modules
+node_modules/
+
+# 环境变量文件
+.env
+.env.local
+
+# 日志文件
+*.log
+npm-debug.log*
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# IDE 配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 构建输出
+dist/
+build/
+*.tsbuildinfo
+
+# 临时文件
+tmp/
+temp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Data files (may contain sensitive info)
+data/raw/*.json
+data/normalized/*.json
+
+# Output files
+outputs/*.md
+outputs/*.pdf
+outputs/*.xlsx
+
+# Cache
+.cache/
+cache/
+
+# Input files (may contain confidential deal info)
+inputs/*/
+!inputs/README.md
+!inputs/_manifest_template.yaml

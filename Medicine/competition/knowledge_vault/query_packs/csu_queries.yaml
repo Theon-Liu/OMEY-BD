@@ -1,0 +1,64 @@
+# CSU Query Pack
+# 慢性自发性荨麻疹查询包
+
+query_pack:
+  name: "CSU Biologics"
+  version: "1.0"
+  indication: "Chronic Spontaneous Urticaria"
+  mechanism_class: "Anti-IgE, BTK inhibitors, others"
+
+queries:
+  clinicaltrials:
+    base_query: |
+      (Chronic Spontaneous Urticaria OR Chronic Idiopathic Urticaria OR CSU OR CIU) AND
+      (omalizumab OR ligelizumab OR remibrutinib OR fenebrutinib OR
+       anti-IgE OR BTK inhibitor OR biologics)
+
+    phase_filter:
+      phase_2: "Phase 2"
+      phase_3: "Phase 3"
+
+    status_filter:
+      - "Recruiting"
+      - "Active, not recruiting"
+      - "Completed"
+
+  pubmed:
+    base_query: |
+      ("Urticaria"[MeSH] AND "Chronic Disease"[MeSH]) OR
+      "chronic spontaneous urticaria"[tiab] AND
+      ("omalizumab"[tiab] OR "ligelizumab"[tiab] OR "anti-IgE"[tiab] OR
+       "BTK inhibitor"[tiab])
+
+    filters:
+      publication_types:
+        - "Clinical Trial"
+        - "Randomized Controlled Trial"
+      date_range: "2019:2026"
+
+known_drugs:
+  approved:
+    - name: "Omalizumab"
+      brand: "Xolair"
+      company: "Novartis/Genentech"
+      target: "IgE"
+
+  in_development:
+    - name: "Ligelizumab"
+      company: "Novartis"
+      target: "IgE"
+      phase: "Phase 3"
+
+    - name: "Remibrutinib"
+      company: "Novartis"
+      target: "BTK"
+      phase: "Phase 3"
+
+endpoints:
+  primary:
+    - "UAS7 (Urticaria Activity Score 7)"
+    - "ISS7 (Itch Severity Score 7)"
+  secondary:
+    - "DLQI"
+    - "CU-Q2oL"
+    - "Complete response rate"

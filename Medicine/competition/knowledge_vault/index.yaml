@@ -1,0 +1,62 @@
+# Knowledge Vault Index
+# Claude 知识库索引配置
+# Version: 1.0.0
+
+knowledge_index:
+
+  rules:
+    path: rules/
+    priority: highest
+    usage: mandatory_constraints
+    description: 硬规则（系统护栏），必须执行的约束
+
+  playbooks:
+    path: playbooks/
+    priority: high
+    usage: domain_guidance
+    description: 行业方法论（软知识），指导分析思路
+
+  case_studies:
+    path: case_studies/
+    priority: medium
+    usage: pattern_learning
+    description: 项目复盘资产，历史经验教训
+
+  benchmarks:
+    path: benchmarks/
+    priority: medium
+    usage: market_reference
+    description: 对标基准，市场参考数据
+
+  datasets:
+    path: datasets/
+    priority: medium
+    usage: quantitative_reference
+    description: 结构化数据表，定量参考
+
+  templates:
+    path: templates/
+    priority: low
+    usage: output_structure
+    description: 输出模板，标准化格式
+
+  glossary:
+    path: glossary/
+    priority: low
+    usage: terminology_alignment
+    description: 统一术语，确保一致性
+
+# 知识加载策略
+loading_policy:
+  before_analysis:
+    - load applicable rules from /rules
+    - retrieve relevant playbooks based on indication
+    - check similar case_studies
+    - load benchmarks for market reference
+
+  priority_order:
+    - rules override playbooks
+    - case_studies override generic assumptions
+    - datasets override estimates
+
+  citation_required: true

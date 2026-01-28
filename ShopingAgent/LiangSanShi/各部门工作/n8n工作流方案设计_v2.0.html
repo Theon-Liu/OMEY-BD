@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>两三事服饰 n8n 工作流方案设计</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #95a5a6;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "Consolas", "Monaco", monospace;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            color: #ecf0f1;
+            padding: 0;
+        }
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 30px 0;
+        }
+        strong {
+            color: #e74c3c;
+        }
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>两三事服饰 n8n 工作流方案设计</h1>
+<p><strong>文档版本</strong>: v2.0<br />
+<strong>创建日期</strong>: 2026-01-14<br />
+<strong>更新日期</strong>: 2026-01-14</p>
+<h2>版本变更说明</h2>
+<p><strong>v2.0 主要变更</strong>：<br />
+- 明确了 n8n 和 RPA 的职责划分（客户有专门的 RPA 团队）<br />
+- 删除了 RPA 技术实现细节，聚焦于 n8n 工作流部分<br />
+- 新增了"n8n 与 RPA 的协作模式"章节<br />
+- 调整了工作流架构，明确数据交接点<br />
+- 优化了客户信息清单，删除 RPA 技术问题</p>
+<hr />
+<h2>一、方案概览</h2>
+<h3>1.1 三个优先场景对比</h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>优先级</th>
+<th>业务价值</th>
+<th>技术可行性</th>
+<th>实施难度</th>
+<th>预估工作量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>天猫素材维护自动化</td>
+<td>⭐⭐⭐⭐⭐</td>
+<td>极高（获客+效率）</td>
+<td>高（客户已有 Comfy UI）</td>
+<td>中高</td>
+<td>3-4天</td>
+</tr>
+<tr>
+<td>产品卖点智能提炼文案</td>
+<td>⭐⭐⭐⭐</td>
+<td>高（效率提升）</td>
+<td>极高（AI 典型应用）</td>
+<td>低</td>
+<td>1天</td>
+</tr>
+<tr>
+<td>标题优化（SEO）</td>
+<td>⭐⭐⭐</td>
+<td>中高（日常优化）</td>
+<td>高（文案生成）</td>
+<td>低</td>
+<td>1天</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>二、n8n 与 RPA 的协作模式</h2>
+<h3>2.1 职责划分</h3>
+<p><strong>客户 RPA 团队负责</strong>：<br />
+- 监控天猫后台，识别需要处理的素材位<br />
+- 提取商品款号、产品图等基础数据<br />
+- 将待处理数据写入飞书多维表（触发 n8n 工作流）<br />
+- 从飞书多维表读取 n8n 处理结果<br />
+- 将生成的素材（图片、文案、视频）上传到天猫后台</p>
+<p><strong>我们的 n8n 工作流负责</strong>：<br />
+- 从飞书多维表读取待处理数据<br />
+- 调用 Comfy UI API 生成场景图<br />
+- 调用 AI 模型生成种草文案<br />
+- 调用视频生成 API 生成短视频<br />
+- 进行质量检查和错误处理<br />
+- 将处理结果写回飞书多维表<br />
+- 发送处理完成通知</p>
+<h3>2.2 数据交接点</h3>
+<p><strong>飞书多维表作为数据中转站</strong>：</p>
+<pre><code>RPA 团队                    飞书多维表                    n8n 工作流
+   |                           |                            |
+   |--[写入]待处理数据--------&gt;|                            |
+   |                           |&lt;----[读取]待处理数据-------|
+   |                           |                            |
+   |                           |&lt;----[写入]处理结果---------|
+   |&lt;--[读取]处理结果----------|                            |
+   |                           |                            |
+</code></pre>
+<p><strong>关键字段</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>字段名</th>
+<th>类型</th>
+<th>说明</th>
+<th>写入方</th>
+<th>读取方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>款号</td>
+<td>文本</td>
+<td>商品款号</td>
+<td>RPA</td>
+<td>n8n</td>
+</tr>
+<tr>
+<td>素材类型</td>
+<td>单选</td>
+<td>单品/搭配</td>
+<td>RPA</td>
+<td>n8n</td>
+</tr>
+<tr>
+<td>产品图URL</td>
+<td>附件</td>
+<td>产品白底图</td>
+<td>RPA</td>
+<td>n8n</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>单选</td>
+<td>待处理/处理中/已完成/失败</td>
+<td>RPA + n8n</td>
+<td>RPA + n8n</td>
+</tr>
+<tr>
+<td>场景图URL</td>
+<td>附件</td>
+<td>生成的场景图</td>
+<td>n8n</td>
+<td>RPA</td>
+</tr>
+<tr>
+<td>种草文案</td>
+<td>文本</td>
+<td>AI 生成的文案</td>
+<td>n8n</td>
+<td>RPA</td>
+</tr>
+<tr>
+<td>视频URL</td>
+<td>附件</td>
+<td>生成的短视频</td>
+<td>n8n</td>
+<td>RPA</td>
+</tr>
+<tr>
+<td>错误信息</td>
+<td>文本</td>
+<td>失败原因</td>
+<td>n8n</td>
+<td>RPA</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 触发机制</h3>
+<p><strong>方案A：飞书 Webhook 触发（推荐）</strong><br />
+- RPA 写入数据后，飞书自动触发 n8n 工作流<br />
+- 实时性高，无需轮询<br />
+- 需要配置飞书多维表的 Webhook</p>
+<p><strong>方案B：定时轮询</strong><br />
+- n8n 每隔一定时间（如5分钟）检查飞书表格<br />
+- 查找状态为"待处理"的记录<br />
+- 实时性较低，但实现简单</p>
+<p><strong>方案C：API 主动触发</strong><br />
+- RPA 写入数据后，调用 n8n 的 Webhook URL<br />
+- 实时性高，灵活性强<br />
+- 需要 RPA 团队配合调用</p>
+<h3>2.4 错误处理和重试</h3>
+<p><strong>n8n 处理失败时</strong>：<br />
+- n8n 将状态更新为"失败"<br />
+- 在"错误信息"字段记录失败原因<br />
+- 发送飞书通知给相关人员<br />
+- RPA 团队可以选择重新触发或人工介入</p>
+<p><strong>重试机制</strong>：<br />
+- n8n 内部对 API 调用失败进行自动重试（最多3次）<br />
+- 如果仍然失败，标记为"失败"状态<br />
+- RPA 团队可以将失败记录的状态改回"待处理"，触发重新处理</p>
+<hr />
+<h2>三、场景详细设计</h2>
+<h3>场景1：天猫素材维护自动化 ⭐⭐⭐⭐⭐</h3>
+<h4>3.1.1 业务背景</h4>
+<p><strong>核心痛点</strong>：<br />
+- 天猫后台有大量素材位空缺，无法获得平台流量<br />
+- 手动制作素材耗时长（每天90分钟，占工作时间25%）<br />
+- 运营和平面设计部门协作效率低，反馈周期长</p>
+<p><strong>业务价值</strong>：<br />
+- 填满素材位可获得更多平台流量（直接关联获客）<br />
+- 打破部门壁垒，实现"洗剪吹一体化"<br />
+- 批量生成素材可铺量到多个渠道（天猫、小红书、抖音）</p>
+<p><strong>客户现有能力</strong>：<br />
+- 已有成熟的 Comfy UI 工作流（图片生成质量90%+）<br />
+- 已验证的视频生成能力（质量90%+）<br />
+- 有专门的 RPA 团队负责天猫后台操作</p>
+<h4>3.1.2 完整流程说明</h4>
+<p><strong>端到端流程</strong>：</p>
+<pre><code>[RPA 团队] 监控天猫后台
+    ↓
+[RPA 团队] 识别空缺素材位，提取款号和产品图
+    ↓
+[RPA 团队] 将数据写入飞书表格（状态=待处理）
+    ↓
+━━━━━━━━━━━━ n8n 工作流开始 ━━━━━━━━━━━━
+    ↓
+[n8n] 从飞书表格读取待处理数据
+    ↓
+[n8n] 调用 Comfy UI 生成场景图
+    ↓
+[n8n] 调用 AI 生成种草文案
+    ↓
+[n8n] 调用视频生成 API
+    ↓
+[n8n] 将结果写回飞书表格（状态=已完成）
+    ↓
+━━━━━━━━━━━━ n8n 工作流结束 ━━━━━━━━━━━━
+    ↓
+[RPA 团队] 从飞书表格读取处理结果
+    ↓
+[RPA 团队] 上传素材到天猫后台
+</code></pre>
+<h4>3.1.3 n8n 工作流架构</h4>
+<pre><code>[触发器] 飞书表格新增记录触发 或 定时触发（每5分钟）
+    ↓
+[飞书节点1] 读取飞书表格
+    - 表名：天猫素材待生成清单
+    - 筛选条件：状态 = &quot;待处理&quot;
+    ↓
+[条件节点] 是否有待处理记录？
+    - 否 → 结束
+    - 是 → 继续
+    ↓
+[循环节点] 遍历每条待处理记录
+    ↓
+    [飞书节点2] 更新状态为&quot;处理中&quot;
+    ↓
+    [分支并行处理]
+    ↓
+    ├─&gt; [HTTP节点1] 调用 Comfy UI API
+    │       - 输入：产品白底图URL + 场景模板
+    │       - 输出：场景图URL
+    │       ↓
+    │   [条件节点] 检查图片质量
+    │       ↓
+    │   [HTTP节点2] 高清化处理（如果需要）
+    │       ↓
+    │   [飞书节点3] 写入场景图URL
+    │
+    ├─&gt; [AI节点1] 生成种草文案
+    │       - 模型：GPT-4 / Claude / 国产大模型
+    │       - 输入：产品信息、卖点、目标人群
+    │       - 输出：种草文案（50-100字）
+    │       ↓
+    │   [AI节点2] 质量检查（极限词、长度）
+    │       ↓
+    │   [飞书节点4] 写入文案
+    │
+    └─&gt; [HTTP节点3] 调用视频生成API
+            - 输入：场景图URL
+            - 输出：短视频URL
+            ↓
+        [飞书节点5] 写入视频URL
+    ↓
+[汇总节点] 等待所有分支完成
+    ↓
+[条件节点] 是否全部成功？
+    ├─&gt; 成功：更新状态为&quot;已完成&quot;
+    └─&gt; 失败：更新状态为&quot;失败&quot;，记录错误信息
+    ↓
+[通知节点] 发送飞书通知
+    - 通知 RPA 团队和运营人员
+    - 汇总：成功X个，失败Y个
+</code></pre>
+<h4>3.1.4 技术实现要点</h4>
+<p><strong>1. Comfy UI 集成方案</strong><br />
+- <strong>方式</strong>：通过 HTTP Request 节点调用 Comfy UI 的 API<br />
+- <strong>关键点</strong>：<br />
+  - 必须调用客户已验证的 Comfy UI 工作流（90%+ 质量）<br />
+  - 需要客户提供 Comfy UI 的 API 端点和工作流 ID<br />
+  - 需要处理异步调用和超时设置<br />
+- <strong>数据流</strong>：<br />
+  - 输入：<code>{"scene_image_url": "xxx", "product_image_url": "xxx"}</code><br />
+  - 输出：<code>{"generated_image_url": "xxx", "quality_score": 0.95}</code></p>
+<p><strong>2. 视频生成 API 集成</strong><br />
+- <strong>方式</strong>：通过 HTTP Request 节点调用视频生成 API<br />
+- <strong>关键点</strong>：<br />
+  - 客户已有成熟的视频生成能力（90%+质量）<br />
+  - 需要客户提供视频生成 API 的端点和认证方式<br />
+  - 视频生成基于 Comfy UI 生成的场景图<br />
+- <strong>数据流</strong>：<br />
+  - 输入：<code>{"image_url": "xxx", "duration": 5, "style": "xxx"}</code><br />
+  - 输出：<code>{"video_url": "xxx", "duration": 5}</code></p>
+<p><strong>3. 飞书多维表结构设计</strong></p>
+<p>表名：<code>天猫素材待生成清单</code></p>
+<table>
+<thead>
+<tr>
+<th>字段名</th>
+<th>类型</th>
+<th>说明</th>
+<th>写入方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>款号</td>
+<td>文本</td>
+<td>商品款号（唯一标识）</td>
+<td>RPA 团队</td>
+</tr>
+<tr>
+<td>素材类型</td>
+<td>单选</td>
+<td>单品素材/搭配素材</td>
+<td>RPA 团队</td>
+</tr>
+<tr>
+<td>产品图URL</td>
+<td>附件</td>
+<td>产品白底图链接</td>
+<td>RPA 团队</td>
+</tr>
+<tr>
+<td>产品信息</td>
+<td>文本</td>
+<td>品类、卖点、目标人群（JSON格式）</td>
+<td>RPA 团队</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>单选</td>
+<td>待处理/处理中/已完成/失败</td>
+<td>RPA + n8n</td>
+</tr>
+<tr>
+<td>场景图URL</td>
+<td>附件</td>
+<td>生成的场景图链接</td>
+<td>n8n</td>
+</tr>
+<tr>
+<td>种草文案</td>
+<td>文本</td>
+<td>AI 生成的文案</td>
+<td>n8n</td>
+</tr>
+<tr>
+<td>视频URL</td>
+<td>附件</td>
+<td>生成的短视频链接</td>
+<td>n8n</td>
+</tr>
+<tr>
+<td>错误信息</td>
+<td>文本</td>
+<td>如果失败，记录原因</td>
+<td>n8n</td>
+</tr>
+<tr>
+<td>创建时间</td>
+<td>日期</td>
+<td>RPA 写入时间</td>
+<td>RPA 团队</td>
+</tr>
+<tr>
+<td>处理开始时间</td>
+<td>日期</td>
+<td>n8n 开始处理时间</td>
+<td>n8n</td>
+</tr>
+<tr>
+<td>处理完成时间</td>
+<td>日期</td>
+<td>n8n 完成处理时间</td>
+<td>n8n</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4. AI 文案生成提示词设计要点</strong></p>
+<pre><code>角色：你是一位专业的电商文案撰写专家，擅长撰写吸引女性用户的种草文案。
+
+任务：为以下产品生成一段种草文案，用于天猫素材库。
+
+产品信息：
+- 款号：{款号}
+- 品类：{品类}
+- 卖点：{卖点}
+- 目标人群：{目标人群}
+- 场景：{场景描述}
+
+要求：
+1. 文案长度：50-100字
+2. 风格：亲切、生活化、有代入感
+3. 突出产品卖点和使用场景
+4. 符合天猫平台规范（不使用极限词）
+5. 适合配合场景图使用
+
+输出格式：直接输出文案内容，不需要其他说明。
+</code></pre>
+<p><strong>5. 错误处理和质量控制</strong><br />
+- <strong>图片质量检查</strong>：<br />
+  - 如果 Comfy UI 返回的质量分数 &lt; 0.8，触发高清化处理<br />
+  - 如果高清化后仍 &lt; 0.8，标记为失败，记录错误信息<br />
+- <strong>文案质量检查</strong>：<br />
+  - 检查文案长度是否在50-100字范围内<br />
+  - 检查是否包含极限词（最、第一、唯一等）<br />
+  - 如果不合格，重新生成（最多2次）<br />
+- <strong>视频生成失败处理</strong>：<br />
+  - 如果视频生成失败，仍然保存图片和文案<br />
+  - 在错误信息中标注"视频生成失败"<br />
+  - RPA 团队可以选择只上传图片和文案，或人工处理视频</p>
+<h4>3.1.5 客户需要提供的信息清单</h4>
+<p><strong>A. 业务流程细节</strong><br />
+- [ ] <strong>（必填）</strong> 天猫后台素材位的类型有哪些？（单品素材、搭配素材，还有其他吗？）<br />
+- [ ] <strong>（必填）</strong> 每个款号通常需要生成几个素材？（1个还是多个？）<br />
+- [ ] <strong>（重要）</strong> 素材的更新频率是多少？（每天、每周、还是按需？）<br />
+- [ ] <strong>（重要）</strong> RPA 团队会将哪些数据写入飞书表格？（请提供完整的字段列表）<br />
+- [ ] <strong>（重要）</strong> RPA 团队期望从飞书表格读取哪些数据？（请确认上述表格结构是否满足需求）</p>
+<p><strong>B. 数据源信息</strong><br />
+- [ ] <strong>（必填）</strong> 产品信息（品类、卖点、目标人群）如何获取？（RPA 从哪里提取？）<br />
+- [ ] <strong>（必填）</strong> 产品信息的格式是什么？（JSON、纯文本、还是其他格式？）<br />
+- [ ] <strong>（重要）</strong> 场景模板图存储在哪里？有多少个场景模板？<br />
+- [ ] 小红书博主监控：具体监控哪几个博主？如何获取他们的最新内容？（如果需要）</p>
+<p><strong>C. Comfy UI 工作流对接</strong><br />
+- [ ] <strong>（必填）</strong> Comfy UI 部署在哪里？（本地、云服务器？）<br />
+- [ ] <strong>（必填）</strong> Comfy UI 的 API 端点是什么？（http://xxx:port）<br />
+- [ ] <strong>（必填）</strong> 工作流 ID 是什么？（如果有多个工作流，分别用于什么场景？）<br />
+- [ ] <strong>（必填）</strong> API 调用是否需要认证？（API Key、Token？）<br />
+- [ ] <strong>（重要）</strong> 单次生成耗时多久？（用于设置超时时间）<br />
+- [ ] <strong>（重要）</strong> 并发限制是多少？（同时最多处理几个请求？）<br />
+- [ ] <strong>（重要）</strong> 输入输出格式示例（提供实际的 API 请求和响应示例）</p>
+<p><strong>D. 视频生成 API 对接</strong><br />
+- [ ] <strong>（必填）</strong> 视频生成使用的是什么工具/API？（Comfy UI 的一部分？还是独立工具？）<br />
+- [ ] <strong>（必填）</strong> 视频生成的 API 端点和认证方式？<br />
+- [ ] <strong>（必填）</strong> 视频的规格要求？（时长、分辨率、帧率、格式）<br />
+- [ ] <strong>（重要）</strong> 视频生成的耗时和并发限制？<br />
+- [ ] <strong>（重要）</strong> 视频的风格要求？（静态轮播、动态效果、转场类型）<br />
+- [ ] 视频生成的成本？（如果是付费 API）</p>
+<p><strong>E. 业务规则和质量标准</strong><br />
+- [ ] <strong>（必填）</strong> 种草文案的品牌调性和风格要求（提供3-5个优秀案例）<br />
+- [ ] <strong>（重要）</strong> 哪些词汇是禁用的？（除了极限词，还有品牌特定的禁用词吗？）<br />
+- [ ] <strong>（重要）</strong> 图片质量的验收标准（清晰度、色彩、构图等）<br />
+- [ ] <strong>（重要）</strong> 视频质量的验收标准（时长、画质、转场效果等）<br />
+- [ ] 如果生成的素材不满意，如何处理？（人工修改还是重新生成？）</p>
+<p><strong>F. n8n 与 RPA 协作</strong><br />
+- [ ] <strong>（必填）</strong> 期望使用哪种触发机制？（飞书 Webhook、定时轮询、API 触发）<br />
+- [ ] <strong>（必填）</strong> n8n 处理完成后如何通知 RPA 团队？（飞书消息、邮件、还是 RPA 定时检查表格？）<br />
+- [ ] <strong>（重要）</strong> 如果 n8n 处理失败，RPA 团队如何处理？（重试？人工介入？）<br />
+- [ ] <strong>（重要）</strong> RPA 团队的联系人和联系方式（便于协作对接）</p>
+<p><strong>G. 示例数据</strong><br />
+- [ ] <strong>（必填）</strong> 提供3-5个款号的完整数据（产品图、产品信息、历史素材）<br />
+- [ ] <strong>（必填）</strong> 提供3-5个优秀的种草文案案例<br />
+- [ ] <strong>（必填）</strong> 提供3-5个优秀的场景图案例<br />
+- [ ] <strong>（必填）</strong> 提供飞书表格的访问权限（用于测试和开发）</p>
+<hr />
+<h3>场景2：产品卖点智能提炼文案 ⭐⭐⭐⭐</h3>
+<h4>3.2.1 业务背景</h4>
+<p><strong>核心痛点</strong>：<br />
+- 产品卖点提炼需要人工分析产品特性、目标人群、使用场景<br />
+- 文案创作耗时，且质量依赖个人经验和灵感<br />
+- 不同渠道（天猫、抖音、小红书）需要不同风格的文案，重复劳动多</p>
+<p><strong>业务价值</strong>：<br />
+- 快速生成多种风格的产品文案，提升效率<br />
+- 标准化文案质量，减少对个人能力的依赖<br />
+- 支持批量处理，适合上新季等高峰期</p>
+<h4>3.2.2 n8n 工作流架构</h4>
+<pre><code>[触发器] 手动触发或飞书表格新增记录触发
+    ↓
+[飞书节点1] 读取产品信息
+    - 表名：产品文案库
+    - 筛选：状态=待生成
+    ↓
+[循环节点] 遍历每个产品
+    ↓
+    [AI节点1] 提炼产品卖点
+        - 模型：GPT-4 / Claude
+        - 输入：产品基础信息
+        - 输出：结构化的卖点分析
+        ↓
+    [分支并行处理] 生成多渠道文案
+        ↓
+        ├─&gt; [AI节点2] 生成天猫文案（200-300字）
+        ├─&gt; [AI节点3] 生成抖音文案（50-80字）
+        └─&gt; [AI节点4] 生成小红书文案（100-150字）
+        ↓
+    [AI节点5] 质量检查（极限词、长度、卖点覆盖）
+        ↓
+    [条件节点] 质量是否合格？
+        ├─&gt; 合格：更新状态为&quot;待审核&quot;
+        └─&gt; 不合格：重新生成（最多2次）
+        ↓
+    [飞书节点2] 写入所有文案到表格
+    ↓
+[通知节点] 发送飞书通知给运营人员审核
+</code></pre>
+<h4>3.2.3 客户需要提供的信息清单</h4>
+<p><strong>A. 数据源信息</strong><br />
+- [ ] <strong>（必填）</strong> 产品信息存储在哪里？（ERP 系统、飞书表格、Excel？）<br />
+- [ ] <strong>（必填）</strong> 产品信息包含哪些字段？（请提供完整的字段列表）<br />
+- [ ] <strong>（必填）</strong> 如何获取产品信息？（API 接口、数据库查询、文件导入？）<br />
+- [ ] <strong>（重要）</strong> 是否有历史文案数据？（可以作为 AI 学习的参考）</p>
+<p><strong>B. 业务规则和质量标准</strong><br />
+- [ ] <strong>（必填）</strong> 不同渠道的文案风格要求（请提供每个渠道的3-5个优秀案例）<br />
+- [ ] <strong>（必填）</strong> 品牌调性和语言风格（正式/活泼、专业/亲切等）<br />
+- [ ] <strong>（重要）</strong> 禁用词列表（除了极限词，还有品牌特定的禁用词）<br />
+- [ ] <strong>（重要）</strong> 必须包含的元素（品牌名、特定卖点、行动号召等）<br />
+- [ ] <strong>（重要）</strong> 文案的验收标准（什么样的文案算"合格"？）</p>
+<p><strong>C. 目标人群和场景</strong><br />
+- [ ] <strong>（必填）</strong> 主要目标人群画像（年龄、职业、消费能力、审美偏好）<br />
+- [ ] <strong>（重要）</strong> 产品的主要使用场景（通勤、约会、休闲、运动等）<br />
+- [ ] 不同品类的侧重点（上衣强调设计感，裤子强调舒适度等）</p>
+<p><strong>D. 示例数据</strong><br />
+- [ ] <strong>（必填）</strong> 提供5-10个产品的完整信息<br />
+- [ ] <strong>（必填）</strong> 提供每个渠道的5-10个优秀文案案例<br />
+- [ ] <strong>（重要）</strong> 提供5-10个需要改进的文案案例（说明问题在哪里）</p>
+<hr />
+<h3>场景3：标题优化（SEO）⭐⭐⭐</h3>
+<h4>3.3.1 业务背景</h4>
+<p><strong>核心痛点</strong>：<br />
+- 商品标题需要日更优化，工作量大<br />
+- 标题优化需要考虑关键词热度、竞争度、平台规则<br />
+- 人工优化依赖经验，效果不稳定</p>
+<p><strong>业务价值</strong>：<br />
+- 提升商品搜索排名，增加自然流量<br />
+- 标准化优化流程，提升效率<br />
+- 数据驱动的优化决策</p>
+<h4>3.3.2 n8n 工作流架构</h4>
+<pre><code>[触发器] 定时触发（每天早上8点）或手动触发
+    ↓
+[飞书节点1] 读取需要优化的商品列表
+    - 表名：商品标题优化清单
+    - 筛选：状态=待优化
+    ↓
+[循环节点] 遍历每个商品
+    ↓
+    [HTTP节点1] 获取关键词数据（如果有API）
+        - 调用电商平台API或第三方工具
+        - 获取关键词搜索量、竞争度
+        ↓
+    [AI节点1] 分析当前标题
+        - 识别现有关键词
+        - 分析标题结构
+        - 找出优化空间
+        ↓
+    [AI节点2] 生成优化建议
+        - 推荐高价值关键词
+        - 生成3-5个标题方案
+        - 说明优化理由
+        ↓
+    [飞书节点2] 写入优化建议
+        - 更新表格：原标题、新标题方案、优化理由
+        - 状态改为&quot;待审核&quot;
+    ↓
+[通知节点] 发送飞书通知给运营人员审核
+</code></pre>
+<h4>3.3.3 客户需要提供的信息清单</h4>
+<p><strong>A. 业务流程细节</strong><br />
+- [ ] <strong>（必填）</strong> 标题优化的频率是多少？（每天、每周、按需？）<br />
+- [ ] <strong>（重要）</strong> 标题优化的判断标准是什么？（点击率低、转化率低、新品上架？）<br />
+- [ ] <strong>（重要）</strong> 标题优化后如何验证效果？（观察周期、关键指标）</p>
+<p><strong>B. 数据源信息</strong><br />
+- [ ] <strong>（必填）</strong> 商品标题数据存储在哪里？<br />
+- [ ] <strong>（重要）</strong> 如何获取关键词数据？（平台API、第三方工具、人工整理？）<br />
+- [ ] <strong>（重要）</strong> 是否有历史优化数据？（优化前后的对比数据）</p>
+<p><strong>C. 业务规则</strong><br />
+- [ ] <strong>（必填）</strong> 标题的字数限制是多少？<br />
+- [ ] <strong>（必填）</strong> 标题的结构要求（品牌+品类+卖点+关键词？）<br />
+- [ ] <strong>（重要）</strong> 哪些关键词是必须包含的？<br />
+- [ ] <strong>（重要）</strong> 哪些关键词是禁用的？<br />
+- [ ] <strong>（必填）</strong> 提供5-10个优秀标题案例</p>
+<p><strong>D. 示例数据</strong><br />
+- [ ] <strong>（必填）</strong> 提供10-20个需要优化的商品标题<br />
+- [ ] <strong>（必填）</strong> 提供对应的商品信息和历史数据</p>
+<hr />
+<h2>四、技术实施计划</h2>
+<h3>4.1 Comfy UI 集成方案</h3>
+<p><strong>集成方式</strong>：通过 HTTP Request 节点调用 Comfy UI API</p>
+<p><strong>实施步骤</strong>：<br />
+1. 确认 Comfy UI 部署环境和 API 端点<br />
+2. 测试 API 调用（输入输出格式、响应时间、并发能力）<br />
+3. 在 n8n 中配置 HTTP Request 节点<br />
+4. 添加错误处理和重试机制<br />
+5. 测试完整工作流</p>
+<p><strong>关键配置示例</strong>：</p>
+<pre><code class="language-json">{
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;url&quot;: &quot;http://comfyui-server:port/api/generate&quot;,
+  &quot;headers&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Authorization&quot;: &quot;Bearer {api_key}&quot;
+  },
+  &quot;body&quot;: {
+    &quot;workflow_id&quot;: &quot;{workflow_id}&quot;,
+    &quot;inputs&quot;: {
+      &quot;scene_image&quot;: &quot;{scene_image_url}&quot;,
+      &quot;product_image&quot;: &quot;{product_image_url}&quot;
+    }
+  }
+}
+</code></pre>
+<h3>4.2 飞书多维表集成方案</h3>
+<p><strong>触发机制配置</strong>：<br />
+- <strong>方案A（推荐）</strong>：配置飞书多维表 Webhook，新增记录时自动触发 n8n<br />
+- <strong>方案B</strong>：n8n 定时轮询飞书表格，查找状态为"待处理"的记录<br />
+- <strong>方案C</strong>：通过 n8n Webhook URL，由外部系统主动触发</p>
+<p><strong>数据读写</strong>：<br />
+- 使用飞书开放平台 API<br />
+- 需要配置飞书应用凭证（App ID、App Secret）<br />
+- 需要授权访问多维表的权限</p>
+<h3>4.3 通用技术组件</h3>
+<p><strong>1. AI 节点配置模板</strong><br />
+- 模型选择：GPT-4（质量优先）/ GPT-3.5（成本优先）/ 国产模型（合规要求）<br />
+- 温度参数：0.7（平衡创意和稳定性）<br />
+- 最大 Token：根据具体场景调整<br />
+- 系统提示词：定义角色和任务<br />
+- 用户提示词：提供具体信息和要求</p>
+<p><strong>2. 错误处理模式</strong><br />
+- 重试机制：失败后自动重试（最多3次）<br />
+- 降级策略：如果 AI 生成失败，使用模板或人工介入<br />
+- 日志记录：记录每一步的输入输出和错误信息<br />
+- 告警通知：关键错误及时通知相关人员</p>
+<p><strong>3. 质量控制机制</strong><br />
+- 输入验证：检查输入数据的完整性和格式<br />
+- 输出验证：检查输出内容的质量和合规性<br />
+- 人工审核：关键环节保留人工审核<br />
+- 反馈循环：收集人工反馈，持续优化提示词</p>
+<hr />
+<h2>五、会议准备指南</h2>
+<h3>5.1 会议目标</h3>
+<ol>
+<li>明确3个场景的具体需求和实施细节</li>
+<li>确认 n8n 与 RPA 的协作模式和数据交接点</li>
+<li>收集客户提供的信息清单中的所有内容</li>
+<li>确定优先级和实施顺序</li>
+<li>达成一致的验收标准</li>
+</ol>
+<h3>5.2 会议议程建议</h3>
+<p><strong>第一部分（15分钟）：回顾和对齐</strong><br />
+- 回顾上次会议的讨论内容<br />
+- 确认3个优先场景<br />
+- 说明 n8n 与 RPA 的职责划分<br />
+- 说明本次会议的目标</p>
+<p><strong>第二部分（60分钟）：逐个场景深入讨论</strong><br />
+- 场景1（30分钟）：天猫素材维护自动化<br />
+  - 确认 RPA 团队会提供哪些数据<br />
+  - 确认飞书表格结构<br />
+  - 确认 Comfy UI 和视频生成 API 的对接细节<br />
+  - 确认触发机制和通知方式<br />
+- 场景2（15分钟）：产品卖点智能提炼文案<br />
+- 场景3（15分钟）：标题优化（SEO）</p>
+<p><strong>第三部分（20分钟）：技术对接讨论</strong><br />
+- Comfy UI 集成方案确认<br />
+- 视频生成 API 对接确认<br />
+- 飞书表格权限和访问配置<br />
+- n8n 与 RPA 的协作细节（重点）</p>
+<p><strong>第四部分（10分钟）：下一步行动</strong><br />
+- 确定客户需要准备的材料和时间节点<br />
+- 确定 RPA 团队的对接人和联系方式<br />
+- 确定培训时间和参与人员<br />
+- 明确双方的责任分工</p>
+<h3>5.3 关键引导话术</h3>
+<p><strong>明确协作边界</strong>：<br />
+- "我们的 n8n 工作流负责 AI 处理部分，贵司的 RPA 团队负责天猫后台操作，我们通过飞书表格进行数据交换，这样理解对吗？"<br />
+- "RPA 团队会将哪些数据写入飞书表格？我们设计的表格结构是否满足需求？"</p>
+<p><strong>引导客户提供具体案例</strong>：<br />
+- "能否提供2-3个实际的案例，让我们更好地理解您的需求？"<br />
+- "您之前是如何处理这个问题的？能否演示一下具体操作？"</p>
+<p><strong>引导客户明确标准</strong>：<br />
+- "什么样的结果您认为是合格的？能否给我们一个具体的标准？"<br />
+- "如果 AI 生成的内容不满意，您通常会如何修改？"</p>
+<h3>5.4 重要提醒</h3>
+<p><strong>必须邀请 RPA 团队参会</strong>：<br />
+- 场景1（天猫素材维护自动化）需要 RPA 团队深度参与<br />
+- 需要和 RPA 团队一起确认数据交接点和触发机制<br />
+- 需要 RPA 团队提供联系人和联系方式</p>
+<hr />
+<h2>六、总结</h2>
+<p>本方案设计了3个优先场景的 n8n 工作流架构，明确了 n8n 与 RPA 的协作模式。</p>
+<p><strong>核心价值</strong>：<br />
+1. <strong>天猫素材维护自动化</strong>：最高价值场景，直接关联获客和效率提升<br />
+2. <strong>产品卖点智能提炼文案</strong>：快速见效，建立客户信心<br />
+3. <strong>标题优化（SEO）</strong>：日常高频需求，持续产生价值</p>
+<p><strong>实施建议</strong>：<br />
+- 第1-2天：实施场景2和场景3，快速见效<br />
+- 第3-5天：重点突破场景1，实现核心价值</p>
+<p><strong>成功关键</strong>：<br />
+- 明确 n8n 和 RPA 的职责边界，通过飞书表格进行数据交换<br />
+- 充分收集客户信息，避免需求不明确<br />
+- 与 RPA 团队密切协作，确保数据交接顺畅<br />
+- 快速迭代，持续优化</p>
+<hr />
+<p><strong>文档版本</strong>: v2.0<br />
+<strong>创建日期</strong>: 2026-01-14<br />
+<strong>下次更新</strong>: 根据客户会议反馈更新</p>
+    </div>
+</body>
+</html>

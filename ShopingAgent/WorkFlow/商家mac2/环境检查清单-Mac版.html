@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>环境检查清单-Mac版</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20mm;
+            }
+            @page {
+                size: A4;
+                margin: 20mm;
+            }
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #333;
+            font-size: 14px;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #2c3e50;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 12px;
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 10px;
+            margin-top: 32px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #34495e;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            color: #34495e;
+        }
+
+        code {
+            background-color: #f5f5f5;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 0.9em;
+            color: #e74c3c;
+            border: 1px solid #e1e4e8;
+        }
+
+        pre {
+            background-color: #f8f8f8;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #e1e4e8;
+            page-break-inside: avoid;
+            line-height: 1.4;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #333;
+            border: none;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            page-break-inside: avoid;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+            margin: 12px 0;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        li input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #666;
+            background-color: #f9f9f9;
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin: 16px 0;
+        }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.2s;
+        }
+
+        a:hover {
+            border-bottom: 1px solid #3498db;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 32px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .print-button:hover {
+            background-color: #2980b9;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            transition: background-color 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: #7f8c8d;
+        }
+
+        @media print {
+            .print-button, .back-to-top {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            body {
+                background-color: white;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ 打印/保存PDF</button>
+    <button class="back-to-top" onclick="scrollToTop()">↑</button>
+
+    <div class="container">
+        <h1 id="环境检查清单mac-版">环境检查清单（Mac 版）</h1>
+
+<h2 id="清单说明">📋 清单说明</h2>
+
+<p>本清单用于验证商家培训环境是否安装配置成功。请按照顺序逐项检查，确保所有必需项都已完成。</p>
+
+<p><strong>使用方法</strong>：<br />
+- 完成每项检查后，在对应的 <code>[ ]</code> 中打勾 <code>[x]</code><br />
+- 如果某项检查失败，请参考对应文档的故障排查部分<br />
+- 必需项必须全部通过，可选项可根据实际需求选择</p>
+
+<p><strong>预计检查时间</strong>：15-30 分钟</p>
+
+<hr />
+
+<h2 id="如何运行命令重要新手必读">📖 如何运行命令（重要！新手必读）</h2>
+
+<p>本检查清单中有很多需要"运行命令"的检查项。如果您不熟悉命令行操作，请仔细阅读本节。</p>
+
+<h3 id="什么是终端terminal">什么是"终端"（Terminal）？</h3>
+
+<p>终端是 Mac 系统自带的一个命令行程序，可以通过输入命令来操作电脑。终端窗口通常是白色或黑色背景。</p>
+
+<h3 id="如何打开终端">如何打开终端？</h3>
+
+<p><strong>方法一（最简单，推荐）</strong>：<br />
+1. 按键盘上的 <strong>Command (⌘) + 空格键</strong>，打开 Spotlight 搜索<br />
+2. 在搜索框中输入：<strong>Terminal</strong> 或 <strong>终端</strong><br />
+3. 看到"终端"应用，按回车键打开<br />
+4. 会弹出一个窗口，这就是终端</p>
+
+<p><strong>方法二</strong>：<br />
+1. 打开"访达"（Finder）<br />
+2. 进入"应用程序" → "实用工具"文件夹<br />
+3. 双击"终端"应用<br />
+4. 会打开终端窗口</p>
+
+<p><strong>方法三</strong>：<br />
+1. 在程序坞（Dock）中找到"启动台"（Launchpad）<br />
+2. 搜索"终端"或"Terminal"<br />
+3. 点击打开</p>
+
+<h3 id="如何在终端中运行命令">如何在终端中运行命令？</h3>
+
+<ol>
+<li><strong>打开终端</strong>（按照上面的方法）</li>
+<li><strong>输入命令</strong>：
+<ul>
+<li>在终端窗口中，会看到一个闪烁的光标（通常显示为 <code>用户名@MacBook ~ %</code>）</li>
+<li>直接输入命令（可以用 Command+V 粘贴）</li>
+<li>例如输入：<code>docker --version</code></li>
+</ul></li>
+<li><strong>执行命令</strong>：
+<ul>
+<li>输入完命令后，按键盘上的 <strong>回车键（Return）</strong></li>
+</ul></li>
+<li><strong>查看结果</strong>：
+<ul>
+<li>命令执行后，会在下方显示结果</li>
+<li>如果显示错误信息，请查看"失败处理"部分</li>
+</ul></li>
+</ol>
+
+<h3 id="示例演示">示例演示</h3>
+
+<p>假设检查项要求"运行 <code>docker --version</code>"，具体操作如下：</p>
+
+<pre><code>第1步：打开终端（Command + 空格，输入 Terminal）
+第2步：在窗口中输入：docker --version
+第3步：按回车键
+第4步：查看显示的结果，应该显示类似：Docker version 20.10.17
+</code></pre>
+
+<h3 id="常见问题">常见问题</h3>
+
+<p><strong>Q：我找不到终端怎么办？</strong><br />
+A：按 Command + 空格键，输入"Terminal"，一定能找到。</p>
+
+<p><strong>Q：输入命令后没有反应？</strong><br />
+A：确保输入完命令后按了回车键（Return）。</p>
+
+<p><strong>Q：显示"command not found"？</strong><br />
+A：可能是软件没有安装，或者命令输入错误（注意空格和符号）。</p>
+
+<p><strong>Q：可以复制粘贴命令吗？</strong><br />
+A：可以！使用 Command+C 复制，Command+V 粘贴。</p>
+
+<hr />
+
+<h2 id="使用-docker-desktop-图形界面检查推荐新手">🖥️ 使用 Docker Desktop 图形界面检查（推荐新手）</h2>
+
+<p>如果您不习惯使用命令行，很多检查项可以通过 Docker Desktop 的图形界面完成：</p>
+
+<h3 id="如何打开-docker-desktop">如何打开 Docker Desktop？</h3>
+
+<ol>
+<li>在程序坞（Dock）中找到"Docker"图标（鲸鱼图标）并点击</li>
+<li>或按 Command + 空格键，搜索"Docker"并打开</li>
+<li>或在"应用程序"文件夹中找到"Docker"并双击</li>
+</ol>
+
+<h3 id="如何查看容器状态">如何查看容器状态？</h3>
+
+<ol>
+<li>打开 Docker Desktop</li>
+<li>点击左侧菜单的 <strong>"Containers"</strong>（容器）</li>
+<li>在列表中可以看到所有容器，包括 n8n</li>
+<li>查看容器状态：
+<ul>
+<li>绿色圆点 + "Running" = 容器正在运行（正常）</li>
+<li>灰色方块 + "Exited" = 容器已停止（需要启动）</li>
+</ul></li>
+</ol>
+
+<h3 id="如何启动停止容器">如何启动/停止容器？</h3>
+
+<ol>
+<li>在 Containers 列表中找到 n8n 容器</li>
+<li>点击容器右侧的操作按钮：
+<ul>
+<li><strong>▶ Start</strong>：启动容器</li>
+<li><strong>■ Stop</strong>：停止容器</li>
+<li><strong>↻ Restart</strong>：重启容器</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<h2 id="第一部分n8n-工作流平台检查必需">✅ 第一部分：n8n 工作流平台检查（必需）</h2>
+
+<h3 id="11-docker-环境检查">1.1 Docker 环境检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>Docker Desktop 已安装并运行</strong></p>
+
+<ul>
+<li>验证方法：查看顶部菜单栏，应该有 Docker 图标（鲸鱼）</li>
+<li>预期结果：Docker 图标正常显示，点击后显示"Docker Desktop is running"</li>
+<li>失败处理：
+<ul>
+<li><strong>方式一（推荐）</strong>：运行安装脚本
+<ol>
+<li>打开终端</li>
+<li>进入资料包目录：<code>cd ~/Downloads/商家mac</code></li>
+<li>添加执行权限：<code>chmod +x install-docker.sh</code></li>
+<li>运行脚本：<code>./install-docker.sh</code></li>
+<li>按照提示完成安装</li>
+</ol></li>
+<li><strong>方式二</strong>：手动安装
+<ol>
+<li>访问 https://www.docker.com/products/docker-desktop</li>
+<li>下载 Mac 版本（根据芯片类型选择 Intel 或 Apple Silicon）</li>
+<li>双击 Docker.dmg 文件</li>
+<li>将 Docker 拖到"应用程序"文件夹</li>
+<li>启动 Docker Desktop 并同意服务条款</li>
+</ol></li>
+</ul></li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>Docker 版本正确</strong></p>
+
+<ul>
+<li>验证方法：打开终端，运行 <code>docker --version</code></li>
+<li>预期结果：显示 Docker version 20.10.x 或更高版本</li>
+<li>失败处理：重新安装 Docker Desktop</li>
+</ul></li>
+</ul>
+
+<h3 id="12-n8n-容器检查">1.2 n8n 容器检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>n8n 容器已创建</strong></p>
+
+<ul>
+<li>验证方法：在终端运行 <code>docker ps -a | grep n8n</code></li>
+<li>预期结果：显示 n8n 容器信息</li>
+<li>失败处理：重新运行安装脚本或手动部署</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>n8n 容器正在运行</strong></p>
+
+<ul>
+<li>验证方法：在终端运行 <code>docker ps | grep n8n</code></li>
+<li>预期结果：容器状态显示"Up"</li>
+<li>失败处理：运行 <code>docker start n8n</code> 启动容器</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>n8n 端口映射正确</strong></p>
+
+<ul>
+<li>验证方法：检查容器端口映射 <code>docker port n8n</code></li>
+<li>预期结果：显示 <code>5678/tcp -&gt; 0.0.0.0:5678</code></li>
+<li>失败处理：重新创建容器，确保端口映射参数正确</li>
+</ul></li>
+</ul>
+
+<h3 id="13-n8n-web-界面检查">1.3 n8n Web 界面检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>可以访问 n8n 登录页面</strong></p>
+
+<ul>
+<li>验证方法：打开浏览器，访问 <code>http://localhost:5678</code></li>
+<li>预期结果：显示 n8n 登录或注册页面</li>
+<li>失败处理：检查容器是否运行、端口是否被占用、防火墙设置</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已创建 n8n 账号</strong></p>
+
+<ul>
+<li>验证方法：使用邮箱和密码登录 n8n</li>
+<li>预期结果：成功登录，进入 n8n 工作流界面</li>
+<li>失败处理：点击"Sign up"创建新账号</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>n8n 界面显示正常</strong></p>
+
+<ul>
+<li>验证方法：查看 n8n 主界面，左侧菜单、工作流画布等元素</li>
+<li>预期结果：界面完整，无错误提示，可以点击"Create new workflow"</li>
+<li>失败处理：清除浏览器缓存，刷新页面</li>
+</ul></li>
+</ul>
+
+<h3 id="14-n8n-基本功能检查">1.4 n8n 基本功能检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>可以创建新工作流</strong></p>
+
+<ul>
+<li>验证方法：点击"Create new workflow"按钮</li>
+<li>预期结果：打开空白工作流画布</li>
+<li>失败处理：检查浏览器控制台错误信息</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>可以添加节点</strong></p>
+
+<ul>
+<li>验证方法：点击画布上的"+"按钮，搜索并添加"Manual Trigger"节点</li>
+<li>预期结果：节点成功添加到画布</li>
+<li>失败处理：刷新页面重试</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>可以保存工作流</strong></p>
+
+<ul>
+<li>验证方法：添加节点后，点击"Save"按钮，输入工作流名称</li>
+<li>预期结果：工作流保存成功，左侧工作流列表中显示</li>
+<li>失败处理：检查网络连接和容器日志</li>
+</ul></li>
+</ul>
+
+<hr />
+
+<h2 id="第二部分deerapi-配置检查必需">✅ 第二部分：DeerAPI 配置检查（必需）</h2>
+
+<h3 id="21-deerapi-账号检查">2.1 DeerAPI 账号检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已成功注册 DeerAPI 账号</strong></p>
+
+<ul>
+<li>验证方法：访问 https://www.deerapi.com，使用账号密码登录</li>
+<li>预期结果：成功登录，进入控制台</li>
+<li>失败处理：参考《DeerAPI购买配置指南.md》重新注册</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已完成实名认证</strong>（如需要）</p>
+
+<ul>
+<li>验证方法：查看账号设置中的认证状态</li>
+<li>预期结果：认证状态显示"已认证"</li>
+<li>失败处理：按照平台要求完成实名认证</li>
+</ul></li>
+</ul>
+
+<h3 id="22-deerapi-购买检查">2.2 DeerAPI 购买检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已购买 API 节点</strong></p>
+
+<ul>
+<li>验证方法：登录控制台，查看"我的节点"或"服务管理"</li>
+<li>预期结果：显示已购买的节点信息（如 Claude、GPT 等）</li>
+<li>失败处理：参考《DeerAPI购买配置指南.md》购买节点</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已充值算力包或余额</strong></p>
+
+<ul>
+<li>验证方法：查看账户余额或算力包剩余量</li>
+<li>预期结果：账户有可用余额（建议至少 50 元）</li>
+<li>失败处理：使用支付宝或微信充值</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>账户状态正常</strong></p>
+
+<ul>
+<li>验证方法：查看账户状态，确认无欠费或冻结</li>
+<li>预期结果：账户状态显示"正常"</li>
+<li>失败处理：联系 DeerAPI 客服处理</li>
+</ul></li>
+</ul>
+
+<h3 id="23-deerapi-密钥检查">2.3 DeerAPI 密钥检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已获取 API 密钥</strong></p>
+
+<ul>
+<li>验证方法：在控制台找到"API 密钥"或"密钥管理"页面</li>
+<li>预期结果：显示 API Key（格式如 <code>sk-xxxxxxxxxxxxxxxx</code>）</li>
+<li>失败处理：点击"创建新密钥"生成</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已妥善保存 API 密钥</strong></p>
+
+<ul>
+<li>验证方法：确认已将 API 密钥复制到安全位置（如密码管理器）</li>
+<li>预期结果：可以随时查看和使用 API 密钥</li>
+<li>失败处理：重新复制并保存，不要分享给他人</li>
+</ul></li>
+</ul>
+
+<h3 id="24-deerapi-连接测试">2.4 DeerAPI 连接测试</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>API 端点可访问</strong></p>
+
+<ul>
+<li>验证方法：在 DeerAPI 控制台查看 API 端点地址</li>
+<li>预期结果：显示 API 端点 URL（如 <code>https://api.deerapi.com/v1</code>）</li>
+<li>失败处理：检查网络连接</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>API 调用测试成功</strong></p>
+
+<ul>
+<li>验证方法：使用 DeerAPI 控制台的"测试"功能，或在 Cherry Studio 中测试</li>
+<li>预期结果：返回 AI 模型响应，无错误</li>
+<li>失败处理：检查 API 密钥、余额、网络连接</li>
+</ul></li>
+</ul>
+
+<hr />
+
+<h2 id="第三部分n8n-与-deerapi-集成检查必需">✅ 第三部分：n8n 与 DeerAPI 集成检查（必需）</h2>
+
+<h3 id="31-n8n-中配置-deerapi">3.1 n8n 中配置 DeerAPI</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>在 n8n 中添加 HTTP Request 节点或 AI 节点</strong></p>
+
+<ul>
+<li>验证方法：创建新工作流，添加 HTTP Request 节点</li>
+<li>预期结果：节点成功添加</li>
+<li>失败处理：检查 n8n 版本和节点库</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>配置 DeerAPI 连接信息</strong></p>
+
+<ul>
+<li>验证方法：在节点中填入 DeerAPI 端点、API 密钥等信息</li>
+<li>预期结果：配置保存成功</li>
+<li>失败处理：检查 API 密钥格式和端点地址</li>
+</ul></li>
+</ul>
+
+<h3 id="32-创建测试工作流">3.2 创建测试工作流</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>创建简单的 AI 调用工作流</strong></p>
+
+<ul>
+<li>验证方法：创建包含 Manual Trigger + HTTP Request (DeerAPI) 的工作流</li>
+<li>预期结果：工作流创建成功</li>
+<li>失败处理：参考 n8n 官方文档或培训材料</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>测试工作流执行成功</strong></p>
+
+<ul>
+<li>验证方法：点击"Execute Workflow"按钮，查看执行结果</li>
+<li>预期结果：工作流执行成功，返回 AI 响应内容</li>
+<li>失败处理：检查节点配置、API 密钥、网络连接、DeerAPI 余额</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>查看执行日志无错误</strong></p>
+
+<ul>
+<li>验证方法：查看工作流执行历史和日志</li>
+<li>预期结果：日志显示"Success"，无错误信息</li>
+<li>失败处理：根据错误信息排查问题</li>
+</ul></li>
+</ul>
+
+<hr />
+
+<h2 id="第四部分钉钉和飞书集成检查可选">✅ 第四部分：钉钉和飞书集成检查（可选）</h2>
+
+<p>如果您的工作流需要发送通知到钉钉或飞书，请完成本部分检查。</p>
+
+<h3 id="41-钉钉集成检查">4.1 钉钉集成检查</h3>
+
+<p><strong>重要说明</strong>：<br />
+- 本工作流需要使用<strong>钉钉企业内部应用</strong>来调用钉钉 API（如操作审批、日程、文档等）<br />
+- 需要在钉钉开发者后台创建应用，获取 AppKey 和 AppSecret<br />
+- 需要配置相应的 API 权限</p>
+
+<p>💡 <strong>注意</strong>：如果只需要发送简单消息通知，可以使用群机器人（Webhook），但无法实现高级功能。</p>
+
+<h4 id="钉钉账号和应用">钉钉账号和应用</h4>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已注册钉钉企业账号</strong></p>
+
+<ul>
+<li>验证方法：访问 https://oa.dingtalk.com，使用账号密码登录管理后台</li>
+<li>预期结果：成功登录，进入钉钉管理后台</li>
+<li>失败处理：访问 https://www.dingtalk.com 注册企业账号</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已创建钉钉企业内部应用</strong></p>
+
+<ul>
+<li>验证方法：访问钉钉开发者后台（https://open-dev.dingtalk.com）→ 点击"应用开发" → 查看"企业内部应用"列表</li>
+<li>预期结果：显示已创建的企业内部应用</li>
+<li>失败处理：
+<ol>
+<li>访问 https://open-dev.dingtalk.com</li>
+<li>点击"应用开发" → "企业内部应用"</li>
+<li>点击"创建应用"</li>
+<li>填写应用名称、描述，上传应用图标</li>
+<li>点击"确定创建"</li>
+</ol></li>
+</ul></li>
+</ul>
+
+<h4 id="钉钉应用凭证">钉钉应用凭证</h4>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已获取 AppKey 和 AppSecret</strong></p>
+
+<ul>
+<li>验证方法：钉钉开发者后台 → 选择您的应用 → 查看"应用信息"页面 → 找到 AppKey 和 AppSecret</li>
+<li>预期结果：
+<ul>
+<li>显示 AppKey（格式如 <code>dingxxxxxxxxxxxxxxxx</code>）</li>
+<li>显示 AppSecret（点击"查看"按钮可见）</li>
+</ul></li>
+<li>失败处理：如果 AppSecret 丢失，点击"重置"按钮重新生成（注意：重置后旧的 Secret 将失效）</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已妥善保存钉钉凭证</strong></p>
+
+<ul>
+<li>验证方法：确认已将 AppKey 和 AppSecret 保存到安全位置（如密码管理器）</li>
+<li>预期结果：可以随时查看和使用凭证</li>
+<li>失败处理：重新复制并保存，不要分享给他人</li>
+</ul></li>
+</ul>
+
+<h4 id="钉钉应用权限配置">钉钉应用权限配置</h4>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已配置所需的接口权限</strong></p>
+
+<ul>
+<li>验证方法：钉钉开发者后台 → 选择您的应用 → 点击"权限管理" → 查看已开通的接口权限</li>
+<li>预期结果：根据工作流需求，已开通相应权限，例如：
+<ul>
+<li>"企业内部通讯录权限"（如需获取员工信息）</li>
+<li>"消息通知权限"（如需发送工作通知）</li>
+<li>"审批权限"（如需操作审批流程）</li>
+<li>"日程权限"（如需操作日程）</li>
+</ul></li>
+<li>失败处理：
+<ol>
+<li>在"权限管理"页面找到所需权限</li>
+<li>点击"申请权限"按钮</li>
+<li>填写申请理由</li>
+<li>提交申请（需要管理员审批）</li>
+</ol></li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>应用已发布或启用</strong></p>
+
+<ul>
+<li>验证方法：钉钉开发者后台 → 选择您的应用 → 查看应用状态</li>
+<li>预期结果：应用状态显示为"已发布"或"已启用"</li>
+<li>失败处理：
+<ol>
+<li>完成应用配置和权限申请</li>
+<li>点击"版本管理与发布"</li>
+<li>发布应用到企业内部</li>
+</ol></li>
+</ul></li>
+</ul>
+
+<h4 id="钉钉连接测试">钉钉连接测试</h4>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>在 n8n 中配置钉钉节点</strong></p>
+
+<ul>
+<li>验证方法：创建测试工作流，添加钉钉节点（DingTalk 或 HTTP Request），填入 AppKey 和 AppSecret</li>
+<li>预期结果：节点成功添加并配置凭证</li>
+<li>失败处理：检查 n8n 版本，或使用 HTTP Request 节点手动配置</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>测试调用钉钉 API</strong></p>
+
+<ul>
+<li>验证方法：执行测试工作流，调用钉钉 API（如发送消息、获取通讯录等）</li>
+<li>预期结果：API 调用成功，返回预期数据</li>
+<li>失败处理：
+<ul>
+<li>检查 AppKey 和 AppSecret 是否正确</li>
+<li>检查应用权限是否已开通</li>
+<li>检查 IP 白名单设置（如有要求）</li>
+<li>查看 n8n 执行日志中的错误信息</li>
+</ul></li>
+</ul></li>
+</ul>
+
+<h3 id="42-飞书集成检查">4.2 飞书集成检查</h3>
+
+<p><strong>重要说明</strong>：<br />
+- 本工作流需要使用<strong>飞书企业自建应用</strong>来调用飞书 API（如操作多维表格、文档等）<br />
+- 需要在飞书开放平台创建应用，获取 App ID 和 App Secret<br />
+- 需要配置相应的 API 权限（如"飞书多维表格"权限）</p>
+
+<p>💡 <strong>注意</strong>：如果只需要发送简单消息通知，可以使用群机器人（Webhook），但无法实现高级功能。</p>
+
+<h4 id="飞书账号和应用">飞书账号和应用</h4>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已注册飞书企业账号</strong></p>
+
+<ul>
+<li>验证方法：访问 https://www.feishu.cn/admin，使用账号密码登录管理后台</li>
+<li>预期结果：成功登录，进入飞书管理后台</li>
+<li>失败处理：访问 https://www.feishu.cn 注册企业账号</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已创建飞书企业自建应用</strong></p>
+
+<ul>
+<li>验证方法：访问飞书开放平台（https://open.feishu.cn）→ 点击"开发者后台" → 查看"应用列表"</li>
+<li>预期结果：显示已创建的企业自建应用</li>
+<li>失败处理：
+<ol>
+<li>访问 https://open.feishu.cn</li>
+<li>点击"创建企业自建应用"</li>
+<li>填写应用名称和描述</li>
+<li>点击"创建"</li>
+</ol></li>
+</ul></li>
+</ul>
+
+<h4 id="飞书应用凭证">飞书应用凭证</h4>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已获取 App ID 和 App Secret</strong></p>
+
+<ul>
+<li>验证方法：飞书开放平台 → 选择您的应用 → 左侧菜单"凭证与基础信息" → 查看 App ID 和 App Secret</li>
+<li>预期结果：
+<ul>
+<li>显示 App ID（格式如 <code>cli_xxxxxxxxxxxxxxxx</code>）</li>
+<li>显示 App Secret（点击"查看"按钮可见）</li>
+</ul></li>
+<li>失败处理：如果 App Secret 丢失，点击"重置"按钮重新生成（注意：重置后旧的 Secret 将失效）</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已妥善保存飞书凭证</strong></p>
+
+<ul>
+<li>验证方法：确认已将 App ID 和 App Secret 保存到安全位置（如密码管理器）</li>
+<li>预期结果：可以随时查看和使用凭证</li>
+<li>失败处理：重新复制并保存，不要分享给他人</li>
+</ul></li>
+</ul>
+
+<h4 id="飞书应用权限配置">飞书应用权限配置</h4>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已配置所需的 API 权限</strong></p>
+
+<ul>
+<li>验证方法：飞书开放平台 → 选择您的应用 → 左侧菜单"权限管理" → 查看已开启的权限</li>
+<li>预期结果：根据工作流需求，已开启相应权限，例如：
+<ul>
+<li>"查看、评论、编辑和管理多维表格"（如需操作多维表格）</li>
+<li>"获取与发送单聊、群组消息"（如需发送消息）</li>
+<li>"查看、评论、编辑和管理云文档"（如需操作文档）</li>
+</ul></li>
+<li>失败处理：
+<ol>
+<li>在"权限管理"页面搜索所需权限</li>
+<li>点击权限右侧的"开通"按钮</li>
+<li>确认开通</li>
+<li>注意：某些权限需要管理员审批</li>
+</ol></li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>应用已发布或启用</strong></p>
+
+<ul>
+<li>验证方法：飞书开放平台 → 选择您的应用 → 查看应用状态</li>
+<li>预期结果：应用状态显示为"已启用"或"已发布"</li>
+<li>失败处理：
+<ol>
+<li>点击"版本管理与发布"</li>
+<li>创建新版本</li>
+<li>提交审核或直接发布（企业内部应用可直接发布）</li>
+</ol></li>
+</ul></li>
+</ul>
+
+<h4 id="飞书连接测试">飞书连接测试</h4>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>在 n8n 中配置飞书节点</strong></p>
+
+<ul>
+<li>验证方法：创建测试工作流，添加飞书节点（Feishu 或 HTTP Request），填入 App ID 和 App Secret</li>
+<li>预期结果：节点成功添加并配置凭证</li>
+<li>失败处理：检查 n8n 版本，或使用 HTTP Request 节点手动配置</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>测试调用飞书 API</strong></p>
+
+<ul>
+<li>验证方法：执行测试工作流，调用飞书 API（如读取多维表格、发送消息等）</li>
+<li>预期结果：API 调用成功，返回预期数据</li>
+<li>失败处理：
+<ul>
+<li>检查 App ID 和 App Secret 是否正确</li>
+<li>检查应用权限是否已开启</li>
+<li>检查网络连接</li>
+<li>查看 n8n 执行日志中的错误信息</li>
+</ul></li>
+</ul></li>
+</ul>
+
+<hr />
+
+<h2 id="第五部分cherry-studio-检查可选">✅ 第五部分：Cherry Studio 检查（可选）</h2>
+
+<h3 id="51-cherry-studio-安装检查">5.1 Cherry Studio 安装检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>Cherry Studio 已成功安装</strong></p>
+
+<ul>
+<li>验证方法：在"应用程序"文件夹或启动台中找到 Cherry Studio</li>
+<li>预期结果：可以找到应用程序</li>
+<li>失败处理：参考《CherryStudio配置说明-Mac版.md》重新安装</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>Cherry Studio 可以正常启动</strong></p>
+
+<ul>
+<li>验证方法：双击图标启动应用</li>
+<li>预期结果：应用成功打开，显示主界面</li>
+<li>失败处理：检查系统要求、重新安装</li>
+</ul></li>
+</ul>
+
+<h3 id="52-cherry-studio-配置检查">5.2 Cherry Studio 配置检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已添加 DeerAPI 提供商</strong></p>
+
+<ul>
+<li>验证方法：打开设置，查看"模型提供商"列表</li>
+<li>预期结果：列表中显示 DeerAPI</li>
+<li>失败处理：参考《CherryStudio配置说明-Mac版.md》添加提供商</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已填写 API 密钥和配置</strong></p>
+
+<ul>
+<li>验证方法：查看 DeerAPI 提供商配置，确认 API 密钥已填写</li>
+<li>预期结果：API 密钥显示为 <code>sk-****...</code>（部分隐藏）</li>
+<li>失败处理：重新填写 API 密钥和端点地址</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>连接测试成功</strong></p>
+
+<ul>
+<li>验证方法：点击"测试连接"按钮</li>
+<li>预期结果：显示"连接成功"或类似提示</li>
+<li>失败处理：检查 API 密钥、网络连接、DeerAPI 余额</li>
+</ul></li>
+</ul>
+
+<h3 id="53-cherry-studio-功能检查">5.3 Cherry Studio 功能检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>可以创建新对话</strong></p>
+
+<ul>
+<li>验证方法：点击"新建对话"按钮</li>
+<li>预期结果：打开新的对话窗口</li>
+<li>失败处理：重启应用</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>可以发送消息并收到 AI 回复</strong></p>
+
+<ul>
+<li>验证方法：输入测试消息（如"你好"），发送</li>
+<li>预期结果：AI 返回回复内容</li>
+<li>失败处理：检查模型选择、API 配置、网络连接</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>对话历史正常保存</strong></p>
+
+<ul>
+<li>验证方法：关闭并重新打开应用，查看对话列表</li>
+<li>预期结果：之前的对话仍然存在</li>
+<li>失败处理：检查应用数据目录权限</li>
+</ul></li>
+</ul>
+
+<hr />
+
+<h2 id="第六部分综合功能检查">✅ 第六部分：综合功能检查</h2>
+
+<h3 id="61-端到端测试">6.1 端到端测试</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>完整工作流测试</strong></p>
+
+<ul>
+<li>验证方法：在 n8n 中创建一个实际业务工作流（如商品描述生成）</li>
+<li>预期结果：工作流执行成功，生成预期结果</li>
+<li>失败处理：逐步检查每个节点的配置和输出</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>多次调用稳定性测试</strong></p>
+
+<ul>
+<li>验证方法：连续执行工作流 3-5 次</li>
+<li>预期结果：每次都能成功执行</li>
+<li>失败处理：检查 API 限流、余额、网络稳定性</li>
+</ul></li>
+</ul>
+
+<h3 id="62-性能检查">6.2 性能检查</h3>
+
+<ul>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>响应速度正常</strong></p>
+
+<ul>
+<li>验证方法：记录 AI 调用的响应时间</li>
+<li>预期结果：一般在 5-30 秒内返回结果（取决于模型和请求复杂度）</li>
+<li>失败处理：检查网络速度、选择更快的模型</li>
+</ul></li>
+<li><p><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>资源占用合理</strong></p>
+
+<ul>
+<li>验证方法：打开"活动监视器"（在"应用程序/实用工具"中），查看 Docker 的资源使用</li>
+<li>预期结果：CPU 和内存使用在合理范围内（CPU &lt; 50%，内存 &lt; 2GB）</li>
+<li>失败处理：在 Docker Desktop 设置中调整资源限制</li>
+</ul></li>
+</ul>
+
+<hr />
+
+<h2 id="检查结果汇总">📊 检查结果汇总</h2>
+
+<p>完成所有检查后，请统计结果：</p>
+
+<h3 id="必需项检查结果">必需项检查结果</h3>
+
+<ul>
+<li><strong>n8n 工作流平台</strong>：<em>_</em> / 12 项通过</li>
+<li><strong>DeerAPI 配置</strong>：<em>_</em> / 10 项通过</li>
+<li><strong>n8n 与 DeerAPI 集成</strong>：<em>_</em> / 5 项通过</li>
+</ul>
+
+<h3 id="可选项检查结果">可选项检查结果</h3>
+
+<ul>
+<li><strong>钉钉集成</strong>：<em>_</em> / 8 项通过</li>
+<li><strong>飞书集成</strong>：<em>_</em> / 8 项通过</li>
+<li><strong>Cherry Studio</strong>：<em>_</em> / 9 项通过</li>
+</ul>
+
+<h3 id="综合功能检查结果">综合功能检查结果</h3>
+
+<ul>
+<li><strong>端到端测试</strong>：<em>_</em> / 4 项通过</li>
+</ul>
+
+<hr />
+
+<h2 id="常见问题处理">❓ 常见问题处理</h2>
+
+<h3 id="问题-1n8n-无法访问">问题 1：n8n 无法访问</h3>
+
+<p><strong>可能原因</strong>：<br />
+- Docker 容器未运行<br />
+- 端口被占用<br />
+- 防火墙阻止</p>
+
+<p><strong>解决方案</strong>：<br />
+1. 运行 <code>docker ps</code> 检查容器状态<br />
+2. 运行 <code>lsof -i :5678</code> 检查端口占用<br />
+3. 检查 Mac 防火墙设置（系统偏好设置 → 安全性与隐私 → 防火墙）</p>
+
+<h3 id="问题-2deerapi-调用失败">问题 2：DeerAPI 调用失败</h3>
+
+<p><strong>可能原因</strong>：<br />
+- API 密钥错误<br />
+- 账户余额不足<br />
+- 网络连接问题<br />
+- API 端点地址错误</p>
+
+<p><strong>解决方案</strong>：<br />
+1. 重新复制 API 密钥，确保无多余空格<br />
+2. 登录 DeerAPI 控制台检查余额<br />
+3. 测试网络连接（在终端运行 <code>ping api.deerapi.com</code>）<br />
+4. 确认 API 端点地址正确</p>
+
+<h3 id="问题-3工作流执行失败">问题 3：工作流执行失败</h3>
+
+<p><strong>可能原因</strong>：<br />
+- 节点配置错误<br />
+- 数据格式不匹配<br />
+- 超时设置过短</p>
+
+<p><strong>解决方案</strong>：<br />
+1. 逐个节点测试，定位问题节点<br />
+2. 检查节点输入输出数据格式<br />
+3. 增加超时时间设置</p>
+
+<h3 id="问题-4docker-desktop-无法启动">问题 4：Docker Desktop 无法启动</h3>
+
+<p><strong>可能原因</strong>：<br />
+- 系统版本过低<br />
+- 权限不足<br />
+- 资源不足</p>
+
+<p><strong>解决方案</strong>：<br />
+1. 确保 macOS 版本为 10.15 或更高<br />
+2. 确保有管理员权限<br />
+3. 检查可用磁盘空间和内存</p>
+
+<hr />
+
+<h2 id="检查完成确认">✅ 检查完成确认</h2>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>所有必需项检查已完成</strong></li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>所有必需项检查已通过</strong></li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已记录未通过的检查项，并制定解决计划</strong></li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>已进行端到端功能测试</strong></li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>环境已准备就绪，可以开始培训</strong></li>
+</ul>
+
+<hr />
+
+<h2 id="获取帮助">📞 获取帮助</h2>
+
+<p>如果检查过程中遇到无法解决的问题：</p>
+
+<ol>
+<li><p><strong>查看文档</strong>：</p>
+
+<ul>
+<li>《n8n一键安装-Mac版/常见问题排查.md》</li>
+<li>《DeerAPI购买配置指南.md》</li>
+<li>《CherryStudio配置说明-Mac版.md》</li>
+</ul></li>
+<li><p><strong>查看日志</strong>：</p>
+
+<ul>
+<li>Docker 日志：在终端运行 <code>docker logs n8n</code></li>
+<li>n8n 日志：在 n8n 界面查看执行历史</li>
+<li>Cherry Studio 日志：应用设置中查看</li>
+</ul></li>
+<li><p><strong>联系支持</strong>：</p>
+
+<ul>
+<li>培训讲师</li>
+<li>DeerAPI 官方客服</li>
+<li>n8n 社区论坛</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<p><strong>文档版本</strong>：v1.0 (Mac)<br />
+<strong>创建日期</strong>：2026-01-16<br />
+<strong>适用培训</strong>：电商 AI 工作流培训（Mac 版）<br />
+<strong>系统要求</strong>：macOS 10.15 或更高版本</p>
+
+<p>祝您检查顺利！</p>
+
+    </div>
+
+    <script>
+        // Back to top button
+        window.onscroll = function() {
+            var btn = document.querySelector('.back-to-top');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Keyboard shortcut for printing
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>

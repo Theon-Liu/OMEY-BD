@@ -1,0 +1,125 @@
+# Immunology DD Rule Pack
+# 免疫领域尽调规则集
+# Target Domain: Immunology / Inflammation / Autoimmune
+# @version 1.0.0
+# @updated 2026-01-27
+
+immunology_dd_policy:
+
+  global_principles:
+    buyer_mode: true                      # 买方视角
+    narrative_skepticism: high            # 对卖方叙事保持怀疑
+    require_multi_source_validation: true # 必须多源验证
+
+  # ============================
+  # 竞争格局扫描规则
+  # ============================
+  competition_scan:
+    enabled: true
+
+    mandatory_sources:
+      - clinicaltrials.gov
+      - pubmed
+      - company_announcements
+
+    phase_coverage:
+      minimum_phase: PHASE2
+      include_phase3: true
+
+    scope_requirements:
+      require_full_pipeline_map: true      # 必须全赛道扫描
+      require_mechanism_segmentation: true # 必须按机制分类
+      require_timeline_map: true           # 必须有时间线
+
+    forbidden_shortcuts:
+      - representative_competitor_only     # 禁止只看代表性竞品
+      - seller_defined_peer_set            # 禁止用卖方定义的竞品集
+
+    risk_flags:
+      - first_mover_claim_requires_validation  # First mover 声明需验证
+      - fast_follower_discount_required        # Fast follower 需折价
+      - crowded_mechanism_penalty              # 拥挤赛道需惩罚
+
+  # ============================
+  # Sponsor 尽调规则
+  # ============================
+  sponsor_dd:
+    enabled: true
+
+    mandatory_checks:
+      - financing_history      # 融资历史
+      - prior_license_deals    # 既往 BD 历史
+      - regulatory_track_record # 监管记录
+      - core_therapy_focus     # 核心治疗领域
+
+    red_flags:
+      - single_asset_company           # 单资产公司
+      - no_prior_outlicensing          # 无 out-license 经验
+      - serial_pivot_strategy          # 频繁转型
+      - management_turnover            # 管理层频繁变动
+
+    weight_adjustment:
+      inexperienced_sponsor_discount: true  # 新 sponsor 自动折价
+
+  # ============================
+  # 临床数据规则
+  # ============================
+  clinical_evidence:
+    seller_material_weight: low  # 卖方材料权重低
+
+    mandatory_validation:
+      - clinicaltrials_registry
+      - peer_review_publication
+
+    confidence_scoring:
+      randomized_controlled_trial: high
+      single_arm_study: low
+      poster_only_data: very_low
+      seller_deck: lowest
+
+    # RA 适应症终点规则
+    endpoint_rules_ra:
+      preferred_endpoints:
+        - ACR50
+        - ACR70
+        - DAS28_CRP
+      secondary_only_penalty: true
+
+    # CSU 适应症终点规则
+    endpoint_rules_csu:
+      preferred_endpoints:
+        - UAS7
+        - ISS7
+      early_response_bonus: true
+
+    safety_evaluation:
+      mandatory_flags:
+        - infection_risk
+        - thromboembolic_signal
+        - malignancy_risk
+        - reproductive_toxicity
+
+      regulatory_memory:
+        jak_class_label_risk: true  # JAK 类药物标签风险
+
+  # ============================
+  # 商业现实约束
+  # ============================
+  commercial_assessment:
+    biologics_reference_required: true
+    payer_pressure_assumption: high
+    biosimilar_erosion_considered: true
+
+    oral_small_molecule_entry_penalty:
+      crowded_indication: true
+
+  # ============================
+  # 投委会门禁
+  # ============================
+  decision_gates:
+    block_ic_submission_if:
+      - no_external_validation
+      - no_competition_scan
+      - no_sponsor_dd
+
+    require_red_team_review: true

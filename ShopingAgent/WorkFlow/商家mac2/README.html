@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>README</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20mm;
+            }
+            @page {
+                size: A4;
+                margin: 20mm;
+            }
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #333;
+            font-size: 14px;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #2c3e50;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 12px;
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 10px;
+            margin-top: 32px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #34495e;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            color: #34495e;
+        }
+
+        code {
+            background-color: #f5f5f5;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 0.9em;
+            color: #e74c3c;
+            border: 1px solid #e1e4e8;
+        }
+
+        pre {
+            background-color: #f8f8f8;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #e1e4e8;
+            page-break-inside: avoid;
+            line-height: 1.4;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #333;
+            border: none;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            page-break-inside: avoid;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+            margin: 12px 0;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        li input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #666;
+            background-color: #f9f9f9;
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin: 16px 0;
+        }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.2s;
+        }
+
+        a:hover {
+            border-bottom: 1px solid #3498db;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 32px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .print-button:hover {
+            background-color: #2980b9;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            transition: background-color 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: #7f8c8d;
+        }
+
+        @media print {
+            .print-button, .back-to-top {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            body {
+                background-color: white;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ 打印/保存PDF</button>
+    <button class="back-to-top" onclick="scrollToTop()">↑</button>
+
+    <div class="container">
+        <h1 id="商家培训资料包mac-版">商家培训资料包（Mac 版）</h1>
+
+<h2 id="资料包说明">📦 资料包说明</h2>
+
+<p>本资料包包含商家培训所需的所有文档和工具，专为 <strong>Mac 用户</strong>定制。</p>
+
+<p><strong>系统要求</strong>：macOS 10.15 (Catalina) 或更高版本</p>
+
+<hr />
+
+<h2 id="新手必读">⚠️ 新手必读</h2>
+
+<p>如果您是第一次使用命令行（终端），请先阅读下方的 <a href="#命令行快速入门">📖 命令行快速入门</a> 章节。</p>
+
+<p>这将帮助您理解后续步骤中的命令操作，只需 2-3 分钟。</p>
+
+<hr />
+
+<h2 id="文件清单">📂 文件清单</h2>
+
+<h3 id="核心文档">核心文档</h3>
+
+<ol>
+<li><strong>环境检查清单-Mac版.md / .html</strong> - 环境验证清单（Mac 专用）</li>
+<li><strong>DeerAPI购买配置指南.md / .html</strong> - DeerAPI 购买和配置教程</li>
+<li><strong>CherryStudio配置说明-Mac版.md / .html</strong> - Cherry Studio 配置指南（Mac 专用）</li>
+</ol>
+
+<h3 id="安装脚本">安装脚本</h3>
+
+<ol>
+<li><strong>install-docker.sh</strong> - Docker Desktop 安装脚本（Mac 版）</li>
+<li><strong>n8n-install-mac.sh</strong> - n8n 一键安装脚本（Mac 版）</li>
+<li><strong>install-cherry-studio.sh</strong> - Cherry Studio 安装脚本（Mac 版）</li>
+<li><strong>open-checklist.command</strong> - 打开检查清单（双击运行）</li>
+</ol>
+
+<hr />
+
+<h2 id="命令行快速入门">📖 命令行快速入门</h2>
+
+<p>本资料包的安装过程需要使用 Mac 的"终端"（Terminal）来运行命令。如果您不熟悉终端，请阅读本节。</p>
+
+<h3 id="什么是终端">什么是终端？</h3>
+
+<p>终端是 Mac 系统自带的一个程序，可以通过输入命令来操作电脑。终端窗口通常是白色或黑色背景。</p>
+
+<h3 id="如何打开终端">如何打开终端？</h3>
+
+<p><strong>最简单的方法</strong>：<br />
+1. 按键盘上的 <strong>Command (⌘) + 空格键</strong><br />
+2. 在弹出的搜索框中输入：<strong>Terminal</strong> 或 <strong>终端</strong><br />
+3. 按回车键打开</p>
+
+<p><strong>其他方法</strong>：<br />
+- 在"应用程序" → "实用工具"中找到"终端"<br />
+- 在程序坞（Dock）中添加终端图标，方便快速打开</p>
+
+<h3 id="如何使用终端">如何使用终端？</h3>
+
+<h4 id="1-输入命令">1. 输入命令</h4>
+
+<ul>
+<li>在终端窗口中，会看到一个闪烁的光标（通常显示为 <code>用户名@MacBook ~ %</code>）</li>
+<li>直接输入命令，或使用 <strong>Command+V</strong> 粘贴命令</li>
+<li>例如：<code>cd ~/Downloads/商家mac</code></li>
+</ul>
+
+<h4 id="2-执行命令">2. 执行命令</h4>
+
+<ul>
+<li>输入完命令后，按键盘上的 <strong>回车键（Return）</strong></li>
+<li>命令就会立即执行</li>
+</ul>
+
+<h4 id="3-查看结果">3. 查看结果</h4>
+
+<ul>
+<li>命令执行后，会在下方显示结果</li>
+<li>如果成功，通常会显示成功信息或直接返回到命令提示符</li>
+<li>如果失败，会显示错误信息（红色文字）</li>
+</ul>
+
+<h3 id="示例演示">示例演示</h3>
+
+<p>假设要运行 <code>cd ~/Downloads/商家mac</code> 命令：</p>
+
+<pre><code>第1步：打开终端（Command + 空格，输入 Terminal）
+第2步：在终端中输入：cd ~/Downloads/商家mac
+第3步：按回车键
+第4步：如果成功，光标会移到下一行，没有错误提示
+</code></pre>
+
+<h3 id="常见问题">常见问题</h3>
+
+<p><strong>Q：我找不到终端怎么办？</strong><br />
+A：按 Command + 空格键，输入"Terminal"或"终端"，一定能找到。</p>
+
+<p><strong>Q：输入命令后没有反应？</strong><br />
+A：确保输入完命令后按了回车键（Return）。</p>
+
+<p><strong>Q：可以复制粘贴命令吗？</strong><br />
+A：可以！使用 Command+C 复制，Command+V 粘贴到终端。</p>
+
+<p><strong>Q：显示"command not found"怎么办？</strong><br />
+A：可能是命令输入错误，或者软件未安装。请仔细检查命令拼写。</p>
+
+<p><strong>Q：需要输入密码吗？</strong><br />
+A：某些命令（如安装软件）可能需要输入您的 Mac 登录密码。输入时不会显示字符，这是正常的，输入完按回车即可。</p>
+
+<hr />
+
+<h2 id="使用流程">🚀 使用流程</h2>
+
+<h3 id="第零步安装-docker-desktop10-20分钟">第零步：安装 Docker Desktop（10-20分钟）</h3>
+
+<p>Docker Desktop 是运行 n8n 的必需软件。</p>
+
+<p><strong>方式一：使用安装脚本（推荐）</strong></p>
+
+<ol>
+<li><p><strong>打开终端</strong>：</p>
+
+<ul>
+<li>按 Command + 空格键</li>
+<li>输入"Terminal"并打开</li>
+</ul></li>
+<li><p><strong>进入资料包目录</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/Downloads/商家mac
+<span class="c1"># 或者您存放资料包的实际路径</span>
+</code></pre>
+</div>
+
+<p>💡 <strong>说明</strong>：<code>cd</code> 是"change directory"的缩写，用于切换到指定的文件夹。<code>~/Downloads/商家mac</code> 表示您下载的资料包所在位置。</p></li>
+<li><p><strong>给脚本添加执行权限</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>install-docker.sh
+chmod<span class="w"> </span>+x<span class="w"> </span>n8n-install-mac.sh
+chmod<span class="w"> </span>+x<span class="w"> </span>install-cherry-studio.sh
+chmod<span class="w"> </span>+x<span class="w"> </span>open-checklist.command
+</code></pre>
+</div></li>
+<li><p><strong>运行 Docker 安装脚本</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code>./install-docker.sh
+</code></pre>
+</div></li>
+<li><p><strong>按照脚本提示操作</strong>：</p>
+
+<ul>
+<li>选择安装方式（Homebrew 或手动下载）</li>
+<li>如果选择 Homebrew，可能需要输入密码</li>
+<li>等待下载和安装完成</li>
+<li>启动 Docker Desktop 并同意服务条款</li>
+<li>等待 Docker 完全启动</li>
+</ul></li>
+</ol>
+
+<p><strong>方式二：手动安装</strong></p>
+
+<ol>
+<li><p><strong>下载 Docker Desktop</strong>：</p>
+
+<ul>
+<li>访问：https://www.docker.com/products/docker-desktop</li>
+<li>点击"Download for Mac"</li>
+<li>根据您的芯片类型选择：
+<ul>
+<li>Apple Silicon (M1/M2/M3)：选择 "Mac with Apple chip"</li>
+<li>Intel 芯片：选择 "Mac with Intel chip"</li>
+</ul></li>
+</ul></li>
+<li><p><strong>安装 Docker Desktop</strong>：</p>
+
+<ul>
+<li>双击下载的 Docker.dmg 文件</li>
+<li>将 Docker 图标拖到"应用程序"文件夹</li>
+</ul></li>
+<li><p><strong>启动 Docker Desktop</strong>：</p>
+
+<ul>
+<li>在"应用程序"中找到 Docker</li>
+<li>双击启动</li>
+<li>首次启动需要输入密码授权</li>
+<li>同意服务条款</li>
+<li>等待顶部菜单栏的 Docker 图标显示正常</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<h3 id="第一步安装-n8n-工作流平台5-10分钟">第一步：安装 n8n 工作流平台（5-10分钟）</h3>
+
+<p><strong>前提条件</strong>：Docker Desktop 已安装并运行</p>
+
+<p><strong>安装步骤</strong>：</p>
+
+<ol>
+<li><p><strong>确认 Docker 正在运行</strong>：</p>
+
+<ul>
+<li>查看顶部菜单栏是否有 Docker 图标（鲸鱼）</li>
+<li>图标应该显示正常，不闪烁</li>
+</ul></li>
+<li><p><strong>运行 n8n 安装脚本</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code>./n8n-install-mac.sh
+</code></pre>
+</div></li>
+<li><p><strong>等待安装完成</strong>，然后访问 http://localhost:5678</p></li>
+<li><p><strong>创建 n8n 账号</strong>并登录</p></li>
+</ol>
+
+<hr />
+
+<h3 id="第二步购买和配置-deerapi15-20分钟">第二步：购买和配置 DeerAPI（15-20分钟）</h3>
+
+<ol>
+<li><p><strong>阅读购买指南</strong>：</p>
+
+<ul>
+<li>双击打开 <code>DeerAPI购买配置指南.html</code></li>
+<li>或在终端运行：<code>open DeerAPI购买配置指南.html</code></li>
+</ul></li>
+<li><p><strong>注册 DeerAPI 账号</strong>：</p>
+
+<ul>
+<li>访问 https://www.deerapi.com</li>
+<li>完成注册和实名认证</li>
+</ul></li>
+<li><p><strong>购买 API 节点</strong>：</p>
+
+<ul>
+<li>选择需要的 AI 模型（如 Claude、GPT）</li>
+<li>充值算力包或余额（建议至少 50 元）</li>
+</ul></li>
+<li><p><strong>获取 API 密钥</strong>：</p>
+
+<ul>
+<li>在控制台创建 API 密钥</li>
+<li>妥善保存密钥</li>
+</ul></li>
+<li><p><strong>在 n8n 中配置 DeerAPI</strong>：</p>
+
+<ul>
+<li>创建新工作流</li>
+<li>添加 HTTP Request 节点</li>
+<li>填入 DeerAPI 端点和密钥</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<h3 id="第三步安装-cherry-studio5-10分钟可选">第三步：安装 Cherry Studio（5-10分钟，可选）</h3>
+
+<p>Cherry Studio 是一个 AI 对话客户端，可以方便地测试 DeerAPI 连接。</p>
+
+<p><strong>安装步骤</strong>：</p>
+
+<ol>
+<li><p><strong>运行安装脚本</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code>./install-cherry-studio.sh
+</code></pre>
+</div></li>
+<li><p><strong>选择下载方式</strong>：</p>
+
+<ul>
+<li>自动下载（推荐）</li>
+<li>手动下载</li>
+</ul></li>
+<li><p><strong>等待安装完成</strong></p></li>
+<li><p><strong>首次打开可能需要授权</strong>：</p>
+
+<ul>
+<li>打开"系统偏好设置" → "安全性与隐私"</li>
+<li>点击"仍要打开"</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<h3 id="第四步配置-cherry-studio10-15分钟可选">第四步：配置 Cherry Studio（10-15分钟，可选）</h3>
+
+<ol>
+<li><p><strong>打开 Cherry Studio</strong></p></li>
+<li><p><strong>进入设置</strong>：</p>
+
+<ul>
+<li>点击左下角的设置图标</li>
+<li>或按 Command + ,</li>
+</ul></li>
+<li><p><strong>添加 DeerAPI 提供商</strong>：</p>
+
+<ul>
+<li>点击"模型提供商"</li>
+<li>点击"添加提供商"</li>
+<li>选择"自定义 OpenAI 兼容"</li>
+</ul></li>
+<li><p><strong>填写配置信息</strong>：</p>
+
+<ul>
+<li>名称：DeerAPI</li>
+<li>API 端点：https://api.deerapi.com/v1</li>
+<li>API 密钥：您的 DeerAPI 密钥</li>
+</ul></li>
+<li><p><strong>测试连接</strong>：</p>
+
+<ul>
+<li>点击"测试连接"按钮</li>
+<li>确认连接成功</li>
+</ul></li>
+<li><p><strong>开始使用</strong>：</p>
+
+<ul>
+<li>创建新对话</li>
+<li>选择 DeerAPI 提供的模型</li>
+<li>开始对话</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<h3 id="第五步环境检查15-30分钟">第五步：环境检查（15-30分钟）</h3>
+
+<p>完成所有安装后，使用环境检查清单验证配置：</p>
+
+<ol>
+<li><p><strong>打开检查清单</strong>：</p>
+
+<ul>
+<li>双击 <code>open-checklist.command</code></li>
+<li>或在终端运行：<code>open 环境检查清单-Mac版.html</code></li>
+</ul></li>
+<li><p><strong>逐项检查</strong>：</p>
+
+<ul>
+<li>按照清单顺序检查每一项</li>
+<li>在 Markdown 文件中标记完成状态（<code>[x]</code>）</li>
+<li>或打印后用笔打勾</li>
+</ul></li>
+<li><p><strong>处理失败项</strong>：</p>
+
+<ul>
+<li>查看"失败处理"部分的解决方案</li>
+<li>参考相关文档排查问题</li>
+</ul></li>
+<li><p><strong>确认完成</strong>：</p>
+
+<ul>
+<li>所有必需项都通过</li>
+<li>填写检查结果汇总</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<h2 id="文档说明">📖 文档说明</h2>
+
+<h3 id="环境检查清单-mac版">环境检查清单-Mac版</h3>
+
+<ul>
+<li><strong>用途</strong>：验证所有环境是否正确安装配置</li>
+<li><strong>特点</strong>：
+<ul>
+<li>详细的终端操作指南（Mac 专用）</li>
+<li>使用 <code>grep</code> 而不是 <code>findstr</code></li>
+<li>使用 <code>lsof</code> 检查端口</li>
+<li>无 WSL2 相关检查</li>
+<li>Docker Desktop for Mac 特定说明</li>
+</ul></li>
+</ul>
+
+<h3 id="deerapi购买配置指南">DeerAPI购买配置指南</h3>
+
+<ul>
+<li><strong>用途</strong>：指导购买和配置 DeerAPI 服务</li>
+<li><strong>内容</strong>：注册、购买、充值、获取密钥、配置使用</li>
+<li><strong>注意</strong>：此文档与平台无关，Mac 和 Windows 通用</li>
+</ul>
+
+<h3 id="cherrystudio配置说明-mac版">CherryStudio配置说明-Mac版</h3>
+
+<ul>
+<li><strong>用途</strong>：指导安装和配置 Cherry Studio（Mac 版）</li>
+<li><strong>特点</strong>：
+<ul>
+<li>Mac 专用安装步骤</li>
+<li>使用 Command 键而不是 Ctrl 键</li>
+<li>Mac 安全设置说明</li>
+<li>.dmg 安装包说明</li>
+</ul></li>
+</ul>
+
+<hr />
+
+<h2 id="脚本说明">🛠️ 脚本说明</h2>
+
+<h3 id="install-dockersh">install-docker.sh</h3>
+
+<ul>
+<li><strong>功能</strong>：安装 Docker Desktop for Mac</li>
+<li><strong>特点</strong>：
+<ul>
+<li>支持两种安装方式：Homebrew 自动安装或手动下载安装</li>
+<li>自动检测芯片类型（Intel / Apple Silicon）</li>
+<li>检查 Homebrew 是否安装，如未安装可选择安装</li>
+<li>引导用户启动 Docker Desktop 并同意服务条款</li>
+<li>自动验证 Docker 是否正常运行</li>
+</ul></li>
+<li><strong>注意</strong>：
+<ul>
+<li>使用 Homebrew 安装时可能需要输入密码</li>
+<li>下载大小约 500MB-1GB，需要良好的网络连接</li>
+<li>首次启动 Docker Desktop 需要用户手动同意服务条款</li>
+</ul></li>
+</ul>
+
+<h3 id="n8n-install-macsh">n8n-install-mac.sh</h3>
+
+<ul>
+<li><strong>功能</strong>：一键安装 n8n 工作流平台</li>
+<li><strong>前提条件</strong>：Docker Desktop 已安装并运行</li>
+<li><strong>检查项</strong>：
+<ul>
+<li>Docker Desktop 是否安装</li>
+<li>Docker 是否运行</li>
+<li>是否已存在 n8n 容器</li>
+</ul></li>
+<li><strong>操作</strong>：
+<ul>
+<li>创建数据目录 ~/.n8n</li>
+<li>创建并启动 n8n 容器</li>
+<li>映射端口 5678</li>
+</ul></li>
+</ul>
+
+<h3 id="install-cherry-studiosh">install-cherry-studio.sh</h3>
+
+<ul>
+<li><strong>功能</strong>：安装 Cherry Studio</li>
+<li><strong>特点</strong>：
+<ul>
+<li>自动检测芯片类型（Intel / Apple Silicon）</li>
+<li>支持自动下载和手动下载</li>
+<li>自动挂载 .dmg 并复制到应用程序文件夹</li>
+</ul></li>
+<li><strong>注意</strong>：首次运行需要在"安全性与隐私"中授权</li>
+</ul>
+
+<h3 id="open-checklistcommand">open-checklist.command</h3>
+
+<ul>
+<li><strong>功能</strong>：在浏览器中打开环境检查清单</li>
+<li><strong>使用</strong>：双击即可运行</li>
+<li><strong>注意</strong>：首次运行可能需要授权执行权限</li>
+</ul>
+
+<hr />
+
+<h2 id="重要提示">⚠️ 重要提示</h2>
+
+<h3 id="关于脚本执行权限">关于脚本执行权限</h3>
+
+<p>Mac 的安全机制要求脚本必须有执行权限才能运行。</p>
+
+<p><strong>添加执行权限的方法</strong>：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 进入资料包目录</span>
+<span class="nb">cd</span><span class="w"> </span>~/Downloads/商家mac
+
+<span class="c1"># 给所有脚本添加执行权限</span>
+chmod<span class="w"> </span>+x<span class="w"> </span>*.sh<span class="w"> </span>*.command
+</code></pre>
+</div>
+
+<h3 id="关于-gatekeeper-安全提示">关于 Gatekeeper 安全提示</h3>
+
+<p>首次运行脚本或应用时，Mac 可能会提示"无法打开，因为无法验证开发者"。</p>
+
+<p><strong>解决方法</strong>：</p>
+
+<ol>
+<li>打开"系统偏好设置"</li>
+<li>进入"安全性与隐私"</li>
+<li>在"通用"标签页中，点击"仍要打开"</li>
+</ol>
+
+<p>或者使用命令行：</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># 允许运行特定脚本</span>
+xattr<span class="w"> </span>-d<span class="w"> </span>com.apple.quarantine<span class="w"> </span>n8n-install-mac.sh
+</code></pre>
+</div>
+
+<h3 id="关于-docker-desktop">关于 Docker Desktop</h3>
+
+<ul>
+<li><strong>系统要求</strong>：macOS 10.15 或更高</li>
+<li><strong>芯片支持</strong>：Intel 和 Apple Silicon (M1/M2/M3) 都支持</li>
+<li><strong>资源配置</strong>：建议分配至少 4GB 内存和 2 个 CPU 核心</li>
+</ul>
+
+<hr />
+
+<h2 id="常见问题-2">❓ 常见问题</h2>
+
+<h3 id="q1如何打开终端">Q1：如何打开终端？</h3>
+
+<p><strong>A</strong>：按 Command + 空格键，输入"Terminal"，按回车。</p>
+
+<h3 id="q2脚本提示permission-denied">Q2：脚本提示"Permission denied"？</h3>
+
+<p><strong>A</strong>：需要添加执行权限，运行：<code>chmod +x 脚本名.sh</code></p>
+
+<h3 id="q3docker-desktop-无法启动">Q3：Docker Desktop 无法启动？</h3>
+
+<p><strong>A</strong>：<br />
+- 检查 macOS 版本是否为 10.15 或更高<br />
+- 检查是否有足够的磁盘空间和内存<br />
+- 尝试重启 Mac</p>
+
+<h3 id="q4n8n-无法访问">Q4：n8n 无法访问？</h3>
+
+<p><strong>A</strong>：<br />
+- 确认 Docker 容器正在运行：<code>docker ps</code><br />
+- 检查端口是否被占用：<code>lsof -i :5678</code><br />
+- 查看容器日志：<code>docker logs n8n</code></p>
+
+<h3 id="q5cherry-studio-无法打开">Q5：Cherry Studio 无法打开？</h3>
+
+<p><strong>A</strong>：<br />
+- 在"系统偏好设置" → "安全性与隐私"中点击"仍要打开"<br />
+- 或运行：<code>xattr -d com.apple.quarantine "/Applications/Cherry Studio.app"</code></p>
+
+<hr />
+
+<h2 id="获取帮助">📞 获取帮助</h2>
+
+<p>如果遇到问题：</p>
+
+<ol>
+<li><p><strong>查看文档</strong>：</p>
+
+<ul>
+<li>环境检查清单中的"常见问题处理"部分</li>
+<li>各个配置文档的故障排查章节</li>
+</ul></li>
+<li><p><strong>查看日志</strong>：</p>
+
+<ul>
+<li>Docker 日志：<code>docker logs n8n</code></li>
+<li>系统日志：打开"控制台"应用查看</li>
+</ul></li>
+<li><p><strong>联系支持</strong>：</p>
+
+<ul>
+<li>培训讲师</li>
+<li>DeerAPI 官方客服</li>
+<li>n8n 社区论坛</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<h2 id="版本信息">📝 版本信息</h2>
+
+<ul>
+<li><strong>版本</strong>：v1.0 (Mac)</li>
+<li><strong>创建日期</strong>：2026-01-16</li>
+<li><strong>适用系统</strong>：macOS 10.15 或更高版本</li>
+<li><strong>适用培训</strong>：电商 AI 工作流培训</li>
+</ul>
+
+<hr />
+
+<h2 id="下一步">🎯 下一步</h2>
+
+<p>完成所有安装和配置后：</p>
+
+<ol>
+<li>✅ 使用环境检查清单验证配置</li>
+<li>✅ 确保所有必需项都通过</li>
+<li>✅ 准备参加培训课程</li>
+<li>✅ 开始构建您的 AI 工作流！</li>
+</ol>
+
+<p>祝您学习愉快！🎉</p>
+
+    </div>
+
+    <script>
+        // Back to top button
+        window.onscroll = function() {
+            var btn = document.querySelector('.back-to-top');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Keyboard shortcut for printing
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>

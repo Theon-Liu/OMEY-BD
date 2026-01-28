@@ -1,0 +1,39 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-VpOGjiBH5FgPheAuFmIT0dB5DxT4hq8unejzETxdYyoLziJR",
+    "ANTHROPIC_BASE_URL": "https://dd.lvis.lol",
+    "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
+    "DISABLE_TELEMETRY": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(powershell -Command:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(dir /b \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\")",
+      "Bash(gh auth:*)",
+      "Bash(where:*)",
+      "Bash(winget install:*)",
+      "Bash(export PATH=\"$PATH:/c/Program Files/GitHub CLI\")",
+      "Bash(\"/c/Program Files/GitHub CLI/gh.exe\" auth status)",
+      "Bash(\"/c/Program Files/GitHub CLI/gh.exe\" auth login -h github.com -p https -w)",
+      "Bash(git init:*)",
+      "Bash(\"/c/Program Files/GitHub CLI/gh.exe\" repo create CladueProject --private --source=\"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\" --push)",
+      "Bash(git add:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "memory"
+  ],
+  "statusLine": {
+    "type": "command",
+    "command": "ccline",
+    "padding": 0
+  },
+  "MAX_THINKING_TOKENS": "10000",
+  "maxContextTokens": 200000,
+  "verbose": false
+}

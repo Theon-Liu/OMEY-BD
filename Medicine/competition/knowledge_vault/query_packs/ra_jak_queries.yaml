@@ -1,0 +1,71 @@
+# RA JAK Inhibitors Query Pack
+# 类风湿关节炎 JAK 抑制剂查询包
+
+query_pack:
+  name: "RA JAK Inhibitors"
+  version: "1.0"
+  indication: "Rheumatoid Arthritis"
+  mechanism_class: "JAK inhibitors"
+
+queries:
+  clinicaltrials:
+    base_query: |
+      (Rheumatoid Arthritis) AND
+      (JAK inhibitor OR Janus kinase OR tofacitinib OR baricitinib OR
+       upadacitinib OR filgotinib OR peficitinib OR ritlecitinib OR
+       ivarmacitinib OR jaktinib)
+
+    phase_filter:
+      phase_2: "Phase 2"
+      phase_3: "Phase 3"
+
+    status_filter:
+      - "Recruiting"
+      - "Active, not recruiting"
+      - "Completed"
+      - "Enrolling by invitation"
+
+  pubmed:
+    base_query: |
+      ("Arthritis, Rheumatoid"[MeSH] OR "rheumatoid arthritis"[tiab]) AND
+      ("Janus Kinases"[MeSH] OR "JAK inhibitor"[tiab] OR "tofacitinib"[tiab] OR
+       "baricitinib"[tiab] OR "upadacitinib"[tiab] OR "filgotinib"[tiab])
+
+    filters:
+      publication_types:
+        - "Clinical Trial"
+        - "Randomized Controlled Trial"
+      date_range: "2019:2026"
+
+known_drugs:
+  approved:
+    - name: "Tofacitinib"
+      brand: "Xeljanz"
+      company: "Pfizer"
+      target: "JAK1/3"
+
+    - name: "Baricitinib"
+      brand: "Olumiant"
+      company: "Eli Lilly"
+      target: "JAK1/2"
+
+    - name: "Upadacitinib"
+      brand: "Rinvoq"
+      company: "AbbVie"
+      target: "JAK1"
+
+    - name: "Filgotinib"
+      brand: "Jyseleca"
+      company: "Galapagos/Gilead"
+      target: "JAK1"
+
+  in_development:
+    - name: "Peficitinib"
+      company: "Astellas"
+      target: "Pan-JAK"
+      region: "Japan"
+
+    - name: "Ivarmacitinib"
+      company: "Hengrui"
+      target: "JAK1"
+      region: "China"

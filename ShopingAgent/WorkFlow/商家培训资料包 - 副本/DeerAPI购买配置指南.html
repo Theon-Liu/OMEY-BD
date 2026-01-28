@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>DeerAPI购买配置指南</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20mm;
+            }
+            @page {
+                size: A4;
+                margin: 20mm;
+            }
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #333;
+            font-size: 14px;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #2c3e50;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 12px;
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 10px;
+            margin-top: 32px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #34495e;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            color: #34495e;
+        }
+
+        code {
+            background-color: #f5f5f5;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 0.9em;
+            color: #e74c3c;
+            border: 1px solid #e1e4e8;
+        }
+
+        pre {
+            background-color: #f8f8f8;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #e1e4e8;
+            page-break-inside: avoid;
+            line-height: 1.4;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #333;
+            border: none;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            page-break-inside: avoid;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+            margin: 12px 0;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        li input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #666;
+            background-color: #f9f9f9;
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin: 16px 0;
+        }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.2s;
+        }
+
+        a:hover {
+            border-bottom: 1px solid #3498db;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 32px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .print-button:hover {
+            background-color: #2980b9;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            transition: background-color 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: #7f8c8d;
+        }
+
+        @media print {
+            .print-button, .back-to-top {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            body {
+                background-color: white;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ 打印/保存PDF</button>
+    <button class="back-to-top" onclick="scrollToTop()">↑</button>
+
+    <div class="container">
+        <h1 id="deerapi-购买与配置完整指南">DeerAPI 购买与配置完整指南</h1>
+
+<h2 id="文档说明">📋 文档说明</h2>
+
+<p>本指南将详细指导您完成 DeerAPI 的注册、购买和配置全流程，确保您能够在 n8n 工作流中正常使用 AI 模型服务。</p>
+
+<p><strong>预计完成时间</strong>：15-20分钟<br />
+<strong>前置要求</strong>：已完成 Docker 和 n8n 的安装</p>
+
+<hr />
+
+<h2 id="什么是-deerapi">🎯 什么是 DeerAPI</h2>
+
+<p>DeerAPI 是一个 AI 模型 API 聚合服务平台，提供：<br />
+- 多种主流 AI 模型接口（GPT、Claude、通义千问等）<br />
+- 统一的 API 调用格式<br />
+- 灵活的计费方式<br />
+- 稳定的服务质量</p>
+
+<p><strong>为什么需要 DeerAPI？</strong><br />
+- 简化 AI 模型接入流程<br />
+- 无需分别注册多个 AI 服务商<br />
+- 统一管理和监控 API 使用情况<br />
+- 成本可控，按需付费</p>
+
+<hr />
+
+<h2 id="第一步注册-deerapi-账号">第一步：注册 DeerAPI 账号</h2>
+
+<h3 id="11-访问官网">1.1 访问官网</h3>
+
+<ol>
+<li>打开浏览器（推荐使用 Chrome 或 Edge）</li>
+<li>访问 DeerAPI 官网：<strong>https://www.deerapi.com</strong></li>
+<li>如果网页加载缓慢，请检查网络连接</li>
+</ol>
+
+<h3 id="12-创建账号">1.2 创建账号</h3>
+
+<ol>
+<li>点击页面右上角的 <strong>"注册"</strong> 或 <strong>"登录"</strong> 按钮</li>
+<li>选择 <strong>"注册新账号"</strong></li>
+<li><p>填写注册信息：</p>
+
+<ul>
+<li><strong>邮箱地址</strong>：填写您的常用邮箱（用于接收验证码和通知）</li>
+<li><strong>登录密码</strong>：设置一个安全的密码（建议包含大小写字母、数字和符号）</li>
+<li><strong>确认密码</strong>：再次输入密码</li>
+<li><strong>验证码</strong>：输入图片验证码或短信验证码</li>
+</ul></li>
+<li><p>勾选 <strong>"我已阅读并同意服务条款"</strong></p></li>
+<li>点击 <strong>"注册"</strong> 按钮</li>
+</ol>
+
+<h3 id="13-邮箱验证">1.3 邮箱验证</h3>
+
+<ol>
+<li>注册后，系统会发送验证邮件到您的邮箱</li>
+<li>打开邮箱，查找来自 DeerAPI 的邮件</li>
+<li>点击邮件中的 <strong>"验证链接"</strong> 或输入验证码</li>
+<li>验证成功后，返回 DeerAPI 网站登录</li>
+</ol>
+
+<p><strong>注意事项</strong>：<br />
+- 如果没有收到邮件，检查垃圾邮件文件夹<br />
+- 验证链接通常在 24 小时内有效<br />
+- 可以点击 "重新发送验证邮件" 重新获取</p>
+
+<hr />
+
+<h2 id="第二步了解产品和套餐">第二步：了解产品和套餐</h2>
+
+<h3 id="21-deerapi-产品类型">2.1 DeerAPI 产品类型</h3>
+
+<p>登录后，进入 <strong>"产品中心"</strong> 或 <strong>"套餐购买"</strong> 页面，您会看到：</p>
+
+<h4 id="1-api-节点必购">1. API 节点（必购）</h4>
+
+<p><strong>作用</strong>：获得调用 AI 模型的接口权限<br />
+<strong>说明</strong>：<br />
+- 类似于"入场券"，购买后才能使用 API 服务<br />
+- 通常按月或按年订阅<br />
+- 不同套餐提供不同的并发数和功能</p>
+
+<p><strong>推荐套餐</strong>：<br />
+- <strong>基础版</strong>：适合个人学习和小规模使用<br />
+- <strong>标准版</strong>：适合中小企业日常使用<br />
+- <strong>专业版</strong>：适合大规模商业应用</p>
+
+<h4 id="2-算力包调用次数必购">2. 算力包/调用次数（必购）</h4>
+
+<p><strong>作用</strong>：支付 AI 模型调用的实际费用<br />
+<strong>说明</strong>：<br />
+- 每次调用 AI 模型都会消耗算力<br />
+- 不同模型消耗的算力不同（GPT-4 &gt; GPT-3.5）<br />
+- 算力用完后需要充值或购买新的算力包</p>
+
+<p><strong>计费方式</strong>：<br />
+- 按 Token 计费（输入 Token + 输出 Token）<br />
+- 或按调用次数计费<br />
+- 通常有套餐包优惠</p>
+
+<h3 id="22-如何选择套餐">2.2 如何选择套餐</h3>
+
+<p>根据您的使用场景选择：</p>
+
+<table>
+<thead>
+<tr>
+  <th>使用场景</th>
+  <th>推荐配置</th>
+  <th>预估费用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>学习测试</td>
+  <td>基础版节点 + 小算力包</td>
+  <td>50-100元/月</td>
+</tr>
+<tr>
+  <td>小规模商用</td>
+  <td>标准版节点 + 中算力包</td>
+  <td>200-500元/月</td>
+</tr>
+<tr>
+  <td>大规模商用</td>
+  <td>专业版节点 + 大算力包</td>
+  <td>1000元以上/月</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>建议</strong>：<br />
+- 首次购买建议选择小套餐，测试后再扩容<br />
+- 关注平台的优惠活动和新用户福利<br />
+- 咨询培训讲师获取推荐配置</p>
+
+<hr />
+
+<h2 id="第三步购买-api-节点和算力">第三步：购买 API 节点和算力</h2>
+
+<h3 id="31-选择套餐">3.1 选择套餐</h3>
+
+<ol>
+<li>登录 DeerAPI 控制台</li>
+<li>点击 <strong>"产品购买"</strong> 或 <strong>"套餐中心"</strong></li>
+<li>浏览可用的套餐选项</li>
+<li>根据需求选择：
+<ul>
+<li>API 节点类型（基础版/标准版/专业版）</li>
+<li>订阅时长（月付/季付/年付）</li>
+<li>算力包规格</li>
+</ul></li>
+</ol>
+
+<h3 id="32-加入购物车">3.2 加入购物车</h3>
+
+<ol>
+<li>点击套餐下方的 <strong>"立即购买"</strong> 或 <strong>"加入购物车"</strong></li>
+<li>如果需要购买多个产品，继续添加</li>
+<li>确认购物车中的商品和价格</li>
+</ol>
+
+<h3 id="33-确认订单">3.3 确认订单</h3>
+
+<ol>
+<li>点击 <strong>"去结算"</strong> 或 <strong>"立即支付"</strong></li>
+<li>核对订单信息：
+<ul>
+<li>产品名称和规格</li>
+<li>购买数量和时长</li>
+<li>总金额</li>
+</ul></li>
+<li>选择支付方式：
+<ul>
+<li>支付宝</li>
+<li>微信支付</li>
+<li>银行卡支付</li>
+<li>企业对公转账（需联系客服）</li>
+</ul></li>
+</ol>
+
+<h3 id="34-完成支付">3.4 完成支付</h3>
+
+<ol>
+<li>使用手机扫描支付二维码</li>
+<li>或跳转到支付页面完成支付</li>
+<li>支付成功后，页面会显示 <strong>"支付成功"</strong> 提示</li>
+<li>返回 DeerAPI 控制台，查看订单状态</li>
+</ol>
+
+<p><strong>注意事项</strong>：<br />
+- 保存支付凭证（截图或订单号）<br />
+- 如果支付后未到账，联系客服处理<br />
+- 企业用户可以申请开具发票</p>
+
+<hr />
+
+<h2 id="第四步获取-api-密钥">第四步：获取 API 密钥</h2>
+
+<p>购买完成后，需要生成 API 密钥用于调用服务。</p>
+
+<h3 id="41-进入密钥管理">4.1 进入密钥管理</h3>
+
+<ol>
+<li>登录 DeerAPI 控制台</li>
+<li>在左侧菜单或顶部导航中找到：
+<ul>
+<li><strong>"API 管理"</strong></li>
+<li>或 <strong>"密钥管理"</strong></li>
+<li>或 <strong>"开发者中心"</strong></li>
+</ul></li>
+<li>点击进入密钥管理页面</li>
+</ol>
+
+<h3 id="42-创建新密钥">4.2 创建新密钥</h3>
+
+<ol>
+<li>点击 <strong>"创建新密钥"</strong> 或 <strong>"生成 API Key"</strong> 按钮</li>
+<li>填写密钥信息（如果需要）：
+<ul>
+<li><strong>密钥名称</strong>：给密钥起个名字，方便识别（如"n8n工作流"）</li>
+<li><strong>权限设置</strong>：选择密钥的权限范围（通常选择"全部权限"）</li>
+<li><strong>有效期</strong>：选择密钥的有效期（建议选择"永久有效"）</li>
+</ul></li>
+<li>点击 <strong>"确认创建"</strong></li>
+</ol>
+
+<h3 id="43-保存密钥">4.3 保存密钥</h3>
+
+<ol>
+<li>密钥创建成功后，页面会显示完整的 API Key</li>
+<li><strong>重要</strong>：这是唯一一次显示完整密钥，请立即复制保存</li>
+<li><p>密钥格式通常类似：</p>
+
+<pre><code>sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+</code></pre>
+
+<p>或</p>
+
+<pre><code>deer_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+</code></pre></li>
+<li><p>将密钥保存到安全的地方：</p>
+
+<ul>
+<li>复制到记事本并保存文件</li>
+<li>或使用密码管理器保存</li>
+<li><strong>不要</strong>分享给他人或上传到公开网站</li>
+</ul></li>
+</ol>
+
+<p><strong>安全提示</strong>：<br />
+- 如果密钥泄露，立即在控制台中删除该密钥<br />
+- 定期更换密钥以提高安全性<br />
+- 不同项目使用不同的密钥，便于管理</p>
+
+<hr />
+
+<h2 id="第五步在-n8n-中配置-deerapi">第五步：在 n8n 中配置 DeerAPI</h2>
+
+<h3 id="51-准备工作">5.1 准备工作</h3>
+
+<p>确保您已经：<br />
+- ✅ 完成 DeerAPI 账号注册<br />
+- ✅ 购买了 API 节点和算力<br />
+- ✅ 获取并保存了 API 密钥<br />
+- ✅ n8n 平台已正常运行</p>
+
+<h3 id="52-访问-n8n">5.2 访问 n8n</h3>
+
+<ol>
+<li>打开浏览器</li>
+<li>访问：<code>http://localhost:5678</code></li>
+<li>使用您的账号登录 n8n</li>
+</ol>
+
+<h3 id="53-配置-api-密钥">5.3 配置 API 密钥</h3>
+
+<p><strong>注意</strong>：具体的配置步骤会在培训课程中详细演示，这里提供基本流程：</p>
+
+<ol>
+<li>在 n8n 工作流编辑器中，添加 AI 相关节点</li>
+<li>点击节点的 <strong>"Credentials"</strong>（凭证）设置</li>
+<li>选择 <strong>"Create New"</strong>（创建新凭证）</li>
+<li>填写配置信息：
+<ul>
+<li><strong>API Key</strong>：粘贴您的 DeerAPI 密钥</li>
+<li><strong>Base URL</strong>：填写 DeerAPI 的 API 地址（培训时提供）</li>
+<li><strong>其他参数</strong>：根据提示填写</li>
+</ul></li>
+<li>点击 <strong>"Save"</strong>（保存）</li>
+<li>测试连接是否成功</li>
+</ol>
+
+<h3 id="54-测试-api-调用">5.4 测试 API 调用</h3>
+
+<ol>
+<li>创建一个简单的测试工作流</li>
+<li>添加 AI 节点并配置好凭证</li>
+<li>设置一个简单的提示词（如"你好"）</li>
+<li>点击 <strong>"Execute Node"</strong>（执行节点）</li>
+<li>查看返回结果，确认 API 调用成功</li>
+</ol>
+
+<p><strong>成功标志</strong>：<br />
+- 节点执行成功（显示绿色勾号）<br />
+- 返回了 AI 模型的回复内容<br />
+- 没有报错信息</p>
+
+<hr />
+
+<h2 id="第六步监控和管理">第六步：监控和管理</h2>
+
+<h3 id="61-查看使用情况">6.1 查看使用情况</h3>
+
+<ol>
+<li>登录 DeerAPI 控制台</li>
+<li>进入 <strong>"使用统计"</strong> 或 <strong>"消费记录"</strong> 页面</li>
+<li>查看：
+<ul>
+<li>今日/本月调用次数</li>
+<li>剩余算力</li>
+<li>费用消耗情况</li>
+<li>调用成功率</li>
+</ul></li>
+</ol>
+
+<h3 id="62-充值和续费">6.2 充值和续费</h3>
+
+<p>当算力不足时：<br />
+1. 进入 <strong>"充值中心"</strong> 或 <strong>"购买算力包"</strong><br />
+2. 选择合适的算力包<br />
+3. 完成支付<br />
+4. 算力会自动充值到账户</p>
+
+<p>当 API 节点即将到期时：<br />
+1. 系统会提前发送邮件提醒<br />
+2. 进入 <strong>"我的订阅"</strong> 或 <strong>"续费中心"</strong><br />
+3. 选择续费时长<br />
+4. 完成支付</p>
+
+<h3 id="63-账户安全">6.3 账户安全</h3>
+
+<p><strong>建议操作</strong>：<br />
+- 定期修改登录密码<br />
+- 启用两步验证（如果平台支持）<br />
+- 定期检查 API 调用日志，发现异常及时处理<br />
+- 不要在公共场所使用 API 密钥</p>
+
+<hr />
+
+<h2 id="常见问题解答">常见问题解答</h2>
+
+<h3 id="q1-注册时收不到验证邮件怎么办">Q1: 注册时收不到验证邮件怎么办？</h3>
+
+<p><strong>解决方法</strong>：<br />
+1. 检查垃圾邮件文件夹<br />
+2. 确认邮箱地址输入正确<br />
+3. 等待 5-10 分钟后重试<br />
+4. 尝试更换其他邮箱<br />
+5. 联系 DeerAPI 客服协助</p>
+
+<h3 id="q2-支付成功但未到账怎么办">Q2: 支付成功但未到账怎么办？</h3>
+
+<p><strong>解决方法</strong>：<br />
+1. 刷新页面，重新登录查看<br />
+2. 检查订单状态（"我的订单"页面）<br />
+3. 保存支付凭证（截图、订单号）<br />
+4. 联系 DeerAPI 客服，提供订单信息<br />
+5. 通常 1-2 小时内会处理完成</p>
+
+<h3 id="q3-api-密钥忘记了怎么办">Q3: API 密钥忘记了怎么办？</h3>
+
+<p><strong>解决方法</strong>：<br />
+- 密钥创建后无法再次查看完整内容<br />
+- 需要删除旧密钥，重新创建新密钥<br />
+- 创建新密钥后，更新 n8n 中的配置</p>
+
+<p><strong>操作步骤</strong>：<br />
+1. 进入密钥管理页面<br />
+2. 找到旧密钥，点击 <strong>"删除"</strong><br />
+3. 创建新密钥<br />
+4. 在 n8n 中更新凭证配置</p>
+
+<h3 id="q4-如何知道我的算力还剩多少">Q4: 如何知道我的算力还剩多少？</h3>
+
+<p><strong>查看方法</strong>：<br />
+1. 登录 DeerAPI 控制台<br />
+2. 首页通常会显示剩余算力<br />
+3. 或进入 <strong>"账户余额"</strong> / <strong>"使用统计"</strong> 查看详细信息</p>
+
+<p><strong>建议</strong>：<br />
+- 设置低余额提醒<br />
+- 定期检查使用情况<br />
+- 根据实际消耗调整购买计划</p>
+
+<h3 id="q5-不同-ai-模型的费用一样吗">Q5: 不同 AI 模型的费用一样吗？</h3>
+
+<p><strong>答案</strong>：不一样</p>
+
+<p>不同模型的费用差异：<br />
+- <strong>GPT-4</strong>：费用最高，能力最强<br />
+- <strong>GPT-3.5</strong>：费用中等，性价比高<br />
+- <strong>国产模型</strong>（通义千问、文心一言等）：费用较低</p>
+
+<p><strong>建议</strong>：<br />
+- 日常任务使用 GPT-3.5 或国产模型<br />
+- 复杂任务使用 GPT-4<br />
+- 在 DeerAPI 控制台查看各模型的具体价格</p>
+
+<h3 id="q6-api-调用失败怎么办">Q6: API 调用失败怎么办？</h3>
+
+<p><strong>常见原因和解决方法</strong>：</p>
+
+<ol>
+<li><p><strong>密钥错误</strong></p>
+
+<ul>
+<li>检查密钥是否正确复制</li>
+<li>确认密钥未过期或被删除</li>
+</ul></li>
+<li><p><strong>余额不足</strong></p>
+
+<ul>
+<li>检查账户余额</li>
+<li>充值算力包</li>
+</ul></li>
+<li><p><strong>网络问题</strong></p>
+
+<ul>
+<li>检查网络连接</li>
+<li>尝试使用代理（如果需要）</li>
+</ul></li>
+<li><p><strong>请求格式错误</strong></p>
+
+<ul>
+<li>检查 n8n 节点配置</li>
+<li>参考培训课程中的示例</li>
+</ul></li>
+<li><p><strong>服务器问题</strong></p>
+
+<ul>
+<li>查看 DeerAPI 官网公告</li>
+<li>联系客服确认服务状态</li>
+</ul></li>
+</ol>
+
+<hr />
+
+<h2 id="技术支持">技术支持</h2>
+
+<h3 id="deerapi-官方支持">DeerAPI 官方支持</h3>
+
+<ul>
+<li><strong>官网</strong>：https://www.deerapi.com</li>
+<li><strong>帮助文档</strong>：查看官网的"帮助中心"或"开发文档"</li>
+<li><strong>在线客服</strong>：登录后点击右下角的客服图标</li>
+<li><strong>工单系统</strong>：提交技术支持工单</li>
+<li><strong>社群支持</strong>：加入官方用户群（如果有）</li>
+</ul>
+
+<h3 id="培训讲师支持">培训讲师支持</h3>
+
+<p>如果在配置过程中遇到问题：<br />
+1. 先查看本文档的常见问题部分<br />
+2. 查看 DeerAPI 官方文档<br />
+3. 联系培训讲师获取帮助<br />
+4. 准备好以下信息：<br />
+   - 问题的详细描述<br />
+   - 错误提示截图<br />
+   - 已尝试的解决方法</p>
+
+<hr />
+
+<h2 id="配置检查清单">配置检查清单</h2>
+
+<p>在参加培训前，请确认以下所有项目：</p>
+
+<h3 id="账号注册">✅ 账号注册</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已成功注册 DeerAPI 账号</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 邮箱已验证</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 能够正常登录控制台</li>
+</ul>
+
+<h3 id="产品购买">✅ 产品购买</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已购买 API 节点</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已购买算力包</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 订单状态显示"已完成"或"生效中"</li>
+</ul>
+
+<h3 id="api-密钥">✅ API 密钥</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已成功创建 API 密钥</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 密钥已保存到安全位置</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 密钥格式正确（通常以 sk- 或 deer_ 开头）</li>
+</ul>
+
+<h3 id="余额确认">✅ 余额确认</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 账户中有可用算力</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 了解如何查看余额</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 知道如何充值</li>
+</ul>
+
+<h3 id="准备就绪">✅ 准备就绪</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> n8n 平台已正常运行</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 浏览器能访问 DeerAPI 官网</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已准备好参加培训</li>
+</ul>
+
+<hr />
+
+<h2 id="附录费用估算参考">附录：费用估算参考</h2>
+
+<h3 id="示例场景-1电商客服自动回复">示例场景 1：电商客服自动回复</h3>
+
+<p><strong>使用情况</strong>：<br />
+- 每天处理 100 条客户咨询<br />
+- 每条咨询平均 500 Token<br />
+- 使用 GPT-3.5 模型</p>
+
+<p><strong>费用估算</strong>：<br />
+- 每月调用次数：100 × 30 = 3000 次<br />
+- 每月消耗 Token：3000 × 500 = 150 万 Token<br />
+- 预估费用：约 50-100 元/月</p>
+
+<h3 id="示例场景-2商品描述生成">示例场景 2：商品描述生成</h3>
+
+<p><strong>使用情况</strong>：<br />
+- 每天生成 50 个商品描述<br />
+- 每个描述平均 1000 Token<br />
+- 使用 GPT-4 模型</p>
+
+<p><strong>费用估算</strong>：<br />
+- 每月调用次数：50 × 30 = 1500 次<br />
+- 每月消耗 Token：1500 × 1000 = 150 万 Token<br />
+- 预估费用：约 300-500 元/月（GPT-4 费用较高）</p>
+
+<p><strong>注意</strong>：<br />
+- 以上仅为估算，实际费用以 DeerAPI 平台价格为准<br />
+- 建议先小规模测试，再根据实际消耗调整</p>
+
+<hr />
+
+<p><strong>文档版本</strong>：v1.0<br />
+<strong>创建日期</strong>：2026-01-13<br />
+<strong>适用培训</strong>：电商 AI 工作流培训</p>
+
+<p>祝您配置顺利！如有问题，请随时联系培训讲师。</p>
+
+    </div>
+
+    <script>
+        // Back to top button
+        window.onscroll = function() {
+            var btn = document.querySelector('.back-to-top');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Keyboard shortcut for printing
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>

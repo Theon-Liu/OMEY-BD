@@ -1,0 +1,56 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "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",
+    "ANTHROPIC_BASE_URL": "https://dd.lvis.lol",
+    "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
+    "DISABLE_TELEMETRY": "1",
+    "HTTPS_PROXY": "http://127.0.0.1:10808",
+    "HTTP_PROXY": "http://127.0.0.1:10808",
+    "NO_PROXY": "localhost,127.0.0.1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe /c start \"\" \"C:\\\\Program Files\\\\Docker\\\\Docker\\\\Docker Desktop.exe\")",
+      "Bash(cmd.exe:*)",
+      "Bash(powershell.exe -Command \"docker run -d --name n8n -p 5678:5678 -v C:/Users/Theon/.n8n:/home/node/.n8n docker.n8n.io/n8nio/n8n\")",
+      "Bash(docker run:*)",
+      "Bash(docker info:*)",
+      "Bash(wsl --update:*)",
+      "Bash(powershell.exe:*)",
+      "WebSearch",
+      "WebFetch(domain:docs.n8n.io)",
+      "WebFetch(domain:github.com)",
+      "Bash(dir \"C:\\\\Users\\\\Theon\\\\Documents\\\\xwechat_files\\\\wxid_2423488058_639e\\\\msg\\\\file\\\\2026-01\\\\n8n-nodes-newapi\" /B)",
+      "Bash(docker ps:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker cp:*)",
+      "Bash(docker restart:*)",
+      "Bash(docker stop:*)",
+      "Bash(docker rm:*)",
+      "Bash(python:*)",
+      "Bash(dir \"C:\\\\Users\\\\Theon\\\\Documents\\\\xwechat_files\\\\wxid_2423488058_639e\\\\msg\\\\file\\\\2026-01\\\\skills\" /B)",
+      "Bash(dir \"C:\\\\Users\\\\Theon\\\\Documents\\\\xwechat_files\\\\wxid_2423488058_639e\\\\msg\\\\file\\\\2026-01\" /B)",
+      "WebFetch(domain:open.dingtalk.com)",
+      "WebFetch(domain:blog.csdn.net)",
+      "Bash(chcp:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(dir \"C:\\\\Users\\\\Theon\\\\.claude\" /b)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(claude --version:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File ..claudeexport-sessions.ps1)",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \"& ''.\\\\.claude\\\\export-sessions.ps1''\")",
+      "Bash(powershell -ExecutionPolicy Bypass -Command:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File:*)",
+      "Bash(del \"C:\\\\Users\\\\Theon\\\\.claude\\\\temp-*.ps1\")"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "ccline",
+    "padding": 0
+  },
+  "MAX_THINKING_TOKENS": "10000",
+  "maxContextTokens": 200000,
+  "verbose": false
+}

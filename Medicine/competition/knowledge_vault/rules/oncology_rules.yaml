@@ -1,0 +1,79 @@
+# 肿瘤领域尽调规则
+# Oncology DD Rules
+# @version 1.0.0
+# @updated 2026-01-27
+
+oncology_dd_policy:
+
+  # 核心原则
+  principles:
+    - name: "生存数据优先"
+      description: "OS > PFS > ORR，关注硬终点"
+
+    - name: "头对头数据"
+      description: "优先寻找 head-to-head 试验数据"
+
+    - name: "亚组分析谨慎"
+      description: "亚组分析仅供参考，不作为主要决策依据"
+
+  # 终点权重
+  endpoint_hierarchy:
+    tier_1:
+      - overall_survival
+      - event_free_survival
+    tier_2:
+      - progression_free_survival
+      - complete_response
+    tier_3:
+      - overall_response_rate
+      - duration_of_response
+    tier_4:
+      - disease_control_rate
+      - clinical_benefit_rate
+
+  # 试验设计评估
+  trial_design_assessment:
+    preferred:
+      - randomized_controlled
+      - head_to_head
+      - registration_enabling
+    acceptable:
+      - single_arm_with_historical_control
+      - basket_trial
+    caution:
+      - dose_escalation_only
+      - small_sample_expansion
+
+  # 安全性关注点
+  safety_focus:
+    immunotherapy:
+      - immune_related_adverse_events
+      - pneumonitis
+      - colitis
+      - hepatitis
+    cell_therapy:
+      - cytokine_release_syndrome
+      - neurotoxicity
+      - prolonged_cytopenia
+    targeted_therapy:
+      - on_target_toxicity
+      - resistance_mutations
+
+  # 竞争格局特殊考量
+  competition_considerations:
+    first_line_vs_later_line: true
+    biomarker_selection: true
+    combination_potential: true
+    resistance_profile: true
+
+  # 监管路径
+  regulatory_pathways:
+    accelerated:
+      - breakthrough_therapy
+      - fast_track
+      - accelerated_approval
+    standard:
+      - regular_approval
+    considerations:
+      - confirmatory_trial_required
+      - post_marketing_commitments

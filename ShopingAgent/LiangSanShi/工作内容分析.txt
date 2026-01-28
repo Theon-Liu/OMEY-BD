@@ -1,0 +1,5148 @@
+================================================================================
+各部门工作内容汇总分析
+================================================================================
+
+
+--------------------------------------------------------------------------------
+文件: 【待发送】两三事服饰-信息补充表(1).xlsx
+部门: 【待发送】两三事服饰-信息补充表(1).xlsx
+--------------------------------------------------------------------------------
+
+工作表: 信息补充表
+列名: 两三事服饰 - 信息补充表, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4
+行数: 88
+
+数据预览:
+  行 1:
+  行 2:
+    两三事服饰 - 信息补充表: 您好！感谢您提供的详细智能体方案！
+  行 3:
+    两三事服饰 - 信息补充表: 为了更好地为您定制方案，请补充以下信息。用您自己的话回答就好，不需要专业术语。
+  行 4:
+    两三事服饰 - 信息补充表: 填写大约需要 10分钟。
+  行 5:
+  行 6:
+    两三事服饰 - 信息补充表: 一、已了解的情况
+  行 7:
+    两三事服饰 - 信息补充表: ✓
+    Unnamed: 1: 公司：广州两三事服饰有限公司（女装，150人，年营收5亿）
+  行 8:
+    两三事服饰 - 信息补充表: ✓
+    Unnamed: 1: 3年目标：业绩10亿
+  行 9:
+    两三事服饰 - 信息补充表: ✓
+    Unnamed: 1: 主要痛点：人效低、开发成本高、库存压力大、流程不清晰
+  行 10:
+    两三事服饰 - 信息补充表: ✓
+    Unnamed: 1: 培训目标：确定5个以上可开发可落地的智能体
+
+
+--------------------------------------------------------------------------------
+文件: 会员中心部\个人日常工作内容梳理-私域(1).xlsx
+部门: 会员中心部
+--------------------------------------------------------------------------------
+
+工作表: 黄雪飞
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13, Unnamed: 14, Unnamed: 15
+行数: 33
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 私域主管
+    Unnamed: 5: 员工姓名
+    Unnamed: 7: 黄雪飞
+    Unnamed: 8: 入职时间
+    Unnamed: 10: 2021.10.15
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 团队管理及私域日常运营，私域体系搭建，每月运营规划与客户价值挖掘
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比（月度占比）
+    Unnamed: 6: 月度时间（测算用）
+    Unnamed: 7: 用时（分钟） 
+    Unnamed: 8: 执行频率（打1即可）
+  行 4:
+    Unnamed: 8: 日
+    Unnamed: 9: 月
+    Unnamed: 10: 周
+    Unnamed: 11: 季
+    Unnamed: 12: 半年
+    Unnamed: 13: 年
+    Unnamed: 14: 工作明细（具体描述）
+    Unnamed: 15: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 团队管理日常运营
+    Unnamed: 3: 团队目标进度跟进
+    Unnamed: 4: 0.460202604920405
+    Unnamed: 5: 0.104196816208394
+    Unnamed: 6: 1440
+    Unnamed: 7: 60
+    Unnamed: 8: 1
+    Unnamed: 14: 团队每日目标完成跟进，达成率
+    Unnamed: 15: 部门目标达成率
+  行 6:
+    Unnamed: 3: 策略执行落地，策略优化
+    Unnamed: 5: 0.208393632416787
+    Unnamed: 6: 2880
+    Unnamed: 7: 120
+    Unnamed: 8: 1
+    Unnamed: 14: 各岗位计划策略是否执行，对于目标达成是否需要调整策略
+  行 7:
+    Unnamed: 3: 跨部门日常协作
+    Unnamed: 5: 0.0434153400868307
+    Unnamed: 6: 600
+    Unnamed: 7: 150
+    Unnamed: 10: 1
+    Unnamed: 14: 活动方案对接，产品开发，客户洞察反馈等
+    Unnamed: 15: 私域活动、定制礼品、客户反馈同步
+  行 8:
+    Unnamed: 3: 种子用户运维
+    Unnamed: 5: 0.104196816208394
+    Unnamed: 6: 1440
+    Unnamed: 7: 60
+    Unnamed: 8: 1
+    Unnamed: 14: 种子用户社群活跃、关怀、处理危机事件，体验官关系维护，提升客户粘性及对两三事的认可度，社群活跃度100%
+    Unnamed: 15: =DISPIMG("ID_CE49C0D80C554413845DB45B92E0B258",1)
+  行 9:
+    Unnamed: 1: 流程类
+    Unnamed: 3: 岗位流程梳理迭代
+    Unnamed: 4: 0.0549927641099855
+    Unnamed: 5: 0.0173661360347323
+    Unnamed: 6: 240
+    Unnamed: 7: 240
+    Unnamed: 9: 1
+    Unnamed: 14: 各岗位流程（新客、大客户、社群、内容等），以及各岗每日日报流程
+    Unnamed: 15: =DISPIMG("ID_AAFE1890A6F04EABB37862CC34DA288A",1)
+  行 10:
+    Unnamed: 3: 新品选款流程
+    Unnamed: 5: 0.0115774240231548
+    Unnamed: 6: 160
+    Unnamed: 7: 480
+    Unnamed: 11: 1
+    Unnamed: 14: 客户参与选款助力新品成交
+    Unnamed: 15: \\sth-pm-a001\e\会员中心\私域新\流程文件
+
+
+工作表: 蔡桂珍
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 19
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 大客户运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 蔡桂珍
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2021.7.1
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 负责维护天猫店铺年消费2000以上用户
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比(按周算）
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 周
+    Unnamed: 8: 月
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 客户沟通类
+    Unnamed: 2: 1
+    Unnamed: 3: 解决顾客问题
+    Unnamed: 4: 0.222222222222222
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 回复前一晚或当天有咨询的顾客，解决顾客一些售前售后问题，比如搭配、商品链接、质量问题、礼品备注/漏发等
+    Unnamed: 13: 顾客有效沟通数
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 礼品挑选以及安排做图
+    Unnamed: 5: 30
+    Unnamed: 8: 1
+    Unnamed: 12: 每月对满赠礼以及生日礼核对库存并更换适合的礼品好，安排平面做图
+    Unnamed: 13: 生日礼图、满赠礼海报
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 生日礼通知领取
+    Unnamed: 4: 0.111111111111111
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 整理当月生日名单，对当天生日的高阶艺术家和荣誉艺术家通知领取生日礼，并登记表格以及导入打单系统
+    Unnamed: 13: 生日礼领取份数、生日券使用份数和消费金额
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 生日贺卡撰写
+    Unnamed: 4: 0.0158730158730159
+    Unnamed: 5: 60
+    Unnamed: 7: 1
+    Unnamed: 12: 对本周生日人群手写生日贺卡
+    Unnamed: 13: 顾客的好评认可数
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 生日礼发货
+    Unnamed: 4: 0.0317460317460317
+    Unnamed: 5: 120
+    Unnamed: 7: 1
+    Unnamed: 12: 给本周生日人群安排生日礼打包发货，并一一私信告知生日礼已发出+快递单号
+    Unnamed: 13: 生日礼寄出件数
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 满赠礼通知领取
+    Unnamed: 4: 0.0317460317460317
+    Unnamed: 5: 120
+    Unnamed: 7: 1
+    Unnamed: 12: 整理所有顾客上个月消费金额进行数据透视，筛选出满足满赠礼条件的用户，通知前查看是否全都点击确认收货无退款后通知顾客领取月度满赠礼
+    Unnamed: 13: 满赠礼领取份数
+
+
+工作表: 刘晓婷
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 9
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 微信运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 刘晓婷
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2022-05-24 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 运营加粉微信号，通过日常聊天和营销推送，实现高效增粉、精准需求挖掘、有效客户分层，并推动新客进入转化流程实现复购
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 每日固定工作
+    Unnamed: 2: 1
+    Unnamed: 3: 加粉账号管理
+    Unnamed: 4: 0.0193905817174515
+    Unnamed: 5: 10
+    Unnamed: 6: 1
+    Unnamed: 12: 检查账号在线情况和RPA双加是否正常
+    Unnamed: 13: 确保正常加粉账号进粉
+  行 6:
+    Unnamed: 1: 每日固定工作
+    Unnamed: 2: 2
+    Unnamed: 3: 回复个微信息与互动
+    Unnamed: 4: 0.698060941828255
+    Unnamed: 5: 360
+    Unnamed: 6: 1
+    Unnamed: 12: 用个微账号[搭配师-雯一]和新客沟通，回复客户各种咨询，并对未回复新客进行回访以获取客户信息及邀请进群
+    Unnamed: 13: 塑造搭配师专业形象，跟新客建立联系，获取买家信息标签，引导进群进行集中运营
+  行 7:
+    Unnamed: 1: 每日固定工作
+    Unnamed: 2: 3
+    Unnamed: 3: 回复企微消息
+    Unnamed: 4: 0.232686980609418
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 用企微账号[福利官-小羊]给新客备注礼品/抽奖，回复客户咨询
+    Unnamed: 13: 给买家发放福利，跟新客建立初步联系
+  行 8:
+    Unnamed: 1: 周期性核心工作
+    Unnamed: 2: 4
+    Unnamed: 3: 营销活动策划及推送
+    Unnamed: 4: 0.0166204986149584
+    Unnamed: 5: 60
+    Unnamed: 8: 1
+    Unnamed: 12: 根据客户标签和活动节奏，给新客策划相应活动进行分层运营，推送活动信息
+    Unnamed: 13: 促进复购转化
+  行 9:
+    Unnamed: 1: 复盘与规划工作
+    Unnamed: 2: 5
+    Unnamed: 3: 数据统计分析、策略调整
+    Unnamed: 4: 0.0332409972299169
+    Unnamed: 5: 120
+    Unnamed: 8: 1
+    Unnamed: 12: 每周例会统计并分析数据，根据数据分析及领导建议制定下周计划
+    Unnamed: 13: 新增好友数量和来源分布，新客的标签完善数、进群人数、企微绑单率、营销活动推送的转化率
+
+
+工作表: 李媛
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 11
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 私域文案
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 李媛
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2022.6.13
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 朋友圈内容运营
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比（周）
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 内容规划类
+    Unnamed: 2: 1
+    Unnamed: 3: 每周内容规划
+    Unnamed: 4: 0.0335570469798658
+    Unnamed: 5: 100
+    Unnamed: 8: 1
+    Unnamed: 12: 规划每周大体内容，包括新品营销、活动宣推、互动内容、热点/观点内容等
+    Unnamed: 13: 每周输出当前一周内容规划，每天10条+朋友圈内容，同步跟进平台活动、新品宣传，巩固朋友圈搭配师人设
+  行 6:
+    Unnamed: 1: 内容执行类
+    Unnamed: 2: 1
+    Unnamed: 3: 产品营销
+    Unnamed: 4: 0.422818791946309
+    Unnamed: 5: 180
+    Unnamed: 6: 1
+    Unnamed: 12: 输出每日具体产品营销内容，包括查看产品销售数据、搜集相关秀图/短视频素材、安排制作相关图文、定时发布
+    Unnamed: 13: 通过内容规划和活动、新品宣传引导顾客成交，平均单条最高访客量400+，每月引导成交金额2000000+
+  行 7:
+    Unnamed: 2: 2
+    Unnamed: 3: 活动宣传
+    Unnamed: 4: 0.281879194630872
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 跟进天猫/抖音平台的活动节奏，同步输出内容进行宣传，引导销售成交
+  行 8:
+    Unnamed: 2: 3
+    Unnamed: 3: 互动内容
+    Unnamed: 4: 0.0805369127516778
+    Unnamed: 5: 240
+    Unnamed: 8: 1
+    Unnamed: 12: 根据节庆热点/新品预热/时尚相关内容等输出互动，引导顾客评论互动
+    Unnamed: 13: 每月完成15条以上互动内容，互动量50+的10-15条，平均每月目标完成率90%以上
+  行 9:
+    Unnamed: 2: 4
+    Unnamed: 3: 观点内容
+    Unnamed: 4: 0.0805369127516778
+    Unnamed: 5: 240
+    Unnamed: 8: 1
+    Unnamed: 12: 根据热点或雯一人设定位输出观点感悟类内容，与顾客进行情感交流
+    Unnamed: 13: 每月输出10条+观点/感悟类内容，点赞量10+的有10条左右，平均每月目标完成率90%以上
+  行 10:
+    Unnamed: 1: 数据总结类
+    Unnamed: 2: 1
+    Unnamed: 3: 每日复盘
+    Unnamed: 4: 0.0704697986577181
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 对朋友圈内容的数据（访客量、成交金额等）与互动类内容数据（点赞数、评论数）进行复盘总结
+    Unnamed: 13: 复盘每日/每周内容数据，通过千鸽/管理端数据反馈，调整朋友圈内容，总结优化内容结构，当前朋友圈互动量平均稳定在100以上
+
+
+工作表: 帖锦
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 9
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 社群运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 帖锦
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.6.13
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 沟通回复
+    Unnamed: 2: 1
+    Unnamed: 3: 回复用户信息
+    Unnamed: 4: 0.1558
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 及时回复个微、企微私聊和社群用户的咨询、售后、问价等问题
+    Unnamed: 13: 及时处理用户遇到的问题，提高用户购物体验感
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 跟体验官沟通
+    Unnamed: 4: 0.3117
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 沟通当月拍摄哪三套新品、如何搭配、场景选择等问题，照片作业是否合格，是否需要重新拍摄，衣服寄回数据登记，体验官最近生活里发生的新鲜事
+    Unnamed: 13: 每人需要每月选择3套新品进行拍摄任务，并提供至少9张照片
+  行 7:
+    Unnamed: 1: 内容
+    Unnamed: 2: 3
+    Unnamed: 3: 社群文案内容定点
+    Unnamed: 4: 0.3117
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 结合当月天猫活动营销方案+上新新品+体验官秀图，撰写营销内容推荐；每周2次有趣互动，拉进与用户之间的距离，增加用户在社群的归属感
+    Unnamed: 13: 社群月转化平均值：120W；每场社群互动人数平均值：230人
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 问券调研
+    Unnamed: 4: 0.0649
+    Unnamed: 5: 150
+    Unnamed: 8: 1
+    Unnamed: 12: 在每期新品上新前，将新品编辑成问券形式给用户选款，及时统计结果并公布；将26年新品撰写成问券，私发给审品官进行打分评价，并及时反馈结果
+    Unnamed: 13: 每期新品选款：根据选款结果发送20元商品券，带动新品转化；审品官新品问券调研：掌握用户对26年新品的喜爱程度，及时对新品进行调整
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 体验官素材整理
+    Unnamed: 4: 0.1558
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 体验官秀图拍摄后，及时提醒返图，并下载原图将其上传在共享，可以给朋友圈、天猫主页等宣传使用
+    Unnamed: 13: 体验官人数：16人，每人每个月产出3套新品秀图，每套新品提供6张衣服照片+3张环境图，共9张
+
+
+工作表: 何雪雯
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 17
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 私域搭配师
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 何雪雯
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 45705
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1.做搭配师IP人设，维护和社群/朋友圈顾客的粘性，针对顾客不同群体身型做穿搭方案推荐
+2.新品搭配拍摄新品秀图，口播视频，做有内容的穿搭视频、输出品牌价值视频，给到部门做内容支撑，进行朋友圈/社群种草带动转化
+3.输出搭配师IP人设工作/生活日常的朋友圈以及视频、和买家互动建立情感
+4.利用素材做不同身型人群的穿搭干货tips给到精准人群参考
+5.和新媒体共创拍摄品牌调性视频、艺术家IP科普视频
+6.运营视频号
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 拍摄前期准备
+    Unnamed: 2: 1
+    Unnamed: 3: 筛选新品选款/匹配人群/收集对应主题的视频模版进行参考
+    Unnamed: 4: 周占比：13.33%
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1.根据社群新品选款top5、打标数据SA款进行搭配
+2.根据新款的风格、适合人群匹配对应视频拍摄风格
+3.收集小红书/抖音穿搭实时热点，进行热点追踪，爆款收集
+    Unnamed: 13: =DISPIMG("ID_659FC789F3AE49E5BA9BC9E6951EE9D2",1)
+  行 6:
+    Unnamed: 1: 拍摄
+    Unnamed: 2: 2
+    Unnamed: 3: 拍摄新品秀图
+    Unnamed: 4: 0.5333
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 1.每期社群新品选款top5、SA款、天猫上升趋势款、社群反响较好的数据款进行搭配并拍摄秀图
+
+    Unnamed: 13: =DISPIMG("ID_B23C9372CED24F02A1F4E26ECC7BFEAF",1)
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 新品口播视频/视频号人设视频拍摄
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 1.新品top5、SA款、趋势款进行口播种草拍摄
+2.记录搭配师工作日常/生活/增加搭配师的人设，输出vlog、观点类视频，和买家互动建立情感
+2.拍摄热点视频/氛围感视频/SA款、社群top5、趋势款的穿搭视频做人设的IP账号
+    Unnamed: 13: 每日视频号更新一条，月更新27-30条，月播放量3W+，12月视频秀图发布在朋友圈访客量超100+以上11条，最高访客量达232+
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 外出拍摄
+    Unnamed: 4: 0.0889
+    Unnamed: 5: 240
+    Unnamed: 8: 1
+    Unnamed: 12: 1.挑选好看且适合的场景进行一周一次外出拍摄氛围感视频，热点视频/拍照姿势/节日热点视频/秀图，让视频场景、视频内容、秀图更丰富，让顾客更有参考性
+    Unnamed: 13: 一周外出拍摄一次氛围感/热点视频/秀图，外拍2-4条视频，4-5套秀图
+会同步发布在视频号、朋友圈、社群，外拍视频播放量均值达2000+以上，访客量均值达80+以上
+  行 9:
+    Unnamed: 1: 内容
+    Unnamed: 2: 5
+    Unnamed: 3: 脚本撰写
+    Unnamed: 4: 0.1333
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1.写每日拍摄视频的内容脚本分镜头展现给到拍摄伙伴提前熟悉脚本去匹配适合的场景灯光
+    Unnamed: 13: =DISPIMG("ID_539C6A01EBEB458584D3502C61A59082",1)
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 朋友圈穿搭干货
+（视频/图文）
+    Unnamed: 4: 0.1111
+    Unnamed: 5: 40-50
+    Unnamed: 8: 1
+    Unnamed: 12: 1.收集现有素材整理输出干货小技巧的文案、找合适模版进行做图，匹配给到对应的社群、朋友圈做推荐
+
+
+工作表: 梁丹
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 14
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 拍剪实习生
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 梁丹
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.6.23
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 一．产出搭配师IP内容
+1.每日视频制作：协同搭配师完成1-2条视频号内容
+2.每月跟拍搭配师工作日常/生活1-2条（图文/视频，含拍摄剪辑修图）
+3.制作月度新品口播视频
+二．品牌宣传
+1.每月完成一条艺术科普视频
+2.每月进行一场视频号直播
+三．产品视觉化呈现
+1.完成30套/月搭配方案拍摄（每套含：整体LOOK图+细节特写+场景应用图）
+2.协助整理穿搭素材库（按「风格-场合-色系」分类打标）
+
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 拍摄前期
+    Unnamed: 2: 1
+    Unnamed: 3: 收集素材
+    Unnamed: 4: 0.05
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 在抖音、小红书等主流社交平台开展对标视频筛选工作，精准定位与项目风格、主题相符的优质视频，深度挖掘拍摄灵感，并将有价值的素材分类整理，有序存入专属素材库，为后续创作提供素材。
+    Unnamed: 13: =DISPIMG("ID_A7BDBF00F2B74DA39F252480CCAFC1BD",1)
+  行 6:
+    Unnamed: 3: 筛选素材
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 整理拍摄的照片和视频素材，从中精心筛选出可用于展示的优质视频和秀图放入共享。
+  行 7:
+    Unnamed: 3: 拍摄准备工作
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 找、借拍摄衣服，找道具，布置拍摄场地（灯光、架支架等）
+  行 8:
+    Unnamed: 1: 拍摄
+    Unnamed: 2: 2
+    Unnamed: 3: 拍摄
+    Unnamed: 4: 0.85
+    Unnamed: 5: 240
+    Unnamed: 6: 1
+    Unnamed: 12: 在素材库找拍摄的对标视频进行拍摄，包括人设视频（有热点视频，有能营造特定氛围的氛围感视频，还有分享实用干货的干货视频，以及记录生活点滴的vlog），小个子视频（邀请小个子身材的同事进行视频和秀图拍摄）
+    Unnamed: 13: 每月大概完成20~25条人设视频（包括热点视频、氛围感视频、干货、vlog等），完播率25%以上的视频有3~5条，视频号一个月的播放量保持在3w+；新品口播视频15~20条，每条时长在30~60s
+  行 9:
+    Unnamed: 3: 剪辑
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 对视频素材开展初剪工作，去除多余片段构建基础框架，随后进行精剪优化节奏与转场，再挑选适配bgm，制作视频封面。
+
+  行 10:
+    Unnamed: 3: 修图
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 对所拍摄的秀图进行导出，筛选之后进行调色、修图，上传到共享，命名对应的艺术名
+
+    Unnamed: 13: 每周大概完成7套秀图，包括拍摄、筛选、修图，每个月完成25~30套秀图，100+访客套数在5~8套
+
+
+
+
+--------------------------------------------------------------------------------
+文件: 会员中心部\客服部个人日常工作内容梳理汇总12.30xlsx.xlsx
+部门: 会员中心部
+--------------------------------------------------------------------------------
+
+工作表: 售后-碧惠
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 29
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 售后客服
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 张碧惠
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2021
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 发货检查
+    Unnamed: 2: 1
+    Unnamed: 3: 跟进负责店铺超时临发订单 配货-
+    Unnamed: 4: 0.15
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 聚水潭点击订单-订单审核-筛选负责的店铺-库存不足订单。每日发货检查缺货/编码表，缺货订单，跟进负责店铺订单逾期发货缺货订单通知-留言买家换码通知。
+异常编码订单通知店铺运营修改-修改订单正确信息
+锁库存订单核实运营仓库存释放审核发货。
+无回货或是无在途订单的商品及时通知上下架
+    Unnamed: 13: 减少店铺超时发货赔款、扣分
+  行 6:
+    Unnamed: 1: 售后
+    Unnamed: 2: 2
+    Unnamed: 3: 唯品会工单
+    Unnamed: 4: 0.05
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 唯品会后台工单回复处理，申诉处理
+    Unnamed: 13: 工单店铺不扣罚
+  行 7:
+    Unnamed: 1: 售后
+    Unnamed: 2: 3
+    Unnamed: 3: 处理各个抖音后台退款单-查看违规
+    Unnamed: 4: 0.1
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 处理各个抖音店铺后台退款单,订单拦截同意审核拒绝审核等。
+查看抖音店铺违规管理-预警&违规待处理
+    Unnamed: 13: 抖音服务体验95分
+  行 8:
+    Unnamed: 1: 售后
+    Unnamed: 2: 4
+    Unnamed: 3: 抖音工单回复处理
+    Unnamed: 4: 0.1
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 处理抖音后台投诉至监管工单、平台介入工单、承诺服务工单回复处理
+    Unnamed: 13: 抖音服务体验95分
+  行 9:
+    Unnamed: 1: 售后
+    Unnamed: 2: 5
+    Unnamed: 3: 处理京东后台
+    Unnamed: 4: 0.05
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 京东店铺退款后台-待回复催单处理，取消订单、待收货售后、任务工单、举证纠纷订单
+    Unnamed: 13: 京东五星店铺
+  行 10:
+    Unnamed: 1: 售后
+    Unnamed: 2: 6
+    Unnamed: 3: 处理有赞小程序后台
+    Unnamed: 4: 0.05
+    Unnamed: 5: 10
+    Unnamed: 6: 1
+    Unnamed: 12: 有赞后台售后维权-待商家处理、待商家收货订单处理
+    Unnamed: 13: 店铺体验分达标100%
+
+
+工作表: 售后-伟星
+列名: 岗位, Unnamed: 1, 售后客服, 员工姓名, 钟伟星, 入职时间, Unnamed: 6, 2015, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12
+行数: 34
+
+数据预览:
+  行 1:
+    岗位: 岗位主要职责
+  行 2:
+    岗位: 工作类别
+    Unnamed: 1: 序号
+    售后客服: 工作项
+    员工姓名: 时间占比
+    钟伟星: 用时（分钟） 
+    入职时间: 执行频率（打1即可）
+  行 3:
+    入职时间: 日
+    Unnamed: 6: 月
+    2015: 周
+    Unnamed: 8: 季
+    Unnamed: 9: 半年
+    Unnamed: 10: 年
+    Unnamed: 11: 工作明细（具体描述）
+    Unnamed: 12: 产出（如结果、数据、资料、或其他展现的成效）
+  行 4:
+    岗位: 系统
+    Unnamed: 1: 1
+    售后客服: 处理审单群/催单群/聚水潭审单/现货拆单
+    钟伟星: 2小时
+    入职时间: 1
+    Unnamed: 11: 跟进核实和处理客服备注异常单、无实物单、大单、刷单和地址异常单等，避免超时发货
+跟进处理部分退款单和仓库驳回单，避免超时发货
+做好每日发货检查，确保订单在24小时内发货且有揽收记录，如有需要找快递做预揽收
+跟进现货和预售及时拆分发货
+    Unnamed: 12: 完成满足客户需求，保证规定发货时效，避免因发货问题导致投诉、赔付。
+  行 5:
+    岗位: 快递
+    Unnamed: 1: 2
+    售后客服: 处理每天快递发件问题异常件
+    钟伟星: 1小时
+    入职时间: 1
+    Unnamed: 11: 跟进仓库发货后第三方快递揽收后处理一系列因快递原因导致异常问题【催件、丢件、少件、破损、理赔、补发、罚款】
+    Unnamed: 12: 因第三方物流异常导致罚款、丢件、补发产生货款、运费理赔等。划清各方责任理赔，如仓库责任、快递责任
+  行 6:
+    岗位: 对接
+    Unnamed: 1: 3
+    售后客服: 处理仓库日常对接
+    钟伟星: 0.5小时
+    入职时间: 1
+    Unnamed: 11: 维护对接仓库日常琐碎事项
+    Unnamed: 12: 保证每日发货正常需求
+  行 7:
+    岗位: 审批
+    Unnamed: 1: 4
+    售后客服: 处理钉钉审批 调样借衣增衣做单
+    钟伟星: 1小时
+    入职时间: 1
+    Unnamed: 11: 跟进各个部门借调样衣
+    Unnamed: 12: 保证各个部门各种调样的需求，按照需求及时完成本岗位内的事项
+  行 8:
+    岗位: 审批
+    Unnamed: 1: 5
+    售后客服: 处理钉钉审批 购衣
+    钟伟星: 不定时
+    2015: 1
+    Unnamed: 11: 处理每周公司内部购衣、退衣、整理结算
+    Unnamed: 12: 员工福利执行度100%
+  行 9:
+    岗位: 售后
+    Unnamed: 1: 6
+    售后客服: 唯品会jit后台截单
+    钟伟星: 0.5小时
+    入职时间: 1
+    Unnamed: 11: 非活动每日10点/18点两个时间段进行7大仓截单下载明细，创建收货地址推送订单仓库进行发货。12点/20点进行后台回传发货
+    Unnamed: 12: 店铺体验分目标值100%
+  行 10:
+    岗位: 系统
+    Unnamed: 1: 7
+    售后客服: 唯品会组合套装做单
+    钟伟星: 0.5小时
+    2015: 1
+    Unnamed: 11: 每周根据售卖商品反馈表格做商品出库/入库
+    Unnamed: 12: 店铺体验分目标值100%
+
+
+工作表: 售后-江婷
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 21
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 售后客服
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 江婷
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2023
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 售后
+    Unnamed: 2: 1
+    Unnamed: 3: 天猫店铺投诉.工单
+    Unnamed: 4: 0.05
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 处理客户的投诉：客服客诉问题 发货问题等任何消费者发起的投诉，工单：催发货，运费险，退定金等
+    Unnamed: 13: 天猫平台求助率达到5分
+  行 6:
+    Unnamed: 1: 售后
+    Unnamed: 2: 2
+    Unnamed: 3: 天猫后台退款，换货，举证介入
+    Unnamed: 4: 0.2
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 处理店铺退款 给消费者换货  
+    Unnamed: 13: 天猫店铺体验分 4.9分，退款处理时长5分
+  行 7:
+    Unnamed: 1: 售后
+    Unnamed: 2: 3
+    Unnamed: 3: 淘宝C店退款，换货，举证介入，工单处理完毕
+    Unnamed: 4: 0.05
+    Unnamed: 5: 40
+    Unnamed: 6: 1
+    Unnamed: 12: 处理客户的投诉向平台发出的工单
+    Unnamed: 13: 天猫店铺体验分 4.9分，退款处理时长5分
+  行 8:
+    Unnamed: 1: 售后
+    Unnamed: 2: 4
+    Unnamed: 3: SA重点款回访+负面评价回访
+    Unnamed: 4: 0.15
+    Unnamed: 5: 40
+    Unnamed: 6: 1
+    Unnamed: 12: 对中差评进行回访  向上反馈消费者问题
+    Unnamed: 13: 成功回访率80%，成功解决率70%
+  行 9:
+    Unnamed: 1: 售后
+    Unnamed: 2: 5
+    Unnamed: 3: 拼多多后台退款，换货，举证介入，发票，工单、违规处理
+    Unnamed: 4: 0.05
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 处理店铺所有售后
+    Unnamed: 13: 达到领航员标准
+  行 10:
+    Unnamed: 1: 售后
+    Unnamed: 2: 6
+    Unnamed: 3: 退件包裹拆件群回复处理
+    Unnamed: 4: 0.05
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 退回问题件给仓库处理方案 给客户留言处理方案 
+    Unnamed: 13: 店铺体验分达标100%
+
+
+工作表: 售前-朵朵
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 8
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3:  售前客服
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 谢朵朵
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2021.09.13
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 咨询接待完成销售转化，处理售后维护客户关系
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 售前
+    Unnamed: 2: 1
+    Unnamed: 3: 接待顾客
+    Unnamed: 4: 0.5
+    Unnamed: 5: 240
+    Unnamed: 6: 1
+    Unnamed: 12: 解答顾客问题完成转化，加粉追单挽单流程一体化
+    Unnamed: 13: 销售额目标值100%，转化率目标值100%
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 跟进售后问题
+    Unnamed: 4: 0.4375
+    Unnamed: 5: 150
+    Unnamed: 6: 1
+    Unnamed: 12: 处理顾客售后问题并且跟进，提升顾客体验感
+    Unnamed: 13: 满意度目标值100%，挽单率目标值100%
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 处理订单备注星标
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 留存沟通记录，提升服务效率
+    Unnamed: 13: 满意度目标值100%，挽单率目标值100%
+  行 8:
+    Unnamed: 1: 买家秀刷单
+    Unnamed: 2: 1
+    Unnamed: 3: 跟进买家秀刷单
+    Unnamed: 4: 0.07
+    Unnamed: 5: 120
+    Unnamed: 8: 1
+    Unnamed: 12: 跟进买家秀，放单出图审图返款等事项
+    Unnamed: 13: 执行度100%，转化率目标值100%
+
+
+工作表: 售前-妍妮
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 8
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 售前客服
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 韦妍妮
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2024.8.26
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 售前
+    Unnamed: 2: 1
+    Unnamed: 3: 接待买家（售前咨询+售后咨询）
+    Unnamed: 4: 0.7
+    Unnamed: 5: 300
+    Unnamed: 6: 1
+    Unnamed: 12: 在天猫，淘宝，抖音，得物平台回复买家的各种问题，解答买家的疑虑，催促买家下单，处理买家反馈的质量问题
+    Unnamed: 13: 销售额、转化率、满意度达到团队目标要求或更高
+  行 6:
+    Unnamed: 1: 售前
+    Unnamed: 2: 2
+    Unnamed: 3: 登记工单（质量问题，非质量问题，退货调查，日常建议，挽单，发票，支付宝打款）
+    Unnamed: 4: 0.15
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 根据买家反馈对应的问题，登记对应的工单
+    Unnamed: 13: 品牌信任度，做好售后服务及反映客户需求
+  行 7:
+    Unnamed: 1: 售前
+    Unnamed: 2: 3
+    Unnamed: 3: 天猫加粉
+    Unnamed: 4: 0.13
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 买家进线咨询或者聊天过程中以及聊天结束后，给买家发送加粉话术，并在对应订单备注相应的礼品
+    Unnamed: 13: 巩固客户群体方便后续新品上新的推广带动天猫的转化率提升
+  行 8:
+    Unnamed: 1: 机器人训练
+    Unnamed: 2: 4
+    Unnamed: 3: 尺码推荐，新品搭配，版型设置
+    Unnamed: 4: 0.02
+    Unnamed: 5: 60
+    Unnamed: 8: 1
+    Unnamed: 12: 产品上新尺码编辑，版型的设置，关联搭配链接，修改不正确的尺码推荐
+    Unnamed: 13: 提高买家进线咨询尺码以及搭配的回复率
+
+
+工作表: 售前-淑华
+列名: 岗位, Unnamed: 1, 售前客服, 员工姓名, 叶淑华, 入职时间, Unnamed: 6, 2024.10.23, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12
+行数: 6
+
+数据预览:
+  行 1:
+    岗位: 岗位主要职责
+  行 2:
+    岗位: 工作类别
+    Unnamed: 1: 序号
+    售前客服: 工作项
+    员工姓名: 时间占比
+    叶淑华: 用时（分钟） 
+    入职时间: 执行频率（打1即可）
+  行 3:
+    入职时间: 日
+    Unnamed: 6: 月
+    2024.10.23: 周
+    Unnamed: 8: 季
+    Unnamed: 9: 半年
+    Unnamed: 10: 年
+    Unnamed: 11: 工作明细（具体描述）
+    Unnamed: 12: 产出（如结果、数据、资料、或其他展现的成效）
+  行 4:
+    岗位: 售前
+    Unnamed: 1: 1
+    售前客服: 接待回复（售前咨询+售后问题）
+    员工姓名: 0.625
+    叶淑华: 300
+    入职时间: 1
+    Unnamed: 11: 在聊天工具，直接与客户沟通、解答问题的时间。从接入对话开始，到对话结束为止
+    Unnamed: 12: 销售额、转化率、满意度达到团队目标要求或更高
+  行 5:
+    岗位: 售前
+    Unnamed: 1: 2
+    售前客服: 后台加粉占比
+    员工姓名: 0.125
+    叶淑华: 60
+    入职时间: 1
+    Unnamed: 11: 聊天过程或聊天结束后发送邀请、处理好友申请、进行初步互动所花费的时间。
+    Unnamed: 12: 巩固客户群体方便后续新品上新的推广带动天猫的转化率提升
+  行 6:
+    岗位: 售前
+    Unnamed: 1: 3
+    售前客服: 登记各种工单（质量、非质量、日常建议、退货调查）
+    员工姓名: 0.25
+    叶淑华: 60
+    入职时间: 1
+    Unnamed: 11: 处理退换货、查询订单、登记系统工单、内部沟通协调、跟进问题解决所花费的时间。
+    Unnamed: 12: 品牌信任度，做好售后服务及反映客户需求
+
+
+工作表: 售前-建琳
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 7
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 售前客服
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 蒋建琳
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.4.10
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 咨询接待顾客快速捷达顾客问题和了解顾客需求完成销售转化，解决顾客售后服务维护与顾客之间的关系
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 售前
+    Unnamed: 2: 1
+    Unnamed: 3: 接待顾客
+    Unnamed: 4: 0.73
+    Unnamed: 5: 350
+    Unnamed: 6: 1
+    Unnamed: 12: 解答顾客的疑虑 做连带搭配推荐 尽可能的促达顾客下单转化率
+    Unnamed: 13: 销售额/转化率
+  行 6:
+    Unnamed: 1: 售前
+    Unnamed: 2: 2
+    Unnamed: 3: 处理顾客的备注和在线的售后跟进
+    Unnamed: 4: 0.15
+    Unnamed: 5: 70
+    Unnamed: 6: 1
+    Unnamed: 12: 解决顾客问题售后问题并持续跟进售后服务给顾客带来良好的售后体验服务
+    Unnamed: 13: 满意度/挽单率
+  行 7:
+    Unnamed: 1: 机器人训练类
+    Unnamed: 2: 3
+    Unnamed: 3: 每期的新品版型/尺码/搭配设置
+    Unnamed: 4: 0.07
+    Unnamed: 5: 60
+    Unnamed: 8: 1
+    Unnamed: 12: 每次上新前使用机器人设置好商品对应尺码和搭配推荐
+    Unnamed: 13: 机器人回复率/连带率/转化率
+
+
+工作表: 售前-欣容
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12
+行数: 8
+
+数据预览:
+  行 1:
+    Unnamed: 0: 岗位
+    Unnamed: 2: 售前客服
+    Unnamed: 3: 员工姓名
+    Unnamed: 4: 何欣容
+    Unnamed: 5: 入职时间
+    Unnamed: 7: 2024年7月8号
+  行 2:
+    Unnamed: 0: 岗位主要职责
+  行 3:
+    Unnamed: 0: 工作类别
+    Unnamed: 1: 序号
+    Unnamed: 2: 工作项
+    Unnamed: 3: 时间占比
+    Unnamed: 4: 用时（分钟） 
+    Unnamed: 5: 执行频率（打1即可）
+  行 4:
+    Unnamed: 5: 日
+    Unnamed: 6: 月
+    Unnamed: 7: 周
+    Unnamed: 8: 季
+    Unnamed: 9: 半年
+    Unnamed: 10: 年
+    Unnamed: 11: 工作明细（具体描述）
+    Unnamed: 12: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 0: 售前
+    Unnamed: 1: 1
+    Unnamed: 2: 接待顾客
+    Unnamed: 3: 0.6
+    Unnamed: 4: 300
+    Unnamed: 5: 1
+    Unnamed: 11: 1.售前接待触达提高转化
+2.接待过程中新顾客的加粉引导
+    Unnamed: 12: 转化率，满意度，回复率
+  行 6:
+    Unnamed: 1: 2
+    Unnamed: 2: 售后处理
+    Unnamed: 3: 0.25
+    Unnamed: 4: 120
+    Unnamed: 5: 1
+    Unnamed: 11: 售后主动跟进处理，解决售后难缠问题
+    Unnamed: 12: 满意度，质量挽单
+  行 7:
+    Unnamed: 0: 社群消息编辑
+    Unnamed: 1: 3
+    Unnamed: 2: 社群运营
+    Unnamed: 3: 0.15
+    Unnamed: 4: 60
+    Unnamed: 7: 1
+    Unnamed: 11: 大型活动提前通知，爆款，体验官晒图宣传、对群里消息进行回复
+    Unnamed: 12: 转化率，宣传
+  行 8:
+    Unnamed: 0: 小个子穿搭拍摄
+    Unnamed: 1: 4
+    Unnamed: 2: 穿搭拍摄
+    Unnamed: 3: 0.05
+    Unnamed: 4: 150
+    Unnamed: 6: 1
+    Unnamed: 11: 协助雪雯拍摄小个子穿搭分享
+    Unnamed: 12: 助力小个子群穿搭销售额目标值完成
+
+
+工作表: 售前-竟阳
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 7
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 售前客服
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 陈竞阳
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 45389
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 售前
+    Unnamed: 2: 1
+    Unnamed: 3: 接待顾客
+    Unnamed: 4: 0.75
+    Unnamed: 5: 300
+    Unnamed: 6: 1
+    Unnamed: 12: 接待软件解答顾客购物咨询和订单相关售后问题
+    Unnamed: 13: 销售额、转化率、满意度达到团队目标要求或更高
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 后台加粉
+    Unnamed: 4: 0.15
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 平台后台对新下单以及未添加企微的新客引导添加赠送礼品
+    Unnamed: 13: 转化率和满意度
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 客户退货挽单以及原因调查
+    Unnamed: 4: 0.1
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 处理顾客退货售后了解顾客退货原因用对应利益点进行挽单
+    Unnamed: 13: 做好售后服务和满足客户需求
+
+
+工作表: 售前-博唯
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12
+行数: 8
+
+数据预览:
+  行 1:
+    Unnamed: 0: 岗位
+    Unnamed: 2: 售前客服
+    Unnamed: 3: 员工姓名
+    Unnamed: 4: 林博唯
+    Unnamed: 5: 入职时间
+    Unnamed: 7: 44482
+  行 2:
+    Unnamed: 0: 岗位主要职责
+  行 3:
+    Unnamed: 0: 工作类别
+    Unnamed: 1: 序号
+    Unnamed: 2: 工作项
+    Unnamed: 3: 时间占比
+    Unnamed: 4: 用时（分钟） 
+    Unnamed: 5: 执行频率（打1即可）
+  行 4:
+    Unnamed: 5: 日
+    Unnamed: 6: 月
+    Unnamed: 7: 周
+    Unnamed: 8: 季
+    Unnamed: 9: 半年
+    Unnamed: 10: 年
+    Unnamed: 11: 工作明细（具体描述）
+    Unnamed: 12: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 0: 售前
+    Unnamed: 1: 1
+    Unnamed: 2: 接待顾客
+    Unnamed: 3: 0.45
+    Unnamed: 4: 270
+    Unnamed: 5: 1
+    Unnamed: 11: 及时有效解答顾客问题、加粉、追单、挽单流程一体化接待
+    Unnamed: 12: 销售额、转化率、满意度达到团队目标要求或更高
+  行 6:
+    Unnamed: 1: 2
+    Unnamed: 2: 处理顾客售后跟进
+    Unnamed: 3: 0.4
+    Unnamed: 4: 120
+    Unnamed: 5: 1
+    Unnamed: 11: 处理并跟进顾客售后问题
+    Unnamed: 12: 优质有效处理顾客售后提高顾客购物体验，从而提升回购率、转化率、满意度
+  行 7:
+    Unnamed: 1: 3
+    Unnamed: 2: 优化项收集
+    Unnamed: 3: 0.05
+    Unnamed: 4: 30
+    Unnamed: 5: 1
+    Unnamed: 11: 爆款退货原因、日常建议收集
+    Unnamed: 12: 提高顾客回购率以及对我们品牌的好感、提升转化率
+  行 8:
+    Unnamed: 0: 售后
+    Unnamed: 1: 1
+    Unnamed: 2: 处理店铺后台仅退款
+    Unnamed: 3: 0.1
+    Unnamed: 4: 60
+    Unnamed: 8: 1
+    Unnamed: 11: 6.18、11.11期间夜间处理天猫店铺后台仅退款
+    Unnamed: 12: 降低退款处理时长从而维护店铺体验分
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\天猫组\个人日常工作内容梳理-东东.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13, Unnamed: 14, Unnamed: 15, Unnamed: 16
+行数: 29
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫店长
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 杨文东
+    Unnamed: 7: 入职时间
+    Unnamed: 9: 2017-04-05 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1、根据店铺年度/季度/月度目标，制定店铺运营方案、目标策略，确保店铺月度目标达成；
+2、负责店铺营销活动的策划、推进；协调内外部资源、确保活动目标达成；
+3、负责店铺运营团队建设及团队管理；
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时
+（分钟）
+    Unnamed: 7: 执行频率（打1即可）
+  行 4:
+    Unnamed: 7: 日
+    Unnamed: 8: 月
+    Unnamed: 9: 周
+    Unnamed: 10: 季
+    Unnamed: 11: 半年
+    Unnamed: 12: 年
+    Unnamed: 13: 工作明细（具体描述）
+    Unnamed: 14: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 店铺
+    Unnamed: 2: 1
+    Unnamed: 3: 月度目标拆解策略输出
+    Unnamed: 5: 300
+    Unnamed: 6: 5.0
+    Unnamed: 8: 1
+    Unnamed: 13: 月度店铺目标拆解（推广/流量/活动直播/新老客等）
+    Unnamed: 14: 月度计划表
+  行 6:
+    Unnamed: 1: 店铺
+    Unnamed: 2: 2
+    Unnamed: 3: 月度店铺运营计划、货品策略输出
+    Unnamed: 5: 240
+    Unnamed: 6: 4.0
+    Unnamed: 8: 1
+    Unnamed: 13: 月度店铺策略输出（品类策略/店铺策略/营销策略等）
+    Unnamed: 14: 月度计划表
+  行 7:
+    Unnamed: 1: 店铺
+    Unnamed: 2: 2
+    Unnamed: 3: 月度运营货品拆解SABC与联动拉齐
+    Unnamed: 5: 360
+    Unnamed: 6: 6.0
+    Unnamed: 8: 1
+    Unnamed: 13: 月度店铺货品拆解（产品SABC打标/运营目标拉齐）
+    Unnamed: 14: 销售计划表
+    Unnamed: 16: 2.0
+  行 8:
+    Unnamed: 1: 店铺
+    Unnamed: 2: 3
+    Unnamed: 3: 新品目标制定、分款与产品推进
+    Unnamed: 5: 60
+    Unnamed: 6: 1.0
+    Unnamed: 9: 1
+    Unnamed: 13: 每期新品目标依据新品测款数据，定标输出目标
+    Unnamed: 14: 新品计划表
+    Unnamed: 16: 120.0
+  行 9:
+    Unnamed: 1: 店铺
+    Unnamed: 2: 4
+    Unnamed: 3: 月度目标达成进度与营销策略调整
+    Unnamed: 5: 120
+    Unnamed: 6: 2.0
+    Unnamed: 9: 1
+    Unnamed: 13: 每周依据店铺数据与进度复盘，调整店铺策略与推进
+    Unnamed: 14: 营销计划策略调整联动（店铺/运营/私域/直播）
+  行 10:
+    Unnamed: 1: 店铺
+    Unnamed: 2: 5
+    Unnamed: 3: 店铺品类进度推进优化
+    Unnamed: 5: 120
+    Unnamed: 6: 2.0
+    Unnamed: 9: 1
+    Unnamed: 13: 每月品类目标达成进度，依据数据达成情况，调整货品策略计划
+    Unnamed: 14: 营销品类策略调整联动（店铺/运营/私域/直播）
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\天猫组\个人日常工作内容梳理-双杰.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 19
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫运营助理
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 罗双杰
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 202-03-03
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1.赋能店铺SA标链接，优化达成链接件数达成，完成店铺分配的销售额目标
+2.店铺端，活动端的相关执行工作
+3.新品链接对接完善
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 周
+    Unnamed: 8: 月
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 店铺类
+    Unnamed: 2: 1
+    Unnamed: 3: 报表数据更新及店铺后台报名完善相关入口
+    Unnamed: 5: 60/日
+    Unnamed: 9: 1
+    Unnamed: 12: 1.店铺产品报表、产品数据、推广报表、单品分析、流量报表、业绩报表跟新
+2.商品素材、光合视频、搭配购、商机发现等等免费流量入口报名完善
+3.店铺链接、前台专区检查完善
+    Unnamed: 13: 1.店铺数据报表
+  行 6:
+    Unnamed: 1: 新品类
+    Unnamed: 2: 2
+    Unnamed: 3: 新品、快反链接对接完善及基础需求、素材完善
+    Unnamed: 5: 150/周
+    Unnamed: 9: 1
+    Unnamed: 12: 1.新品快返链接及时对接完善，定时测款反馈数据
+2.新品定时前，上新前标题优化
+3.银河素材完善（基础素材、新品运营素材），微详情内容维护（图片，文案，短标题），活动素材等等基础完善
+    Unnamed: 13: 1.定时测款数据表
+2.新品链接正常上架（价格，素材，页面等完善好）
+  行 7:
+    Unnamed: 1: 营销类
+    Unnamed: 2: 3
+    Unnamed: 3: 大促活动报名、促销设置店铺打标透出美店优化
+    Unnamed: 5: 200/周
+    Unnamed: 9: 1
+    Unnamed: 12: 1.每期活动报名信息设置（单品报名/前N报名）
+2.活动促销设置（包含单品宝/店铺宝/优惠券/美店等）
+3.每期活动打标设置（全店）
+4.每日打标退标优化
+    Unnamed: 13: 1.店铺打标
+2.店铺营销价格正确
+  行 8:
+    Unnamed: 1: 运营类
+    Unnamed: 2: 1
+    Unnamed: 3: 货盘目标拆解（拉齐店铺目标）
+    Unnamed: 4: 0.4
+    Unnamed: 5: 120-210
+    Unnamed: 8: 1
+    Unnamed: 12: 1.拆解货盘链接进行产品分层，预估对应SAB分层链接销售件数
+2.更据分层SA链接占总销售额目标占比，细拆对应SA重点款式，输出对应策略
+3.拉齐调整店铺目标
+    Unnamed: 13: 1.对应的目标和拆解货盘
+2.重点SA款式的策略计划(拆出流量、加购量、加购转化等目标）
+  行 9:
+    Unnamed: 1: 总结类
+    Unnamed: 2: 2
+    Unnamed: 3: 月度数据复盘
+    Unnamed: 4: 0.6
+    Unnamed: 5: 180-300
+    Unnamed: 8: 1
+    Unnamed: 12: 1.月度店铺分配目标达成情况
+2.总结分层产品数据情况及对应动作方法总结（是否为有效动作）
+3.下月货盘产品gsa和上月不足复盘
+    Unnamed: 13: 月度总结复盘表
+  行 10:
+    Unnamed: 1: 总结类
+    Unnamed: 2: 4
+    Unnamed: 3: 本周SA产品计划动作
+    Unnamed: 4: 0.25
+    Unnamed: 5: 60-90
+    Unnamed: 7: 1
+    Unnamed: 12: 1.根据月度拆解的SA产品策略，分配每周的动作实行
+2.根据每周SA产品数据，动态调整优化相关动作（免费，付费、直播等）
+    Unnamed: 13: 每周sa产品计划动作表
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\天猫组\个人日常工作内容梳理-春红.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 17
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 运营助理
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 吴春红
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 45726
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 个人业绩指标以及店铺日常工作完善
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 产品
+    Unnamed: 2: 1
+    Unnamed: 3: 周计划
+    Unnamed: 4: 0.375
+    Unnamed: 5: 180
+    Unnamed: 8: 1
+    Unnamed: 12: ①每周五输出重点款下周的预测流量/目标/费率调整/策略动作
+②针对预期低的款做整体调整拉升（费用/流量/加购）
+    Unnamed: 13: 优化产品计划以及策略优化方案
+  行 6:
+    Unnamed: 1: 产品
+    Unnamed: 2: 2
+    Unnamed: 3: 周总结
+    Unnamed: 4: 0.375
+    Unnamed: 5: 180
+    Unnamed: 8: 1
+    Unnamed: 12: ①每周二输出上周SAB款的进度、目标、策略、动作带来的效益与不足，整合形成自己的优化逻辑
+②针对低效率的款做联动拉升（主图优化/营销端口/直播间）
+    Unnamed: 13: 规划产品的周度指标与策略动作
+  行 7:
+    Unnamed: 1: 运营
+    Unnamed: 2: 3
+    Unnamed: 3: 提升产品免费流量数据
+    Unnamed: 4: 0.4375
+    Unnamed: 5: 210
+    Unnamed: 6: 1
+    Unnamed: 12: ①针对产品流量低、加购率低的款进行对应优化，提升手淘搜索流量以及
+②加购率不足（五图优化，根据问大家对产品的不足以及产品优势进行取长补短展示）
+③搜索端口：趋势词/热词迭代优化、商机发现提报--15个/次
+④推荐流量：优化流量低的短视频--10个/次
+    Unnamed: 13: 产品优化动作，提升搜索流量端口
+  行 8:
+    Unnamed: 1: 运营
+    Unnamed: 2: 4
+    Unnamed: 3: 产品推广数据优化
+    Unnamed: 4: 0.5
+    Unnamed: 5: 240
+    Unnamed: 6: 1
+    Unnamed: 12: ①推广数据维护分析，针对费率/产值/CPC/加购成本指标，做细化产品优化计划
+②针对低费率计划批里建水滴计划
+③依据推广报表数据做推广连接优化
+④爆旺款嵌接，细化每个计划调整
+⑤直通车：针对重点款做精准词计划拉升、测图测款计划加持提升点击率
+    Unnamed: 13: 数据结论，提升付费推广数据产值
+  行 9:
+    Unnamed: 1: 产品
+    Unnamed: 2: 5
+    Unnamed: 3: 爆款优化
+    Unnamed: 4: 0.4375
+    Unnamed: 5: 210
+    Unnamed: 8: 1
+    Unnamed: 12: ①针对爆款做细化拆解目标（访客/加购/目标/方案）
+②付费：控费率5%，每日跟进费用进度以及加购成本渠道选择最优的加大费用跟进
+③免费：基础素材完善以及对接短视频输出种草视频/切片；根据搜索端口低流量的做趋势词/热词优化
+    Unnamed: 13: 爆款优化动作及方案，提升销售指标
+  行 10:
+    Unnamed: 1: 产品
+    Unnamed: 2: 6
+    Unnamed: 3: 产品优化-联动平面
+    Unnamed: 4: 0.666666666666667
+    Unnamed: 5: 320
+    Unnamed: 8: 1
+    Unnamed: 12: ①选择重点款筛查加购率低、主图点击率低、详情页没有直观展示顾客所顾虑的点进行优化；
+②根据产品优化表收集产品数据以及竞品图集及数据分析，扬长避短
+③查找并收集行业热销款式的排版以及优化逻辑参考
+④根据以上数据收集与诊断输出方案对接平面
+    Unnamed: 13: 产品优化方案输出，提升产品加购/转化问题
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\天猫组\个人日常工作内容梳理-罗珊.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 17
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫运营助理
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 罗珊
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 45251
+    Unnamed: 12: 控费率5%，
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 链接管理，日常运营维护、数据监控分析、营销活动协助以及跨部门协作。
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 运营类
+    Unnamed: 2: 1
+    Unnamed: 3: 月度拆解
+    Unnamed: 4: 0.75
+    Unnamed: 5: 360
+    Unnamed: 7: 1
+    Unnamed: 12: 1.根据货盘，制定下月总业绩目标
+2.做月度推广规划，参考推广数据（推广费/roi/费比）按当月目标+推广费率
+3.分推广费到各个链接，核心重点款式占大头，剩余的费用放到动销款/做测试
+    Unnamed: 13: 完成业绩目标
+  行 6:
+    Unnamed: 1: 运营类
+    Unnamed: 2: 2
+    Unnamed: 3: 爆款（SA款）
+    Unnamed: 4: 0.25
+    Unnamed: 5: 120
+    Unnamed: 8: 1
+    Unnamed: 12: 1.针对货盘的SA款做目标拆解，划分到每款需要多少访客，加购，销售目标落实到每天的数据监控
+2.付费端：根据日常/大促开计划类型，预算加减，每日跟进费用进度
+3.免费端：种草素材的完善/搭配购/视频素材的完善
+    Unnamed: 13: 完成业绩目标
+  行 7:
+    Unnamed: 1: 总结类
+    Unnamed: 2: 3
+    Unnamed: 3: 周计划
+    Unnamed: 4: 0.1875
+    Unnamed: 5: 90
+    Unnamed: 8: 1
+    Unnamed: 12: 1.明确周工作任务，根据月度拆解的产品策略，落地到每周的实行
+2.监控周目标完成情况，根据款的问题动态调整动作
+    Unnamed: 13: 跟进目标进度
+  行 8:
+    Unnamed: 1: 总结类
+    Unnamed: 2: 4
+    Unnamed: 3: 周计划复盘
+    Unnamed: 4: 0.25
+    Unnamed: 5: 120
+    Unnamed: 8: 1
+    Unnamed: 12: 1.根据上周总结上周数据情况
+2.总结好的点和不好的点
+    Unnamed: 13: 跟进目标进度
+  行 9:
+    Unnamed: 1: 运营类
+    Unnamed: 2: 5
+    Unnamed: 3: 标题优化
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 1.每天优化3个重点款的标题
+2.每周批量优化平滞款30款
+    Unnamed: 13: 获取更多的免费流量
+  行 10:
+    Unnamed: 1: 运营类
+    Unnamed: 2: 6
+    Unnamed: 3: 短视频
+    Unnamed: 4: 0.1875
+    Unnamed: 5: 90
+    Unnamed: 8: 1
+    Unnamed: 12: 1.针对重点款式，后台看数据的涨幅，选择访客多加购多的视频进行优化
+2.每周批量优化10个平滞款短视频
+2.短视频数据复盘，分析优质视频的爆点
+    Unnamed: 13: 提升免费端口流量
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\天猫组\个人日常工作内容梳理-陈毅.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 29
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 陈毅
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 45105
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1.月度营销规划，制定销售目标，输出策略方案，进度把控，调整活动方案达成店铺，销售目标
+2.产品销售目标制定，拆解销售策略方案，达成销售目标
+3.店铺推广节奏，根据活动节奏调证推广节奏
+4.产品精细化推广，清晰每个推广渠道效果，提升产品销售
+5.培养P2能力，制定培训计划
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 营销
+    Unnamed: 2: 1
+    Unnamed: 3: 根据月度营销输出计划&策略
+    Unnamed: 5: 480
+    Unnamed: 7: 1
+    Unnamed: 12: 根据店铺营销与目标拆解，制定月度每个波段策略计划，以及端口策略玩法
+    Unnamed: 13: 月度营销活动计划表
+  行 6:
+    Unnamed: 1: 营销
+    Unnamed: 2: 2
+    Unnamed: 3: 营销活动方案
+    Unnamed: 5: 40
+    Unnamed: 8: 1
+    Unnamed: 12: 根据每场活动玩法，输出活动方案，联动天猫项目渠道同步
+    Unnamed: 13: 同步每个渠道相关人员，每场活动节奏玩法
+  行 7:
+    Unnamed: 1: 营销
+    Unnamed: 2: 3
+    Unnamed: 3: 库存核对
+    Unnamed: 5: 120
+    Unnamed: 8: 1
+    Unnamed: 12: ②库存数检查
+③货期到货时长检查
+④货期长申报活动发货时长
+    Unnamed: 13: 库存需求、库存周转率把控
+  行 8:
+    Unnamed: 1: 营销
+    Unnamed: 2: 4
+    Unnamed: 3: 根据营销计划输出每场营销盘货
+    Unnamed: 5: 720
+    Unnamed: 8: 1
+    Unnamed: 12: ①盘点店铺产品:1.价格力2.流量趋势3.加购状态4.转化情况5.品类问题6.库存周转等
+②官方活动玩法：1.基础活动2.前N秒杀3.惊喜4.百补5.新享等
+③渠道选品玩法：直播闪降、直播专属、私域专属、内购会等
+④根据活动达成进度，调整营销活动玩法
+    Unnamed: 13: 营销货盘表
+  行 9:
+    Unnamed: 1: 营销
+    Unnamed: 2: 5
+    Unnamed: 3: 根据营销计划输出，店铺首页&打标装修方案demo
+    Unnamed: 5: 120
+    Unnamed: 8: 1
+    Unnamed: 12: 每场活动的页面专修方案同步平面
+    Unnamed: 13: 店铺的装修方案
+  行 10:
+    Unnamed: 1: 营销
+    Unnamed: 2: 6
+    Unnamed: 3: 根据营销货盘，联动P2，促销设置任务划分
+    Unnamed: 5: 60
+    Unnamed: 8: 1
+    Unnamed: 12: 分配人员，每项营销设置，例如：活动报名设置，页面打标优化、促销设置等
+    Unnamed: 13: 促销类型设置
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\天猫组\个人日常工作内容梳理-雪梨.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 18
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 张雪莉
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2024.5.31
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 对产品链接负责，完成每月销售目标
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 新品运营
+    Unnamed: 3: 基础素材完善
+    Unnamed: 4: 0.3
+    Unnamed: 5: 120
+    Unnamed: 8: 1
+    Unnamed: 12: 标题优化+短视频完善+质量分完善+种草素材完善
+    Unnamed: 13: 产品基础质量分达到100分；
+  行 6:
+    Unnamed: 1: 新品运营
+    Unnamed: 3: 付费计划搭建与跟进
+    Unnamed: 4: 0.5
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 批量水滴搭建，跟进花费效果；做好递增式放大的准备
+    Unnamed: 13: 拉升产品流量和加购；确保新品目标按预期达成
+  行 7:
+    Unnamed: 1: 新品运营
+    Unnamed: 3: 资源需求对接
+    Unnamed: 4: 0.2
+    Unnamed: 5: 30
+    Unnamed: 8: 1
+    Unnamed: 12: SA款资源配置：主图详情优化+种草短视频+买家秀+切片需求
+    Unnamed: 13: 飞书需求对接表格
+  行 8:
+    Unnamed: 1: 推广运营
+    Unnamed: 3: 费用规划与跟进
+    Unnamed: 4: 0.5
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: ①根据活动节奏，规划花费节奏，把控费率
+②批量水滴计划搭建与跟进
+    Unnamed: 13: 确保活动前期蓄水足够
+  行 9:
+    Unnamed: 1: 推广运营
+    Unnamed: 3: 推广渠道效果优化
+    Unnamed: 4: 0.5
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 把控每个渠道的花费效果（加购成本，ROI）；根据数据反馈及时作出调整
+    Unnamed: 13: 确保各项数据指标至少高于店铺均值
+  行 10:
+    Unnamed: 1: 爆品运营
+    Unnamed: 3: 爆款计划与落地
+    Unnamed: 4: 0.6
+    Unnamed: 5: 360
+    Unnamed: 7: 1
+    Unnamed: 12: ①爆款资源配置
+②爆款推广规划；重点拉升爆款的费用，周维度
+跟进监控；根据产品生命周期的不同，搭建不同的计划类型；
+③免费流量周度维护：标题优化+短视频优化+种草素材优化
+    Unnamed: 13: 爆款计划表格+执行优化表格
+
+
+工作表: Sheet1
+列名: 
+行数: 0
+
+数据预览:
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\小红书组\小红书组汇总-个人日常工作内容梳理.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 零食-个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 27
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 小红书代理组长
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 林思桦
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2024-05-20 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 小红书代理组长
+1.根据品牌推广投放需求精准匹配资源，与达人确定排期、brief内容沟通、内容审稿，确保投放效果;
+2.负责官号账号运营，通过输出优质内容实现涨粉与提升品牌曝光度；
+3.负责小红书渠道优质KOL的挖掘、价格管理、合作洽谈等；
+4.设计并实施全面的推广策略，以增强品牌知名度和市场竞争力
+5.协调内部资源，确保推广活动和项目按计划进行
+6.分析市场趋势，提出有效的推广解决方案，满足品牌传播需求
+7.与团队成员沟通与协调，互相配合互助，共同完成月度目标
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 1
+    Unnamed: 3: 笔记数据登记
+    Unnamed: 5: 20
+    Unnamed: 6: 1
+    Unnamed: 12: 每日已合作达人种草数据登记进表格
+    Unnamed: 13: 资料：达人种草笔记数据表
+成效：衡量达人笔记爆文率
+  行 6:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 2
+    Unnamed: 3: 种草达人开发
+    Unnamed: 5: 240
+    Unnamed: 6: 1
+    Unnamed: 12: 根据品牌推广投放需求精准匹配资源，与达人确定排期、brief内容沟通、内容审稿，确保投放效果
+    Unnamed: 13: 结果：根据推广需求寻找达人合作，完成月度推广计划
+成效：
+1.达人资源库储备上涨
+2.品牌曝光放大；
+3.达人矩阵放大
+  行 7:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 3
+    Unnamed: 3: 达人合作对接
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 达人寄衣/达人寄回（聚水谭调/拨流程输出）/达人费用报销登记
+    Unnamed: 13: /
+  行 8:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 4
+    Unnamed: 3: 达人内容审核素材存档
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 达人内容审核素材存档
+    Unnamed: 13: 成效：提高内容素材利用率，获得更大曝光
+  行 9:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 5
+    Unnamed: 3: 笔记发布反馈
+    Unnamed: 5: 5
+    Unnamed: 6: 1
+    Unnamed: 12: 小红书达人笔记发布反馈同步运营跟进产品
+    Unnamed: 13: 成效：提高引流进店流量转化率，配合运营完成种草收割
+  行 10:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 6
+    Unnamed: 3: 小红书每月推款计划
+    Unnamed: 5: 30
+    Unnamed: 7: 1
+    Unnamed: 12: 运营选出的应季S产品+当月S新品+划分等级匹配KOC、KOL、素人博主
+    Unnamed: 13: 资料：运营选款表  +  小红书月度推广计划表
+成效：
+1.根据品牌推广投放需求精准匹配资源，与达人确定排期、brief内容沟通、内容审稿，确保投放效果;
+2.制定对应推款计划策略，与团队成员沟通与协调，互相配合互助，共同完成月度目标
+
+
+工作表: 零蓉-个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 27
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 小红书运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 零蓉
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2021-05-06 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1、负责品牌在小红书平台的达人推广，外溢到天猫成交，对笔记的数据结果负责
+2、负责达人、合作洽谈、价格谈判，挖掘与维护优质KOL、KOC资源，进行品牌推广投放:
+3、根据达人个人特色，输出和把控选款与内容方向沟通，审核把控达人笔记并追踪自然流及投放情况，根据数据反馈及时复盘优化;
+4、定期追踪大盘爆款笔记进行研究应用，挖掘热点与趋势。
+5、深度挖掘开发小红书渠道KOL/KOC资源并整理成表;
+6、建立有深度、长期并稳定的KOL/KOC合作关系完成每月合作稿件发布量;
+7、通过有效的推广手段扩大品牌粉丝数及知名度，进行有效的品牌种草营销
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 1
+    Unnamed: 3: 每月推款计划
+    Unnamed: 4: 0.00506329113924051
+    Unnamed: 5: 60
+    Unnamed: 7: 1
+    Unnamed: 12: 小红书每月推款计划（运营选出的应季SA产品+当月SA新品+划分等级匹配KOC、KOL、素人博主）
+    Unnamed: 13: 结果：每月爆文指标：个人S级及以上等级爆文率目标
+数据：达人每月笔记数据监控报表
+  行 6:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 2
+    Unnamed: 3: 每月花费计划
+    Unnamed: 4: 0.00506329113924051
+    Unnamed: 5: 60
+    Unnamed: 7: 1
+    Unnamed: 12: 每月月度预算费用规划（单款花费+匹配KOC、KOL、素人博主花费）
+    Unnamed: 13: 结果：每月投放指标：个人月度推广投放预算完成率
+  行 7:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 3
+    Unnamed: 3: 达人建联合作规则
+    Unnamed: 4: 0.020253164556962
+    Unnamed: 5: 60
+    Unnamed: 8: 1
+    Unnamed: 12: 小红书每月推款达人合作berif版本优化（增加近期话题趋势、博主爆文、趋势款式）
+    Unnamed: 13: 资料：每月达人合作berif
+  行 8:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 4
+    Unnamed: 3: 达人开发
+    Unnamed: 4: 0.425316455696203
+    Unnamed: 5: 210
+    Unnamed: 6: 1
+    Unnamed: 12: 每日开发新面孔达人
+    Unnamed: 13: 资料：达人合作登记表
+结果：效率指标：个人C等级笔记低效指数
+  行 9:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 5
+    Unnamed: 3: 达人排期跟进
+    Unnamed: 4: 0.0607594936708861
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 达人档期预约，发布周期制定
+    Unnamed: 13: 资料：达人合作登记表
+  行 10:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 6
+    Unnamed: 3: 达人维护
+    Unnamed: 4: 0.020253164556962
+    Unnamed: 5: 60
+    Unnamed: 8: 1
+    Unnamed: 12: KOL、KOC优质合作达人维护
+    Unnamed: 13: 资料：达人档案表
+结果：达人指标：KOL等级博主月度维稳指标
+
+
+工作表: 涂涂-个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 22
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 小红书运营助理
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 涂熠佳
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.3.11
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1、媒介板块
+①每月协助上级完成月度团队达人资源整合（店铺KOL、KOC、素人）
+②每月协助上级完善达人合作berif输出；
+③每月协助上级整合团队支出总费用、roi产值、单款产品花费等；
+④每月根据目标规划精准筛选满足当下投放需求的达人，完成合作达人量；掌握合作谈判技巧与内容方向沟通。
+2、自营账号内容板块
+①协助上级收集整合近期平台趋势话题、爆文视频模版；
+②协助上级协同天猫运营团队完成新老款选款
+③协助上级跨部门短视频共创内容输出（短视频脚本+短视频裂变需求+短视频封面需求）
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 1
+    Unnamed: 3: 每月月度预算费用规划
+    Unnamed: 5: 30
+    Unnamed: 7: 1
+    Unnamed: 12: 每月规划单款花费＋KOL\KOC\素人花费
+    Unnamed: 13: 成效：根据推广投放需求精准匹配资源
+  行 6:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 2
+    Unnamed: 3: 与达人建联
+    Unnamed: 5: 240
+    Unnamed: 6: 1
+    Unnamed: 12: 每日开发与两三事风格匹配的新人
+    Unnamed: 13: 产出：根据推广需求寻找达人合作，完成月度推广计划
+成效：1.达人资源库储备上涨；
+2.品牌曝光放大；
+  行 7:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 3
+    Unnamed: 3: 达人档期预约，发布周期制定
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 每日与博主洽谈，确认博主档期
+    Unnamed: 13: 成效：1、结合营销节点，协助天猫店铺产品拉新、曝光
+2、优于月度推广计划完成
+  行 8:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 4
+    Unnamed: 3: 登记达人发布笔记情况
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 每日对已合作的博主进行联系，已发布的笔记进行登记，并通过蒲公英和灰豚数据平台进行每日浏览量的登记
+    Unnamed: 13: 成果：小红书种草笔记数据表
+成效：1.种草数据清晰
+2.协助天猫店铺产品拉新、曝光
+  行 9:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 5
+    Unnamed: 3: 登记小红书项目组每日发布情况
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 每日对小红书项目组发布的笔记数进行登记，并截图告知天猫运营
+    Unnamed: 13: 成果：【小红书表】数据报表
+成效：1、笔记效果反馈，爆文带来更大曝光和转化
+  行 10:
+    Unnamed: 1: 达人付费
+    Unnamed: 2: 6
+    Unnamed: 3: 达人寄衣和达人寄回
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 聚水谭/钉钉调拨流程输出
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\渠道组\朱凯渝-个人日常工作内容梳理.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理 
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 38
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 渠道组长
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 朱凯渝
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2020-11-09 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项（C店、拼多多、京东）
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 策略与规划
+    Unnamed: 2: 1
+    Unnamed: 3: 制定年度运营策略
+    Unnamed: 4: 0.101052631578947
+    Unnamed: 5: 1440
+    Unnamed: 11: 1
+    Unnamed: 12: 多渠道运营策略制定，结合各平台玩法
+    Unnamed: 13: 多渠道运营策略计划表
+  行 6:
+    Unnamed: 1: 策略与规划
+    Unnamed: 2: 2
+    Unnamed: 3: 制定年度运营计划
+    Unnamed: 4: 0.101052631578947
+    Unnamed: 5: 1440
+    Unnamed: 11: 1
+    Unnamed: 12: 销售、流量、费用、货盘等指标拆解
+    Unnamed: 13: 多渠道年度运营计划表
+  行 7:
+    Unnamed: 1: 策略与规划
+    Unnamed: 2: 3
+    Unnamed: 3: 制定年度货盘计划
+    Unnamed: 4: 0.101052631578947
+    Unnamed: 5: 1440
+    Unnamed: 11: 1
+    Unnamed: 12: 爆款、清仓、非清仓目标拆解
+    Unnamed: 13: 多渠道货盘规划表
+  行 8:
+    Unnamed: 1: 策略与规划
+    Unnamed: 2: 4
+    Unnamed: 3: 制定年度OGSM
+    Unnamed: 4: 0.101052631578947
+    Unnamed: 5: 1440
+    Unnamed: 11: 1
+    Unnamed: 12: 目标、策略、衡量标准、行动方案
+    Unnamed: 13: 多渠道OGSM表
+  行 9:
+    Unnamed: 1: 策略与规划
+    Unnamed: 2: 5
+    Unnamed: 3: 制定各专项流程
+    Unnamed: 4: 0.168421052631579
+    Unnamed: 5: 2400
+    Unnamed: 11: 1
+    Unnamed: 12: 清仓、爆款、测款、专供款流程制定
+    Unnamed: 13: 对应SOP/流程表
+  行 10:
+    Unnamed: 1: 策略与规划
+    Unnamed: 2: 6
+    Unnamed: 3: 半年度复盘与调整
+    Unnamed: 4: 0.0673684210526316
+    Unnamed: 5: 960
+    Unnamed: 10: 1
+    Unnamed: 12: 复盘上半年，调整下半年策略、计划、货盘、OGSM
+    Unnamed: 13: 更新后的策略表、计划表、货盘表、OGSM
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\渠道组\李芷欣-个人日常工作内容梳理.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理 (z)
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 18
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 京东运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 李芷欣
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2024.03.14
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 日常店铺运营
+    Unnamed: 2: 1
+    Unnamed: 3: 京东店铺日常维护巡店
+    Unnamed: 4: 0.15
+    Unnamed: 5: 20
+    Unnamed: 6: 1
+    Unnamed: 12: 商品上下架、标题优化、库存更新、页面装修调整、预售设置、新品规划上新
+    Unnamed: 13: 店铺信息准确、页面展示合规，（新品表）
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 店铺星级维护 评分维护
+    Unnamed: 5: 10
+    Unnamed: 6: 1
+    Unnamed: 12: 店铺星级维护及评分维护 违规处理/物流/评价/售后评分/发货时效（现货48h发货，预售商品看回货时间）/30s应答
+    Unnamed: 13: 京东好店
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 商品库存维护—优化链接
+    Unnamed: 5: 20
+    Unnamed: 6: 1
+    Unnamed: 12: 优化链接，星级情况，核查爆款热销库存情况
+    Unnamed: 13: 预售库存表
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 活动核查-活动标签
+    Unnamed: 5: 20
+    Unnamed: 6: 1
+    Unnamed: 12: 核查前N或上新日，产品打标情况，有没有价格问题校验不成功，素材无误
+    Unnamed: 13: 活动表
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 客服对接
+    Unnamed: 5: 20
+    Unnamed: 6: 1
+    Unnamed: 12: 同步店铺需求（断货 / 滞销 / 活动），对接客服（遇到的问题答疑） / 商品（库存） / 平面（页面）
+    Unnamed: 13: 资源对齐需求表demo
+  行 10:
+    Unnamed: 1: 产品运营
+    Unnamed: 2: 1
+    Unnamed: 3: 优化商品
+    Unnamed: 4: 0.05
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 价格/促销/卖点产品素材/图文维护/评价维护
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\渠道组\石玉笑-个人日常工作内容梳理.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 24
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 唯品店长
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 石玉笑
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025-05-14 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1、销售与目标管理；2、店铺运营与活动执行；3、货品与库存管控；4、数据驱动与策略优化；5、团队与平台协作；6、客户服务与品牌维护
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 数据查看
+    Unnamed: 2: 1
+    Unnamed: 3: 日常巡店
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1、查看昨日核心数据（GMV、UV、转化率、客单价、退货率），对比目标进度，标记异常数据（如转化率骤降、退货率超阈值）。查看品牌各店铺日销，查看是否有严重差异。
+    Unnamed: 13: 1、昨日数据简报
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 库存排查
+    Unnamed: 5: 90
+    Unnamed: 6: 1
+    Unnamed: 12: 1、查看热销款、活动款库存余量，对库存低于安全线的商品，生成补货单的产品，同步商品进行分配库存。平销款3天核查一次库存进行补货。
+    Unnamed: 13: 1、每日补货单
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 活动核对
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1、确认当日/本周平台活动状态，检查活动商品上架情况价格、标题关键词是否正确，确保活动素材（主图、详情页）无违规或展示错误
+    Unnamed: 13: 1、活动状态核对表、商品信息纠错表
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 客服答疑
+    Unnamed: 5: 30
+    Unnamed: 8: 1
+    Unnamed: 12: 1、对于高频投诉问题及页面整改问题、 退供问题提供解决思路
+  行 9:
+    Unnamed: 1: 商品运营
+    Unnamed: 2: 1
+    Unnamed: 3: 优化商品
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 1、调整低流量商品的标题关键词、主图，补充卖点；
+2、安排设计上传新品主图视频。
+    Unnamed: 13: 1. 商品优化记录表（调整商品数量、关键词 / 主图优化条数）；2. 设计同步主图款号表。
+  行 10:
+    Unnamed: 2: 2
+    Unnamed: 3: 价格与促销
+    Unnamed: 5: 240
+    Unnamed: 8: 1
+    Unnamed: 12: 1、核对商品促销价格跟内部价格是否一致，不一致的申请价格；提报每月大促及每周的小促销活动。
+2、根据活动数据调整每周的中台拉新、复购优惠设置相应计划。
+    Unnamed: 13: 1、平台活动申报记录
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\渠道组\陆良梅-个人日常工作内容梳理.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 13
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 淘宝运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 陆良梅
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2024-04-17 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 店铺日常管理
+    Unnamed: 2: 1
+    Unnamed: 3: 店铺数据监控
+    Unnamed: 4: 0.05
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 查看店铺实时数据（流量、访客、转化率、销售额、客单价等），监控异常波动
+    Unnamed: 13: 1. 店铺无违规扣分记录
+2. 运营营销计划表格
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 商品的上下架管理
+    Unnamed: 4: 0.05
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 8: 1
+    Unnamed: 12: 每周新品上架（页面更新，活动提报）、商品库存状态调整、处理缺货/下架商品
+    Unnamed: 13: 1. 仓库中无在售链接
+2. 新品上架记录
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 店铺后台检查
+    Unnamed: 4: 0.05
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 检查店铺违规、体检中心、维权投诉、售后差评处理进度
+    Unnamed: 13: 1. 违规处理记录
+2. 体检中心问题清单
+3. 维权投诉处理记录
+  行 8:
+    Unnamed: 1: 活动策划
+    Unnamed: 2: 4
+    Unnamed: 3: 日常活动报名
+    Unnamed: 4: 0.2
+    Unnamed: 5: 120
+    Unnamed: 7: 1
+    Unnamed: 8: 1
+    Unnamed: 12: 输出活动营销方案，活动报名，设置商品促销、优惠券，进行承接页装修
+    Unnamed: 13: 1. 活动报名表
+2. 活动策划方案
+3. 活动页面设计需求文档
+  行 9:
+    Unnamed: 1: 营销推广
+    Unnamed: 2: 5
+    Unnamed: 3: 付费推广操作
+    Unnamed: 4: 0.2
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 负责关键词推广、人群推广等推广工具的账户搭建、出价；每日监控数据，调整预算和人群定向，优化ROI
+    Unnamed: 13: 1. 推广计划报表
+  行 10:
+    Unnamed: 1: 商品管理
+    Unnamed: 2: 6
+    Unnamed: 3: 活动与品类规划
+    Unnamed: 4: 0.2
+    Unnamed: 5: 120
+    Unnamed: 7: 1
+    Unnamed: 8: 1
+    Unnamed: 12: 梳理店铺商品矩阵，划分引流款、爆款、清仓款；结合平台大促、店铺日常活动，筛选活动主推商品；制定活动商品营销策略
+    Unnamed: 13: 1. 商品打标签（引流款/爆款/清仓款）
+2. 活动选品表
+3. 商品销售数据
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\渠道组\陈盛沂-个人日常工作内容梳理.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 14
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 拼多多运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 陈盛沂
+    Unnamed: 6: 入职时间
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 推广
+    Unnamed: 2: 1
+    Unnamed: 3: 全站推广计划
+    Unnamed: 4: 0.125
+    Unnamed: 5: 180
+    Unnamed: 6: 1
+    Unnamed: 12: 主店付费主推新品、渠道、店铺爆款做销售拉升，2、3号店以清仓为主，毛利低，店铺主推款可以轻付费做日销拉升
+    Unnamed: 13: 提高店铺付费流量，增加gmv，降低推广成本 roi达13
+  行 6:
+    Unnamed: 1: 活动
+    Unnamed: 2: 2
+    Unnamed: 3: 百亿提报
+    Unnamed: 4: 0.166666666666667
+    Unnamed: 5: 240
+    Unnamed: 8: 1
+    Unnamed: 12: 1号店提报新品、SA/爆旺款、渠道TOP款、店铺TOP、日销款盘货提报百亿
+    Unnamed: 13: 增加店铺活动流量，增加gmv
+  行 7:
+    Unnamed: 1: 活动
+    Unnamed: 2: 3
+    Unnamed: 3: 活动维护
+    Unnamed: 4: 0.0416666666666667
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 维护百亿在架
+    Unnamed: 13: 保证活动流量稳定，维持在架活动300+
+  行 8:
+    Unnamed: 1: 复盘
+    Unnamed: 2: 4
+    Unnamed: 3: 根据清仓货品盘货提报潮流好价频道
+    Unnamed: 4: 0.166666666666667
+    Unnamed: 5: 240
+    Unnamed: 8: 1
+    Unnamed: 12: 提报潮流好价日常活动，2、3号店清仓款提报潮流好价包场
+    Unnamed: 13: 完成清仓销售目标，提高销量，场均gmv12w+
+  行 9:
+    Unnamed: 1: 复盘
+    Unnamed: 2: 5
+    Unnamed: 3: 整理推广报表
+    Unnamed: 4: 0.166666666666667
+    Unnamed: 5: 240
+    Unnamed: 8: 1
+    Unnamed: 12: 以全站投放为主，根据推广报表数据优化点击率、曝光、投产和控制日预算；总结清仓款活动销售情况。同时更新每周日常清仓活动货盘以及清仓品的流转。
+    Unnamed: 13: 报表便于精细化管理推广，同时整理出需求以及不足
+  行 10:
+    Unnamed: 1: 活动
+    Unnamed: 2: 6
+    Unnamed: 3: 活动规划
+    Unnamed: 4: 0.0416666666666667
+    Unnamed: 5: 60
+    Unnamed: 7: 1
+    Unnamed: 12: 根据各平台平台大促时时间、利益点输出活动营销方案，整理清仓货盘
+    Unnamed: 13: 合理规划店铺活动安排，以及清仓需求，产品表
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\直播组\个人日常工作内容梳理-天猫主播-刘雪梅.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 14
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫主播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 刘雪梅
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.2.12
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播前准备
+    Unnamed: 2: 1
+    Unnamed: 3: 化妆造型
+    Unnamed: 4: 0.12
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 结合当日直播主题、产品风格打造上镜妆容与发型，确保形象贴合品牌调性，提升镜头表现力
+    Unnamed: 13: 符合直播要求的专业上镜形象，增强直播间视觉吸引力
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 选品与信息核对
+    Unnamed: 4: 0.1
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 确认直播产品清单、库存、价格、优惠政策，梳理产品核心卖点、使用方法及注意事项
+    Unnamed: 13: 准确的产品信息，避免直播中出现信息误差
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 直播脚本策划
+    Unnamed: 4: 0.07
+    Unnamed: 5: 60
+    Unnamed: 8: 1
+    Unnamed: 12: 每周规划直播主题、流程节奏、互动环节及产品讲解顺序，撰写详细直播脚本
+    Unnamed: 13: 可直接执行的直播脚本，保障直播流畅度与逻辑性
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 直播脚本熟悉与流程彩排
+    Unnamed: 4: 0.08
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 熟悉当日直播脚本，明确产品讲解顺序、互动环节（抽奖/秒杀）、节奏节点，进行简单流程彩排
+    Unnamed: 13: 清晰的直播执行思路，保障直播流畅度
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 拍摄视频
+    Unnamed: 4: 0.1
+    Unnamed: 5: 90
+    Unnamed: 8: 1
+    Unnamed: 12: 准备拍摄样衣和道具
+    Unnamed: 13: 一周6条视频，一个月24到30条，2月到12月共约288条视频
+  行 10:
+    Unnamed: 1: 直播中执行
+    Unnamed: 2: 6
+    Unnamed: 3: 正式直播带货
+    Unnamed: 4: 0.5
+    Unnamed: 5: 240-300
+    Unnamed: 6: 1
+    Unnamed: 12: 按照脚本讲解产品卖点、演示使用场景，实时解答用户疑问，引导下单；开展互动活动，维护直播间氛围
+    Unnamed: 13: 完成2025年业绩：2月327594、3月579045、4月807456、5月952738、6月1383095、7月795745、8月645012、9月1223328、10月2062083、11月2548576。2月到11月共完成业绩：11324672
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\直播组\个人日常工作内容梳理-天猫主播-周圆圆.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 14
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 主播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 周圆圆
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.6.27
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3:      直播和拍摄
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播前
+    Unnamed: 2: 1
+    Unnamed: 3: 排品
+    Unnamed: 4: 0.2
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 1.看好当天给到的货盘，然后进行排品，把自己想要推的款编排先后顺序
+
+    Unnamed: 13: 通过排品策略提升主推款的点击和转化,每场的主推款单款需转化10件或以上
+  行 6:
+    Unnamed: 3: 选款
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 2.和助播一起配合选好秒杀款，为增加业绩做好充足准备
+    Unnamed: 13: 增加本场业绩转化,每款秒杀转化需5件
+  行 7:
+    Unnamed: 3: 妆造
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 3.做好妆造，打造合适的妆造和发型
+    Unnamed: 13: 符合每期主推款妆容和发型
+  行 8:
+    Unnamed: 1: 直播中
+    Unnamed: 2: 2
+    Unnamed: 3: 滤镜设置
+    Unnamed: 4: 0.55
+    Unnamed: 5: 280
+    Unnamed: 6: 1
+    Unnamed: 12: 1.提前10-15分上去，做好播前准备，滤镜的设置调整
+    Unnamed: 13: 直播中以更好的妆造呈现给观众，设置符合自己的滤镜
+  行 9:
+    Unnamed: 3: 准备样衣
+    Unnamed: 6: 1
+    Unnamed: 12: 2.准备好主推和搭配品的样衣，利于直播时搭配的便捷
+    Unnamed: 13: 每个主推款需准备2-3套搭配方案和1-2个饰品搭配
+使直播中更有效率的完成搭配，能把更多的时间用在推款上
+  行 10:
+    Unnamed: 3: 实时调整推款
+    Unnamed: 6: 1
+    Unnamed: 12: 3.根据直播时的实时数据来调整排品顺序和更改当下需主推的款，看实时数据来调整原先的推款计划。
+    Unnamed: 13: 根据实时动态的数据更精准的筛选能转化的款，增加3-5款量上的转化，5-11月个人总业绩462W
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\直播组\个人日常工作内容梳理-天猫主播-张丽兰.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 11
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 主播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 张丽兰
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2024.05.13
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播前
+    Unnamed: 2: 1
+    Unnamed: 3: 直播选款、妆造
+    Unnamed: 4: 1/4
+    Unnamed: 5: 60-120
+    Unnamed: 6: 1
+    Unnamed: 12: 直播前选款、该场主题妆造、提前准备好本场主推款五个种草搭配
+    Unnamed: 13: 确定当场活动 直播主推款以方便掌握直播节奏  根据活动内容更改主题妆造
+  行 6:
+    Unnamed: 1: 直播
+    Unnamed: 2: 2
+    Unnamed: 3: 根据流量穿款讲解
+    Unnamed: 4: 5/8
+    Unnamed: 5: 240-300
+    Unnamed: 6: 1
+    Unnamed: 12: 直播中讲解爆款、为顾客答疑解惑、给顾客种草穿搭
+    Unnamed: 13: 爆款讲解稳定输出 根据点击加购及时调整直播选款 稳定成交提高gmv 1-11月达成总gmv11551321
+  行 7:
+    Unnamed: 1: 直播后
+    Unnamed: 2: 3
+    Unnamed: 3: 复盘填写数据、根据gmv目标达成情况
+    Unnamed: 4: 1/8
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 直播数据跟进、与助播复盘本场直播
+    Unnamed: 13: 根据直播数据分析 完善知识板块。跟进目标业绩调整下场直播方案
+  行 8:
+    Unnamed: 1: 拍摄
+    Unnamed: 2: 4
+    Unnamed: 3: 种草拍摄、ai拍摄、外拍
+    Unnamed: 4: 1/4
+    Unnamed: 5: 120
+    Unnamed: 8: 1
+    Unnamed: 12: 每周拍摄两次爆款种草视频拍摄、秀图拍摄及p图输出、ai拍摄
+    Unnamed: 13: 每周产出6-12条短视频，拍摄各种搭配种草挖掘潜在用户引流直播间 穿搭视频种草客户提高订单客单价，AI拍摄周均15套左右；
+  行 9:
+    Unnamed: 1: 衣服盘点
+    Unnamed: 2: 5
+    Unnamed: 3: 定期直播间衣服盘点丢失样衣
+    Unnamed: 4: 1/4
+    Unnamed: 5: 120
+    Unnamed: 7: 1
+    Unnamed: 12: 登记直播间样衣数量 盘点丢失样衣
+    Unnamed: 13: 每月盘点样衣区域分类 方便直播中快速查找穿版 也方便拍摄找版
+  行 10:
+    Unnamed: 1: 退仓
+    Unnamed: 2: 6
+    Unnamed: 3: 定期换季衣服退仓整理
+    Unnamed: 4: 1/8
+    Unnamed: 5: 60
+    Unnamed: 7: 1
+    Unnamed: 12: 根据销售数据和库仓情况安排样衣退仓
+    Unnamed: 13: 每月退仓分类（赃物、版衣、大货）方便仓库盘点入仓以及为后期新款摆放清除空间
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\直播组\个人日常工作内容梳理-天猫主播-李莹莹.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 14
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫主播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 李莹莹
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.04.29
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播前
+    Unnamed: 2: 1
+    Unnamed: 3: 妆造
+    Unnamed: 4: 0.166666666666667
+    Unnamed: 5: 80
+    Unnamed: 6: 1
+    Unnamed: 12: 1.为本次直播搭配个合适的妆容及造型，注重人货场相匹配。
+    Unnamed: 13: 输出符合当场主推款风格妆造
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 选款及搭配
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 1.与助播一起在开播前探讨，排品位置顺序，主推款流量款放前面，搭配款式放一起，增加商品点击率，以有利于产品的推动及搭配的连带。
+2.在货表中挑选适合自己的款式，每场5款左右作为主推款，以拉动整场成交。
+3.参考“生意参谋”中店铺有些款式卖的好，但直播间未出单的，从中挑选出来，作为本场直播中的“测款款式”。
+    Unnamed: 13: 确认当场主推款+次推款+福利款，保证直播高效展开
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 播前调整状态
+    Unnamed: 4: 0.0208333333333333
+    Unnamed: 5: 10
+    Unnamed: 6: 1
+    Unnamed: 12: 1.观看同品类直播间，以便开播后及时进入状态。
+    Unnamed: 13: 开播迅速进去直播状态
+  行 8:
+    Unnamed: 1: 直播中
+    Unnamed: 2: 4
+    Unnamed: 3: 前1小时
+    Unnamed: 4: 0.125
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1.针对开播后第一个小时，新粉较多的场次，主推热卖款、福利款这些来吸引新粉，从而提高新客转化率。
+试穿热卖款拉快速成交。
+2.吸引同类型用户，拉停留、增新粉。
+3.录制好热销款的讲解，以便客户可以随时可以看到，增加效率，提高种草金额。
+    Unnamed: 13: 1月 1007471
+2月 1044439
+3月 607937
+4月 1371092
+5月 1479433
+6月 742946
+7月 847549
+8月 922132
+9月 712867
+10月 979698
+11月 1975762
+1-11月总业绩 11691325
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 测款
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 1.每场测2-3款单品，保持直播间持续有款输出，测存在爆款。
+2.用爆款搭配测款单品，更好带动测款数据。
+3.以朋友角度去帮她们做推荐，弱化营销，以提升用户信赖度，更好推动。
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 主推款式
+    Unnamed: 4: 0.1875
+    Unnamed: 5: 90
+    Unnamed: 6: 1
+    Unnamed: 12: 1.针对本场销量top3，着重主推，强塑品多搭配，引场景做穿搭。
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\直播组\个人日常工作内容梳理-天猫助播-尹倩影.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 13
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫助播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 尹倩影
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2023-08-23 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播前
+    Unnamed: 2: 1
+    Unnamed: 3: 直播货表挂链接 选品 排品
+    Unnamed: 4: 0.125
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 按分组挂商品链接
+选品明确主推款、引流款、利润款，确定直播专属价
+设置直降秒杀
+商品核对价格、库存、上架、卖点标注
+    Unnamed: 13: 提高商品点击率（热销款放置顶 链接前置）
+低库存开播福利款 拉流量 直降秒杀出单 
+低库存每场基本成交金额1000-3000
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 与主播对接直播节奏、商品卖点、话术
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 分析活动玩法 对商品排过款节奏
+商品的SKU、详情页卖点、价格、优惠机制、库存，并与主播共同规划节奏与脚本
+    Unnamed: 13: 活动玩法清晰 商品够熟悉 顾客可及时了解直播内容
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 准备直播所需样衣 检查开启直播设备
+    Unnamed: 4: 0.0416666666666667
+    Unnamed: 5: 20
+    Unnamed: 6: 1
+    Unnamed: 12: 把直播主推款及搭配款都找到样衣，并分类挂好
+直播设备检查确认正常（摄像机、麦克风、灯光）
+    Unnamed: 13: 方便快速展示样衣 减少寻找样衣时间
+场景与商品融合度高 画面有吸引度 可提升直播间在线停留时间
+  行 8:
+    Unnamed: 1: 直播中
+    Unnamed: 2: 1
+    Unnamed: 3: 配合主播接话 互动与氛围营造
+节奏把控 处理突发状况
+    Unnamed: 4: 0.5625
+    Unnamed: 5: 270
+    Unnamed: 6: 1
+    Unnamed: 12: 配合互动 活跃气氛不冷场 补充与强调卖点
+负责后台操作（推送链接、改价、发券）
+紧盯数据变化 开价报价 促单 逼单 
+流量趋势 实时提醒主播节奏
+管理评论区（实时回答弹幕问题、置顶好评、屏蔽恶意信息）
+    Unnamed: 13: 1月业绩：1044961.1
+2月业绩：1044438.5
+3月业绩：607937
+4月业绩：1371092
+5月业绩：1479433
+6月业绩：742605
+7月业绩：847549
+8月业绩：922132
+9月业绩：712867
+10月业绩：979698
+11月业绩：1975762
+2025年1月-11月总业绩：11728474
+  行 9:
+    Unnamed: 1: 直播后
+    Unnamed: 2: 1
+    Unnamed: 3: 直播复盘
+    Unnamed: 4: 0.125
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 数据整理，直播复盘，提供自己对直播间气氛、产品反馈、突发情况的观察，提出改善建议
+    Unnamed: 13: 每日登记直播复盘表
+  行 10:
+    Unnamed: 2: 2
+    Unnamed: 3: 整理样衣 关闭设备
+    Unnamed: 4: 0.0208333333333333
+    Unnamed: 5: 10
+    Unnamed: 6: 1
+    Unnamed: 12: 收拾样衣，按类目放回原位
+关闭所有设备 保证下次开播设备正常
+    Unnamed: 13: 方便下次直播找样衣，维护设备长久实用性
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\直播组\个人日常工作内容梳理-天猫助播-李苗.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 24
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫助播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 李苗
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2023-05-12 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播前
+    Unnamed: 2: 1
+    Unnamed: 3: 与主推选款
+    Unnamed: 4: 0.0208333333333333
+    Unnamed: 5: 10
+    Unnamed: 6: 1
+    Unnamed: 12: 在本期活动盘表里选出本场想主推或测款的单品做为主讲品。
+    Unnamed: 13: 确认主推款+次推，保证直播高效展开
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 上直播货表
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 参考各平台的数据及日常直播数据选款排品，分组，排序。
+    Unnamed: 13: 拉停留观看和点击，提高成交转化率。
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 选本场低库存秒杀款
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 在限有的秒杀，挑选出客户感兴趣的好价款，对接商品部同事更新秒杀库存。
+    Unnamed: 13: 秒杀款开场拉动1000-3000 GMV
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 挖掘产品的优缺点， 固化脚本话术
+    Unnamed: 4: 0.0416666666666667
+    Unnamed: 5: 20
+    Unnamed: 6: 1
+    Unnamed: 12: 日常开播前多了解产品的细节卖点痛点，提前和主播沟通好脚本口播配合。
+    Unnamed: 13: 确保直播间连贯性。
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 开播准备
+    Unnamed: 4: 0.0104166666666667
+    Unnamed: 5: 5
+    Unnamed: 6: 1
+    Unnamed: 12: 确保直播设备：包括相机手机、麦克风、摄像头音响等，同时还需要保证网络连接稳定，及直播间的灯光氛围。
+    Unnamed: 13: 保证直播按时开播，直播设备无异常。
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 开播准备
+    Unnamed: 4: 0.0104166666666667
+    Unnamed: 5: 5
+    Unnamed: 6: 1
+    Unnamed: 9: ·
+    Unnamed: 12: 开播前检查每次讲解贴片是否符合当下活动主题，利益点有无更新，
+直播软件主播app无贴片讲解是否打开。
+    Unnamed: 13: 确保讲解素材正常录制
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\直播组\个人日常工作内容梳理-天猫助播-林嘉敏 .xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 18
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫助播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 林嘉敏
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2024.9.27
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播前
+    Unnamed: 2: 1
+    Unnamed: 3: 上货表
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 优化商品排品：精选秒杀款10款及主销款20款，调整货表链接顺序
+    Unnamed: 13: 保证每场直播顺利进行，提升场均GMV
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 样衣核查
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 开播前仔细核查样衣到位情况，准备直播所需的服装
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 换贴片
+    Unnamed: 5: 10
+    Unnamed: 6: 1
+    Unnamed: 12: 依据活动主题和主播上身效果，调整直播间呈现画面贴片
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 熟悉营销玩法
+    Unnamed: 5: 20
+    Unnamed: 6: 1
+    Unnamed: 12: 与运营和主播提前对活动方案，熟悉并了解活动玩法和直播方案，同时积极提出建设性建议。
+  行 9:
+    Unnamed: 1: 直播中
+    Unnamed: 2: 5
+    Unnamed: 3: 直播
+    Unnamed: 5: 240
+    Unnamed: 6: 1
+    Unnamed: 12: 主推款锁定热销产品，密切关注直播数据，包括观看人数、
+互动率、成交率等指标，并及时将数据反馈给主播，以便调整直播策略。
+精选福利款强调性价比，话术侧重“断码特惠，售罄不补”，以促进订单成交。
+    Unnamed: 13: 完成2025年个人业绩 12074409
+  行 10:
+    Unnamed: 12: 引导客户积极参与互动，着重强调直播专属优惠价及购物金的实惠，
+话术围绕“直播一口价，下播即恢复原价”和“凑单越多，
+到手价越优惠”两大核心点，有效提升客单价。
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\直播组\个人日常工作内容梳理-天猫助播-谢霖.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 13
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫助播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 谢霖
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.4.22
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播前
+    Unnamed: 2: 1
+    Unnamed: 3: 直播前准备工作
+    Unnamed: 4: 1/4
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 直播前根据运营给的货表建直播场次上链接，和主播讨论本场主推，调整排品顺序。选择引流款设价格。
+    Unnamed: 13: 直播前确定当场活动及重点主推，方便掌握整场直播节奏。
+  行 6:
+    Unnamed: 1: 直播中
+    Unnamed: 2: 2
+    Unnamed: 3: 直播中协助主播工作
+    Unnamed: 4: 0.625
+    Unnamed: 5: 300
+    Unnamed: 6: 1
+    Unnamed: 12: 直播中观察主推款数据流量，提前准备好衣服及搭配，回复顾客信息，协助主播直播逼单。
+    Unnamed: 13: 5-11月总业绩：8039008.5
+  行 7:
+    Unnamed: 1: 下播后
+    Unnamed: 2: 3
+    Unnamed: 3: 直播复盘等
+    Unnamed: 4: 0.125
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 下播后收拾衣服，填写直播数据，包括当场各项数据，s款产出数据，复盘当场直播。
+    Unnamed: 13: 分类好衣服方便下次寻找，复盘直播数据后更明确下场直播目标。
+  行 8:
+    Unnamed: 1: 其他
+    Unnamed: 2: 4
+    Unnamed: 3: 盘点
+    Unnamed: 4: 0.25
+    Unnamed: 5: 120
+    Unnamed: 7: 1
+    Unnamed: 12: 每月盘点，清点衣服数量，寻找丢失样衣。
+    Unnamed: 13: 让助播及主播清楚样衣位置，在拍摄需求以及直播中顾客点单迅速找到样衣。
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 退仓
+    Unnamed: 4: 0.25
+    Unnamed: 5: 120
+    Unnamed: 7: 1
+    Unnamed: 12: 根据当月衣服销售数据和库存情况退样衣，分类大货/脏污/版衣退回各仓。
+    Unnamed: 13: 清出直播间面积，方便放新品以及顾客点单比较多的款。
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 放视频
+    Unnamed: 4: 1/8
+    Unnamed: 5: 60
+    Unnamed: 7: 1
+    Unnamed: 12: 根据摄影师要求协助下载直播讲解切片。
+    Unnamed: 13: 每月摄影师需求下载切片30-50条左右。
+
+
+--------------------------------------------------------------------------------
+文件: 市场部\直播组\个人日常工作内容梳理-天猫直播运营-张青.xlsx
+部门: 市场部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12
+行数: 22
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 天猫直播运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 张青
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2023-02-20 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 工作明细（具体描述）
+    Unnamed: 12: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 规划类
+    Unnamed: 2: 1
+    Unnamed: 3: 直播月度计划及策略输出
+    Unnamed: 4: 0.0384615384615385
+    Unnamed: 5: 480
+    Unnamed: 7: 1
+    Unnamed: 11: 1拆解月度计划目标 具体到每日
+2 前置输出月度货品计划
+    Unnamed: 12: 1 直播月度计划报表
+2 确定货品计划与直播组拉齐目标
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 直播排班
+    Unnamed: 4: 0.0230769230769231
+    Unnamed: 5: 60
+    Unnamed: 8: 1
+    Unnamed: 11: 直播排班，每周需根据活动变化调整
+    Unnamed: 12: 需根据活动场次，保证主播在相对公平场次PK
+https://shimo.im/sheets/aBAYKDGNGlCG69qj/SmTI5
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 主播绩效及工作沟通
+    Unnamed: 4: 0.0384615384615385
+    Unnamed: 5: 480
+    Unnamed: 7: 1
+    Unnamed: 11: 每月主播绩效及工作沟通
+    Unnamed: 12: 主播个人点评及修改建议
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 直播活动方案
+    Unnamed: 4: 0.0692307692307692
+    Unnamed: 5: 180
+    Unnamed: 8: 1
+    Unnamed: 11: 日常活动方案及活动策略方案
+    Unnamed: 12: 方案输出 直播落地完成
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 月度总结
+    Unnamed: 4: 0.0384615384615385
+    Unnamed: 5: 480
+    Unnamed: 7: 1
+    Unnamed: 11: 月度总结
+    Unnamed: 12: 每月直播总结（总结不足 下月改进）
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 直播绩效制定
+    Unnamed: 4: 0.00961538461538462
+    Unnamed: 5: 120
+    Unnamed: 7: 1
+    Unnamed: 11: 月直播间绩效表及直播间团队绩效考核制定
+    Unnamed: 12: 产出绩效表每月对给财务及直播组
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人工作内容梳理-徐淑尔.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 12
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 主播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 徐淑尔
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2021-06-26 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1.直播前筹备。2.直播执行，配合人货场做好销售转化。3.直播后复盘。
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播
+    Unnamed: 2: 1
+    Unnamed: 3: 妆造与造型＋吃饭
+    Unnamed: 4: 0.1875
+    Unnamed: 5: 90
+    Unnamed: 6: 1
+    Unnamed: 12: 1.提前一天与运营商量第二天主推款，确认款式适合的妆造风格。2.直播前化妆＋发型＋配饰准备（如包包、鞋子、耳环等)3.为直播更好稳定输出做能量补给。
+    Unnamed: 13: 一天一次(保证直播效果与状态)
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 灯光调试＋美颜参数确定
+    Unnamed: 4: 0.03125
+    Unnamed: 5: 15
+    Unnamed: 6: 1
+    Unnamed: 12: 根据场景和妆容调节自己合适的参数确保直播画面的效果
+    Unnamed: 13: 一播一次
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 直播中
+    Unnamed: 4: 0.625
+    Unnamed: 5: 300
+    Unnamed: 6: 1
+    Unnamed: 12: 1.讲解面料与版型，描述上身效果。2.引导粉丝观众互动，回复粉丝问题，高效促单做好转化。
+    Unnamed: 13: 平日播按10W/场冲刺
+大场10-30W/场冲刺
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 下播后
+    Unnamed: 4: 0.125
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1.查看直播数据，与目标数据对比找出差距。2.和助播回顾直播状态包括卡顿或者情绪起伏和回复粉丝的语气等。3.吃饭为下播拍摄补妆。
+    Unnamed: 13: 一播一次
+  行 9:
+    Unnamed: 1: 拍摄
+    Unnamed: 2: 5
+    Unnamed: 3: 视频拍摄
+    Unnamed: 4: 9.3%-12.5%
+    Unnamed: 5: 45-60
+    Unnamed: 6: 1
+    Unnamed: 12: 每日根据排款表款式拍摄，基本每日为2条。新款主推时间或者爆款主推会额外加多条单品。
+    Unnamed: 13: 单品＋合集/合集＋合集＋单品
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: AI图片拍摄
+    Unnamed: 4: 0.2%-0.5%
+    Unnamed: 5: 30-60
+    Unnamed: 7: 1
+    Unnamed: 12: 辅助摄影师完成AI图片拍摄（正侧背面包括衣服的设计细节等）
+    Unnamed: 13: 每月1-2次
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作内容梳理--海波.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理（新）
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13, Unnamed: 14
+行数: 30
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 抖音商城运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 隆海波
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2010-03-15 00:00:00
+    Unnamed: 12: 最近写2026年计划（重点会研究产品、顾客人群及市场机会的匹配），感觉下表中很多内容占比将会有较大变化，但那些暂又未真实发生，故此表也是按最近3月工作状态进行大致填写
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 之所以26年工作重心会有大变化，是对自身定位发生改变，从一个帮助抖1店铺维护商城模块的看护人【守护】（减少客户流失而已），变成帮助两三事品牌在抖音商城上更多卖货且占据更多顾客品牌心智的生意人【进攻】（得到更多客户，但需要公司为商城也投入资源！）
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+    Unnamed: 12: 当然资源的投入也不是我红口白牙张嘴就要，是通过分析数据时产生的诸多灵感猜想，经事实验证商业价值后，再请公司对其中靠谱的方向增加投入，比如说当下的商品卡付费投流商机！
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 日常运营
+    Unnamed: 2: 1
+    Unnamed: 3: 抖音商城
+（2026年此模块
+工作将适度精简）
+    Unnamed: 4: 0.13
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1、抖店后台通知中心信息关注并处理，（包括政策规则、违规处理、店铺经营、营销流量、学习成长等）
+2、小二群里抖音动态了解及跟进，重点是商城相关的活动及培训信息，或者功能升级（比如说类似于原创图保护，AI用头图制作挂车短视频等）
+3、抖店后台商城运营、商家体验分、店铺装修、店铺诊断、用户运营、会员运营、会员权益等模块
+4、罗盘经营版商城模块猜你喜欢分析、店铺页分析、商城概览（可惜这些全都即将下线）
+5、罗盘策略版生意管理模块之商城分析；
+    Unnamed: 13: 10月份商城成交420W，占比全店成交44.57%；（商城导流还给直播间带来188W成交）
+11月份商城成交312W，占比全店成交37.84%；（商城导流还给直播间带来130W成交）
+12月份截止到26号成交403W,占比全店成交45.44%；（商城导流还给直播间带来156W成交）
+目前两三事旗舰店抖店商家得分92分（这3个月期间最高时95分）；
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 商品卡
+    Unnamed: 4: 0.24
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 1、抖店后台商品管理含主图（1:1格式及4:3格式）、主图小视频（1到3条）、白底图、宝贝详情、讲解回放、评价精选等相关素材的维护及优化；
+2、抖店后台链接维护（含同款多链接的及时通过关联渠道品累计销售权重），
+3、抖店后台商品素材、商品诊断、商品成长、评价管理、商品工具等模块的运用；
+4、罗盘策略版商品策略模块、罗盘经营版商品卡等模块的运用；
+5、巨量云图品牌版后台 SPU5A管理工具维护（2026年会重点分析这里的数据）
+    Unnamed: 13: 10月份纯商品卡成交225W；
+11月份纯商品卡成交174W；
+12月份纯商品卡成交239W；（截止到26号）
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 搜索
+    Unnamed: 4: 0.13
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1、抖店后台搜索运营模块标题优化（行业搜索词、本店引流搜索词、抖音热点词）；
+2、抖店后台看后搜运营模块优化（含自营店铺发的视频及合作达人发的视频）；
+3、罗盘经营版搜索模块（搜索概况、搜索词分析、看后搜分析）
+4、罗盘策略版生意管理之搜索分析（排名、搜索词增量来源、成交载体）；
+5、巨量云图品牌版营销处点模块（品牌搜索概览、行业搜索洞察）
+    Unnamed: 13: 10月份搜索用户支付金额83.78W；
+11月份搜索用户支付金额73.97W；
+12月份搜索用户支付金额79.4W；（截止到26号）
+  行 8:
+    Unnamed: 1: 投流相关
+    Unnamed: 2: 4
+    Unnamed: 3: 天猫后台及抖音千川后台
+（2026年上半年
+新增工作重心）
+    Unnamed: 4: 0.13
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 研究天猫热销款，用于搬运相关优化素材到抖音商城后台，且分享给旭凌投流
+    Unnamed: 13: 12月份开始执行此操作，上周8H只能搬运30款，本周8H已能搬运40款
+  行 9:
+    Unnamed: 1: 数据分析
+    Unnamed: 2: 5
+    Unnamed: 3: 每日数据登记及简单分析
+    Unnamed: 4: 0.06
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 10分钟用于数据登记，20分钟用于数据变化的思考
+    Unnamed: 13: 《搜索统计表》《商品卡数据统计表》《5A人群生意贡献统计表》《5A人群日常流转规律统计表》
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 巨量云图品牌版
+（2026年下半年
+新增工作重心）
+    Unnamed: 4: 0.19
+    Unnamed: 5: 90
+    Unnamed: 6: 1
+    Unnamed: 12: 1、品牌5A人群资产（5A关系资产、5A关系流转）
+2、机会人群（人群图谱、人群推荐、目标人群诊断、行业人群探需）
+3、品牌心智（本品心智监控、机会心智发现）
+4、SCI品牌力（品牌认知、品牌种草、品牌转化、品牌声量）
+5、场景运营（人群种草优化、新品打爆）
+6、GMV TO 5A（5A生意贡献、5A成交路径、生意追踪与复盘）
+7、内容（内容资产、品牌素材分析、热点洞察）
+8、商品（货品结构、流量来源、爆品指数、行业洞察）
+    Unnamed: 13: 目前只从0人群到A5人群相关数据及顾客心智做出了输出，
+但是燕怡找达人，视频组根据抖音热点来安排工作都开始建立了用巨量云图品牌版的习惯
+
+
+工作表: 个人工作内容梳理（旧）
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13, Unnamed: 14
+行数: 29
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 抖音商城运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 隆海波
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2010-03-15 00:00:00
+    Unnamed: 12: 最近写2026年计划（重点会研究产品及投流），感觉下表中很多内容占比将会有较大变化，但那些暂又未真实发生，故此表也是按最近3月工作状态进行大致填写
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟）
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 日常运营
+    Unnamed: 2: 1
+    Unnamed: 3: 抖店后台
+    Unnamed: 4: 0.25
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 抖音商城的日常维护，尤其是商品卡的优化
+    Unnamed: 13: 最近3月纯商品卡月均销售额178W；商城销售额最高占比旗舰店44.57%（10月份）
+  行 6:
+    Unnamed: 1: 日常运营
+    Unnamed: 2: 2
+    Unnamed: 3: 罗盘-经营版
+    Unnamed: 4: 0.25
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 抖音搜索的日常优化，含基于看后搜基础上对行业视频的研究
+    Unnamed: 13: 最近3月纯搜索流量月均销售额78.9W；目前两三事旗舰店抖店商家得分92分（最高时95分）；
+  行 7:
+    Unnamed: 1: 素材相关
+    Unnamed: 2: 3
+    Unnamed: 3: 天猫后台及抖音千川后台
+    Unnamed: 4: 0.13
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 研究天猫热销款，用于搬运相关优化素材到抖音商城后台，且分析给旭凌投流
+    Unnamed: 13: 12月份开始执行此操作，上周8H只能搬运30款，本周8H已能搬运40款
+  行 8:
+    Unnamed: 1: 数据分析
+    Unnamed: 2: 4
+    Unnamed: 3: 每日数据登记及简单分析
+    Unnamed: 4: 0.06
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 10分钟用于数据登记，20分钟用于数据变化的思考
+    Unnamed: 13: 《搜索统计表》《商品卡数据统计表》《5A人群生意贡献统计表》《5A人群日常流转规律统计表》
+  行 9:
+    Unnamed: 1: 数据分析
+    Unnamed: 2: 5
+    Unnamed: 3: 巨量云图品牌版
+    Unnamed: 4: 0.19
+    Unnamed: 5: 90
+    Unnamed: 6: 1
+    Unnamed: 12: 里面各个数据模块内容功能学习及数据思考分析
+    Unnamed: 13: 目前只从0人群到A5人群相关数据及顾客心智做出了输出，
+但是燕怡找达人，视频组根据抖音热点来安排工作都开始建立了用巨量云图品牌版的习惯
+  行 10:
+    Unnamed: 1: 数据分析
+    Unnamed: 2: 6
+    Unnamed: 3: 罗盘-策略版
+    Unnamed: 4: 0.06
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 里面各个数据模块内容功能学习及数据思考分析
+    Unnamed: 13: 目前只输出了《女装爆款视频案例素材分享表》，及每次周列会前准备资料会重点看其中的商城分析模块
+
+
+工作表: Sheet1
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6
+行数: 29
+
+数据预览:
+  行 1:
+  行 2:
+  行 3:
+  行 4:
+  行 5:
+  行 6:
+  行 7:
+  行 8:
+  行 9:
+  行 10:
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作内容梳理-冯恩婷.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 19
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 主播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 冯恩婷
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2021-04-07 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1.开播前准备 2.直播 3.直播后复盘数据
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播日
+    Unnamed: 2: 1
+    Unnamed: 3: 开播前妆造+吃饭
+    Unnamed: 4: 0.1875
+    Unnamed: 5: 90
+    Unnamed: 6: 1
+    Unnamed: 12: 1.提前一天找运营确认第二条主推款 确认款式风格 准备妆造                                          2.直播前化妆+发型+直播包包鞋子道具准备                         
+3.直播前能量储备
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 直播中
+    Unnamed: 4: 0.260416666666667
+    Unnamed: 5: 3000
+    Unnamed: 7: 1
+    Unnamed: 12: 1.直播过程的专业输出 2.尽量做到高转化
+    Unnamed: 13: 10-40W/场 看场次大小
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 下播后
+    Unnamed: 4: 0.125
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1.下播复盘 2.能量补充-吃饭
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 视频拍摄
+    Unnamed: 4: 0.09375
+    Unnamed: 5: 45
+    Unnamed: 6: 1
+    Unnamed: 12: 一般直播日视频只拍摄2条 
+    Unnamed: 13: 1.单品+合集/3.合集+合集 
+  行 9:
+    Unnamed: 1: 直播外
+    Unnamed: 2: 1
+    Unnamed: 3: 衣服试穿
+    Unnamed: 4: 1%-2%
+    Unnamed: 5: 30-60
+    Unnamed: 8: 1
+    Unnamed: 12: 设计师拿过来的衣服需要上镜试穿并且根据版型和设计提出建议
+    Unnamed: 13: 试情况而定
+  行 10:
+    Unnamed: 2: 2
+    Unnamed: 3: 订货会衣服试穿
+    Unnamed: 4: 0.015625
+    Unnamed: 5: 180
+    Unnamed: 7: 1
+    Unnamed: 12: 作为模特 给订货会试穿衣服 并且提前看款式给设计师提供建议、辅助运营压单
+    Unnamed: 13: 目前每月2-3次
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作内容梳理-刘旭凌.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: Sheet1
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 18
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 抖音投手
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 刘旭凌
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2023.5.16
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播投放
+    Unnamed: 2: 1
+    Unnamed: 3: 早场开播前准备
+    Unnamed: 4: 0.0245
+    Unnamed: 5: 15
+    Unnamed: 6: 1
+    Unnamed: 12: 开播前直播款备选款的沟通确定，直播计划的搭建（素材目标ROI预算）
+    Unnamed: 13: 直播间顺利开展直播
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 早场直播中盯盘和沟通调整
+    Unnamed: 4: 0.488
+    Unnamed: 5: 300
+    Unnamed: 6: 1
+    Unnamed: 12: 调整千川控制流量稳定和爆发，沟通款式备选和流量情况，商品潜力静默出单的情况排品顺序的调整沟通
+    Unnamed: 13: 直播间时时成交产出，到整体周目标的完成情况
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 中午场直播前准备
+    Unnamed: 4: 0.0245
+    Unnamed: 5: 15
+    Unnamed: 6: 1
+    Unnamed: 12: 开播前直播款备选款的沟通确定，直播计划的搭建（素材目标ROI预算）
+    Unnamed: 13: 直播间顺利开展直播
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 中午场直播中盯盘和沟通调整
+    Unnamed: 4: 0.2442
+    Unnamed: 5: 150-300
+    Unnamed: 6: 1
+    Unnamed: 12: 开播前直播款备选款的沟通确定，直播计划的搭建（素材目标ROI预算）
+    Unnamed: 13: 直播间时时成交产出，到整体周目标的完成情况，下午场会根据运营空闲情况交接班
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 费比和GMV目标的沟通与调控
+    Unnamed: 4: 0.0081
+    Unnamed: 5: 5
+    Unnamed: 6: 1
+    Unnamed: 12: 前一天为止的费比情况和GMV，和运营沟通后续的重点
+    Unnamed: 13: 主要是费比把控这块数据体现
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 主播助播沟通
+    Unnamed: 4: 0.0116
+    Unnamed: 5: 50
+    Unnamed: 8: 1
+    Unnamed: 12: 这种会比较贴近闲聊，关注到大家平常动态状态和直播间一些流量变化，一般早场前中午或者下班后的时间
+    Unnamed: 13: 保证平时工作沟通粘性，和部分信息同频，使工作更高效开展
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作内容梳理-周洁宜.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 16
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 主播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 周洁宜
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 45241
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1.负责直播前准备  2.拍视频   3.直播 4.复盘
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播前
+    Unnamed: 2: 1
+    Unnamed: 3: 妆发
+    Unnamed: 4: 0.125
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 到公司首先开始直播前或拍视频化妆 ，发型准备。
+    Unnamed: 13: 主要在直播间呈现
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 吃饭
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 直播前能量储备
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 开始直播前补妝
+    Unnamed: 4: 0.0208333333333333
+    Unnamed: 5: 10
+    Unnamed: 6: 1
+    Unnamed: 12: 1.上播前，拍完视频细节补妆。
+2.开播款搭配
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 直播梳理
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 1.确定最终开播款式和福利款，活动（是否活动场）
+2.老款回忆卖点或新款卖点直播前的加固
+3.和助播梳理当场款式的直播话术和直播节奏
+4.开播款搭配和备选款的配饰鞋包道具准备
+    Unnamed: 13: 5W＋/场 看场次大小
+  行 9:
+    Unnamed: 1: 拍摄
+    Unnamed: 2: 1
+    Unnamed: 3: 拍视频前
+    Unnamed: 4: 0.03125
+    Unnamed: 5: 15
+    Unnamed: 6: 1
+    Unnamed: 12: 和摄影师沟通大概视频拍摄内容和款式（室内外）
+    Unnamed: 13: 单品+合集/合集+合集
+  行 10:
+    Unnamed: 2: 2
+    Unnamed: 3: 拍摄中
+    Unnamed: 4: 8.3%-12.5%
+    Unnamed: 5: 40-60
+    Unnamed: 6: 1
+    Unnamed: 12: 根据运营排好的款式进行搭配和拍摄（基础两条，倒班4条）
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作内容梳理-曾子晴.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13, Unnamed: 14, Unnamed: 15
+行数: 11
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 主播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 曾子晴
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.10.3
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 1.直播销售 2.视频拍摄 3.话术复盘 4.主图拍摄
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播内容
+    Unnamed: 2: 1
+    Unnamed: 3: 直播前准备妆发+吃饭
+    Unnamed: 4: 0.104166666666667
+    Unnamed: 5: 50
+    Unnamed: 6: 1
+    Unnamed: 12: 1.根据当天要播的品配合做发型，卷发或新中式扎发，大概20分钟。
+2.直播前吃饭30分钟。
+3.直播需要搭配的包包，帽子，道具准备。
+    Unnamed: 13: 直播画面观感，个人直播状态
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 抖音直播
+    Unnamed: 4: 0.63
+    Unnamed: 5: 300-330
+    Unnamed: 6: 1
+    Unnamed: 12: 1.拉新互动，引导关注
+2.面料版型塑品
+3.报尺码开价
+4.促单，售后
+5.场景塑造，情绪价值
+6.不同搭配推荐
+    Unnamed: 13: 1.销量5-20W/场（根据不同场次活动以及新品爆款而定）
+2.拉新粉10-200+/场
+    Unnamed: 15: 9.0
+  行 7:
+    Unnamed: 1: 下播后日常内容
+
+    Unnamed: 2: 3
+    Unnamed: 3: 大场话术更新
+    Unnamed: 4: 0.00520833333333333
+    Unnamed: 5: 60
+    Unnamed: 7: 1
+    Unnamed: 12: 每月大场活动根据当场次主题，新品特点，调整直播话术。
+    Unnamed: 13: 每月1-3次，看场次而定
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 新品主图秀图
+拍摄
+    Unnamed: 4: 0.00520833333333333
+    Unnamed: 5: 60
+    Unnamed: 7: 1
+    Unnamed: 12: 根据运营及图文部门同事的需求，进行新品主图的拍摄，以及修图产出
+    Unnamed: 13: 精准传达卖点，主播上身主图更具真实性，每月1-3次，看需求而定
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 视频拍摄
+    Unnamed: 4: 0.09375
+    Unnamed: 5: 45
+    Unnamed: 6: 1
+    Unnamed: 12: 每日2-4条视频拍摄，据不同视频题材做出相应的造型调整。
+
+    Unnamed: 13: 一般是合集+单品/合集+合集
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 文件表格整理
+    Unnamed: 4: 1%-2%
+    Unnamed: 5: 60-120
+    Unnamed: 7: 1
+    Unnamed: 12: 报销；复盘表；月报；话术；工作总结
+    Unnamed: 13: 每月1-2次
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作内容梳理-杨海艳.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 29
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 抖音项目经理
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 杨海艳
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 42891
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 完成抖音组年度业绩目标
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 公司会议
+    Unnamed: 2: 1
+    Unnamed: 3: 公司战略会议
+    Unnamed: 4: 0.7%-2.1%
+    Unnamed: 5: 90-240
+    Unnamed: 7: 1
+    Unnamed: 12: 根据公司战略制定抖音年度销售规划，拉齐目标，对上汇报，对下宣导
+    Unnamed: 13: 战略规划与目标拆解产出，26年抖音渠道销售计划
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 设计内审
+    Unnamed: 4: 0.03125
+    Unnamed: 5: 360
+    Unnamed: 7: 1
+    Unnamed: 12: 针对Q1新品提出修改意见，进行初步分类打标
+    Unnamed: 13: 优化新品版型、颜色、面料、搭配，初步筛选，提高新品过审率
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 订货会
+    Unnamed: 4: 0.0703125
+    Unnamed: 5: 810
+    Unnamed: 7: 1
+    Unnamed: 12: 根据订货会上身展示效果、售价、货期进行评估及渠道压单
+    Unnamed: 13: 订货会新品压单表1.0版本（对齐26年新品目标 ）
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 天使客户打标复盘/拍摄后下单会
+    Unnamed: 4: 0.0208333333333333
+    Unnamed: 5: 240
+    Unnamed: 7: 1
+    Unnamed: 12: 根据天使顾客投票及拍摄后打标复盘，对渠道压单进行调整
+    Unnamed: 13: 新品压单表2.0及3.0（最终版本，提升压单准确率）
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 公司经营分析会
+    Unnamed: 4: 0.015625
+    Unnamed: 5: 180
+    Unnamed: 7: 1
+    Unnamed: 12: 抖音渠道销售月度总结复盘，下月策略打法及重点规划
+    Unnamed: 13: 根据上月销售完成情况进行优化及调整，制定下月销售计划及重点事项调整
+  行 10:
+    Unnamed: 1: 部门会议
+    Unnamed: 2: 6
+    Unnamed: 3: 抖音例会
+    Unnamed: 4: 0.0340909090909091
+    Unnamed: 5: 90
+    Unnamed: 8: 1
+    Unnamed: 12: 跟进每周销售完成进度，针对大小场活动、日播货品、主播目标、视频目标、商城目标、投产等进行规划以及各岗位目标对齐
+    Unnamed: 13: 每周例会决议同步各岗位：包含本周目标，完成进度，本周工作重点及产出，下周数据复盘分享
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作内容梳理-邓燕.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 19
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 抖音运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 邓燕
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2021-05-13 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 日常直播运营
+    Unnamed: 2: 1
+    Unnamed: 3: 直播投流及直播跟场排品调整跟踪，直播表现复盘，及时沟通调整。
+    Unnamed: 4: 1
+    Unnamed: 5: 420min-480min/天
+    Unnamed: 6: 1
+    Unnamed: 12: 1、直播投放，根据付费成交情况灵活控预算及放预售，针对表现比较好的视频进行追投，记录视频需要补素材的款，后期调整视频规划；
+2、换款提前沟通，先准备好充足的视频加入投放清单，换款前先开启计划跑跑；
+3、随时沟通主播表现，及时调整主播+助播的情绪及话术演绎；
+4、复盘主推款的数据，针对主播直播话术和演绎动作进行讨论及优化，夸比较好的地方，改比较弱的地方。
+    Unnamed: 13: 针对GMV，点击率，转化率，千川费比，每五分钟消耗千川金额，单小时成交额，5分钟成交情况，30分钟成交情况，退货率，新客占比，主播话术录屏，主播妆容截屏等进行及时沟通，及复盘。
+  行 6:
+    Unnamed: 1: 视频排款
+    Unnamed: 2: 2
+    Unnamed: 3: 视频主推款排款，及视频方向建议：大恩8-10条，其他3个主播各2-3条。
+    Unnamed: 4: 0.125
+    Unnamed: 5: 60min/天
+    Unnamed: 6: 1
+    Unnamed: 12: 梳理近5天数据表现比较好的款式、其他渠道近两周表现好的款式以及往年同期热卖款，同时还要根据上新分期梳理企划款新款、快返款新款测款排期，做视频规划。
+    Unnamed: 13: 每天用排款表格呈现。
+  行 7:
+    Unnamed: 1: 大小场活动策划
+    Unnamed: 2: 3
+    Unnamed: 3: 大小场活动策划及方案撰写，和协助部门沟通落地：黑黑 小婵 直播团队，视频团队，会比较碎片化，需要跟进。
+    Unnamed: 4: 0.1818
+    Unnamed: 5: 180-480min
+    Unnamed: 8: 1
+    Unnamed: 12: 1、提前10天以上做好活动初步方案；
+2、提前10天确定上新款式，针对测款数据及时压单，收集款式价格、成分、货期及翻单时间，做成表格给直播组；
+3、提前一周做好方案细节，和黑黑 小婵对接场景贴片等需求；
+4、提前一周收集好商品卡和主播同频，准备好话术；
+5、提前一周做好视频规划和图片拍摄规划，和鹏飞对接拍摄需求。
+6、提前三天让助播做好链接准备，报名活动。
+    Unnamed: 13: 1、产品商品卡；
+2、产品信息表：价格、货期、尺寸、成分、翻单时间等；
+3、视频及主图拍摄规划表；
+4、链接；
+5、场景落地，物料及贴片落地。
+  行 8:
+    Unnamed: 1: 大场场景落地
+    Unnamed: 2: 4
+    Unnamed: 3: 大场灯光设备场地调整、测试及跟进。
+    Unnamed: 4: 0.0227
+    Unnamed: 5: 60min
+    Unnamed: 8: 1
+    Unnamed: 12: 提前1-2天完成场景搭建及灯光、声音调试。
+    Unnamed: 13: 小号测试截图场景。
+  行 9:
+    Unnamed: 1: 大场运营
+    Unnamed: 2: 5
+    Unnamed: 3: 大场直播跟进，视频数据、直播款式爆发、主播表现等，及时和直播组沟通款式排款、视频补素材，及商品组沟通下单等细节问题。
+    Unnamed: 4: 0.1818
+    Unnamed: 5: 420min-480min
+    Unnamed: 8: 1
+    Unnamed: 12: 1、及时沟通主播助播话术及演绎问题，下播复盘，并跟下一场的主播助播也进行同步；
+2、针对爆发好的款式和商品沟通，进行预估补单；
+3、针对爆款追加素材数量。
+    Unnamed: 13: 爆款数据记录，复盘下播沟通。
+  行 10:
+    Unnamed: 1: 每周复盘及规划
+    Unnamed: 2: 6
+    Unnamed: 3: 每周复盘、下周规划调整。
+    Unnamed: 4: 0.0341
+    Unnamed: 5: 90min
+    Unnamed: 8: 1
+    Unnamed: 12: 1、针对每周直播完成情况，主播业绩完成度、费比复盘；
+2、收集新老款数据及复盘，规划好下周重点；
+3、各流量端口转化情况复盘，针对缺口进行优化，重点是直播端、短视频端及商品卡端；
+4、下一周的需求提报。
+    Unnamed: 13: 周例会报表：gmv，费比， 新老品占比 ，商城成交占比，主播gmv，爆款数据，复盘要点，优化动作。
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作内容梳理-钟惠铃.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 14
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 助播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 钟惠玲
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 45413
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播
+    Unnamed: 2: 1
+    Unnamed: 3: 找主播当天需要拍摄的衣服和搭配品+吃饭
+    Unnamed: 4: 0.125
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1、上班前先确认主播当日拍摄衣服，想好搭配品，到公司先和主播确认搭配及配饰；2、确认衣服是否齐全+直播道具的确认；3、工作前就餐
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 协助主播拍摄视频
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 1、配合摄影组群演拍摄；2、外拍协助主播拿搭配品，确保外拍顺利进行
+    Unnamed: 13: 以视频组拍摄需求为准
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 后台上链接/检查链接
+    Unnamed: 4: 0.125
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 1、每天确定每天测款链接是否已经铺好；2、上播前检查链接价格和库存是否准确；3、检查链接是否已经报名商城活动
+    Unnamed: 13: 如遇活动场需要提前几天准备链接，日常场次当日完成
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 找当日主推衣服
+    Unnamed: 4: 0.0416666666666667
+    Unnamed: 5: 20
+    Unnamed: 6: 1
+    Unnamed: 12: 当日拍摄视频有可能不是当日主推视频，每天需要和运营确认当日主推，再找衣服
+    Unnamed: 13: 以实际情况为准
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 直播
+    Unnamed: 4: 0.625
+    Unnamed: 5: 300
+    Unnamed: 6: 1
+    Unnamed: 12: 和主播打配合，利用逼单、促单话术提高用户转化率
+    Unnamed: 13: 日常场8W，活动场10-15W
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 下播后填写当日数据/测款数据
+    Unnamed: 4: 0.03125
+    Unnamed: 5: 15
+    Unnamed: 6: 1
+    Unnamed: 12: 将每日的直播数据填表，如当天有新款，还需填写新款测款数据
+    Unnamed: 13: 需每日填写
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作内容梳理-陈燕怡.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12
+行数: 21
+
+数据预览:
+  行 1:
+    Unnamed: 0: 岗位
+    Unnamed: 2: 抖音内容运营
+    Unnamed: 3: 员工姓名
+    Unnamed: 4: 陈燕怡
+    Unnamed: 5: 入职时间
+    Unnamed: 7: 2017
+  行 2:
+    Unnamed: 0: 岗位主要职责
+    Unnamed: 2: 统筹达人筛选、对接、合作执行等全流程工作，推动达人视频合作推广落地并达成传播与转化成效。
+  行 3:
+    Unnamed: 0: 工作类别
+    Unnamed: 1: 序号
+    Unnamed: 2: 工作项
+    Unnamed: 3: 时间占比
+    Unnamed: 4: 用时（分钟） 
+    Unnamed: 5: 执行频率（打1即可）
+  行 4:
+    Unnamed: 5: 日
+    Unnamed: 6: 月
+    Unnamed: 7: 周
+    Unnamed: 8: 季
+    Unnamed: 9: 半年
+    Unnamed: 10: 年
+    Unnamed: 11: 工作明细（具体描述）
+    Unnamed: 12: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 0: 达人视频合作推广跟进前期
+    Unnamed: 1: 1
+    Unnamed: 2: 达人筛选
+    Unnamed: 3: 0.375
+    Unnamed: 4: 180
+    Unnamed: 5: 1
+    Unnamed: 11: 根据品牌调性、八大人群画像，年龄层等维度；在抖音达人广场，蝉妈妈等筛选匹配达人，分析达人粉丝画像、内容风格、播放数据等筛选出适合达人
+    Unnamed: 12: https://liangsanshi.feishu.cn/wiki/R3aOwFR6YigSEAkxChLcIAAon4f
+  行 6:
+    Unnamed: 1: 2
+    Unnamed: 2: 达人建联
+    Unnamed: 3: 0.208333333333333
+    Unnamed: 4: 100
+    Unnamed: 5: 1
+    Unnamed: 11: 筛选后通过达人广场的在线沟通，抖音私信、邮箱、微信、等渠道进行建联；
+  行 7:
+    Unnamed: 1: 3
+    Unnamed: 2: 达人沟通
+    Unnamed: 3: 0.208333333333333
+    Unnamed: 4: 100
+    Unnamed: 5: 1
+    Unnamed: 11: 成功建联后，发品牌背书及适合达人的款沟通是否合适，确认初步合作意向；
+  行 8:
+    Unnamed: 0: 达人视频合作推广达人跟进中期
+    Unnamed: 1: 4
+    Unnamed: 2: 达人报价/排期
+    Unnamed: 3: 0.0416666666666667
+    Unnamed: 4: 20
+    Unnamed: 5: 1
+    Unnamed: 11: 有适合的款之后，沟通合作形式以及报价，确认合作之后，交付要求、拍摄发布周期等细节；
+  行 9:
+    Unnamed: 1: 5
+    Unnamed: 2: 达人寄样/跟进
+    Unnamed: 3: 0.0416666666666667
+    Unnamed: 4: 20
+    Unnamed: 5: 1
+    Unnamed: 11: 沟通选好品的码数以及地址确认，进行登记寄样明细表，发送商品（豆芽）安排寄样，跟进寄出，及时同步给达人，直到收到样；（达人仓样衣锁仓跟进避免合作无样衣）
+    Unnamed: 12: https://liangsanshi.feishu.cn/wiki/AkMlwJd5Pitps8kqfJLcGvxrnxd
+  行 10:
+    Unnamed: 0: 达人视频合作推广
+达人跟进后期
+    Unnamed: 1: 6
+    Unnamed: 2: 拍摄及发布进度跟进
+    Unnamed: 3: 0.0416666666666667
+    Unnamed: 4: 20
+    Unnamed: 5: 1
+    Unnamed: 11: 收到样后，根据合作时确认的排期，及时催稿；
+    Unnamed: 12: https://liangsanshi.feishu.cn/wiki/R3aOwFR6YigSEAkxChLcIAAon4f
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作内容梳理-麦燕平.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: 岗位, Unnamed: 1, 抖音助播, 员工姓名, 麦燕平, 入职时间, Unnamed: 6, 2024-11-26 00:00:00, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12
+行数: 16
+
+数据预览:
+  行 1:
+    岗位: 岗位主要职责
+    抖音助播: 协助主播拍摄/选款/搭配；保障直播顺利进行、提升互动转化率；下播复盘优化直播流程
+  行 2:
+    岗位: 工作类别
+    Unnamed: 1: 序号
+    抖音助播: 工作项
+    员工姓名: 时间占比
+    麦燕平: 用时（分钟） 
+    入职时间: 执行频率（打1即可）
+  行 3:
+    入职时间: 日
+    Unnamed: 6: 月
+    2024-11-26 00:00:00: 周
+    Unnamed: 8: 季
+    Unnamed: 9: 半年
+    Unnamed: 10: 年
+    Unnamed: 11: 工作明细（具体描述）
+    Unnamed: 12: 产出（如结果、数据、资料、或其他展现的成效）
+  行 4:
+    岗位: 直播前
+    Unnamed: 1: 1
+    抖音助播: 准备主播拍摄款
+    员工姓名: 0.0625
+    麦燕平: 30
+    入职时间: 1
+    Unnamed: 11: 准备主播当日拍摄的衣服+搭配款+搭配服饰，熨烫拍摄款
+    Unnamed: 12: 产出优秀直播视频
+  行 5:
+    Unnamed: 1: 2
+    抖音助播: 协助主播拍摄
+    员工姓名: 0.0416666666666667
+    麦燕平: 20
+    入职时间: 1
+    Unnamed: 11: 协助摄影师/主播拍摄视频
+  行 6:
+    Unnamed: 1: 3
+    抖音助播: 确认并准备主推款/备选款样衣
+    员工姓名: 0.0625
+    麦燕平: 30
+    入职时间: 1
+    Unnamed: 11: 和运营/主播沟通确认当日主推款/备选款，准备好样衣
+    Unnamed: 12: 确保直播流畅进行
+  行 7:
+    Unnamed: 1: 4
+    抖音助播: 准备直播链接
+    员工姓名: 0.125
+    麦燕平: 60
+    入职时间: 1
+    Unnamed: 11: 准备直播款链接、确认链接商品编码/发货模式/面料/库存无误、福袋/优惠券准备无误
+  行 8:
+    岗位: 直播中
+    Unnamed: 1: 5
+    抖音助播: 配合直播
+    员工姓名: 0.625
+    麦燕平: 300-330
+    入职时间: 1
+    Unnamed: 11: 适时补充话术（如尺寸建议、穿搭场景）、实时上下架商品、修改库存配合主播逼单促单
+    Unnamed: 12: 大场15W+,日常8W+
+  行 9:
+    Unnamed: 1: 6
+    抖音助播: 数据监控与互动
+    Unnamed: 11: 流量洞察、商品点击率转化率跟进、水手互动、中控讲解和运营投手及时沟通排品
+
+  行 10:
+    Unnamed: 1: 7
+    抖音助播: 突发情况处理
+    Unnamed: 11: 如遇网络波动、设备故障、库存错误等，快速协助主播调整节奏或切换讲解产品
+    Unnamed: 12: 保证直播流程不中断，用户体
+验不受影响
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\抖音\个人日常工作梳理-吴晓凤.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 26
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 抖音助播
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 吴晓凤
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2021-07-12 00:00:00
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 直播前准备
+    Unnamed: 2: 1
+    Unnamed: 3: 设备检查与调试
+    Unnamed: 4: 0.03125
+    Unnamed: 5: 15
+    Unnamed: 6: 1
+    Unnamed: 12: 打开各设备与软件并检查直播设备是否正常运行、查看主播美颜参数是否与主播对应、贴片更换等。
+    Unnamed: 13: 使人场与货更匹配、提高种草概率。
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 直播节奏核对
+    Unnamed: 4: 0.03125
+    Unnamed: 5: 15
+    Unnamed: 6: 1
+    Unnamed: 12: 与运营核对今日活动，价格、主推品、赠品等确认，与主播确认搭配品以及所需道具等，确认直播脚本与节奏。
+    Unnamed: 13: 提高下单率、协助完成每场10w-20W(分大小场）的业绩目标
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 直播商品准备
+    Unnamed: 4: 0.0625
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 小黄车排品、主推品搭配品以及相关品的链接库存货期确认并修改自动回复、准备直播所需道具、衣服熨烫。
+    Unnamed: 13: 确保直播流程顺畅，让主播在直播过程中能够顺利展示产品和进行互动
+  行 8:
+    Unnamed: 1: 直播中
+    Unnamed: 2: 1
+    Unnamed: 3: 直播中控台操作
+    Unnamed: 4: 0.625
+    Unnamed: 5: 300
+    Unnamed: 6: 1
+    Unnamed: 12: 发福袋优惠券、调整库存、弹讲解、回复主播没顾及到的评论
+    Unnamed: 13: 提高互动率、协助完成每场10w-20W(分大小场）的业绩目标
+  行 9:
+    Unnamed: 2: 2
+    Unnamed: 3: 场控配合
+    Unnamed: 6: 1
+    Unnamed: 12: 根据主播话术配合、报库存、促单逼单
+    Unnamed: 13: 让主播话术演绎更真实、协助完成每场10w-20W(分大小场）的业绩目标
+  行 10:
+    Unnamed: 2: 3
+    Unnamed: 3: 监控实时数据
+    Unnamed: 6: 1
+    Unnamed: 12: 查看后台实时数据的变化：如在线波动、转化趋势、流量来源变化等，与运营商讨接下来的直播计划并把结果反馈给主播做话术调整。
+    Unnamed: 13: 及时调整直播计划，完成每场10w-20W(分大小场）的业绩目标
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\视频组\个人日常工作内容梳理 -许傲.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13, Unnamed: 14, Unnamed: 15, Unnamed: 16, Unnamed: 17, Unnamed: 18, Unnamed: 19, Unnamed: 20, Unnamed: 21, Unnamed: 22, Unnamed: 23, Unnamed: 24
+行数: 11
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 许傲
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2020.11.18
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 拍摄剪辑复盘
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+    Unnamed: 17: 结果
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+  行 5:
+    Unnamed: 3: 拍摄+文案
+    Unnamed: 5: 300
+    Unnamed: 6: 1
+    Unnamed: 12: 结合主播工作时间 多的时候（大恩拍摄）4-6h/d
+少的时候（其他主播日常拍摄）1-2h/d
+其中包括（思考框架 文案 场地 选衣服等）
+    Unnamed: 13: 拍摄计划
+    Unnamed: 14: 拍摄结果
+  行 6:
+    Unnamed: 3: 剪辑+文案
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: 同拍摄相反 通常第一天拍完大恩大概十几条 第二天剪辑
+剪辑多的时候4-6h/d   少的时候 1-2h/d
+    Unnamed: 13: =DISPIMG("ID_801F77A65C5B4A8B922572A9FBD34EA3",1)
+    Unnamed: 14: =DISPIMG("ID_C55B465047234451A850002E441E7BB2",1)
+    Unnamed: 15: 举例12.26日工作内容
+13：00-18：00 
+拍摄清仓内容 共计10条视频
+26号拍完 余下时间剪辑部分 
+27号将这些视频全部剪出（我+钰熙） 
+同时拍摄27号当天其他主播部分视频
+    Unnamed: 17: =DISPIMG("ID_C18B1FDD685E454CAF304F4222A6E90E",1)
+    Unnamed: 19: 自9.14-12.25日 
+ 抖音 创造共计播放量（仅个人非全账号）1800w
+其中10w+播放视频35条 ，100w+2条
+点赞3.8w   视频吸粉 1.1w
+
+抖音引流9月         21.7w  成交 80.4w
+10月                  14w  成交 71.8w
+11月                25.4w  成交 141w
+12月目前截至25号    21.6w  成交 113w
+    Unnamed: 23: 视频成为抖音官方（服装赛道）课件
+优秀案例
+    Unnamed: 24: =DISPIMG("ID_F37ED67F378C44FFA891CFBC376B8283",1)
+  行 7:
+    Unnamed: 3: 视频投放
+    Unnamed: 5: 30
+    Unnamed: 6: 1
+    Unnamed: 12: 文案编辑 封面选择
+    Unnamed: 13: 抖音两三事旗舰店账号
+部分短视频播放及引流
+    Unnamed: 21: 小红书部分爆款视频
+  行 8:
+    Unnamed: 3: 找对标
+    Unnamed: 5: 60
+    Unnamed: 6: 1
+    Unnamed: 12: 刷全赛道潜力视频  寻找是否可以植入服装元素的内容
+  行 9:
+    Unnamed: 3: ai视频
+    Unnamed: 5: 120
+    Unnamed: 8: 1
+    Unnamed: 12: AI视频
+  行 10:
+    Unnamed: 3: 会议
+    Unnamed: 5: 120
+    Unnamed: 8: 1
+    Unnamed: 12: 周四例会
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\视频组\个人日常工作内容梳理-周梦雨.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 周梦雨
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 18
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 短视频运营
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 周梦雨
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2024.2.28
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 天猫 短视频
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 拍摄 
+    Unnamed: 2: 1
+    Unnamed: 3: 天猫种草视频拍摄
+    Unnamed: 4: 0.4
+    Unnamed: 5: 480min-840min
+    Unnamed: 8: 1
+    Unnamed: 12: 工作量：每周24-30条拍摄（日常24条/每周，新款上新额外增加）每周3-5场拍摄，每场拍摄6条短视频左右，每场6-16套look。类型包含外拍氛围、多搭、单款。
+工作节奏：单场总拍摄时长在1.5h-2.5h/每场（借样、换衣、拍摄、搭配、布景灯光）；外拍2h-6h/场
+5-12月拍摄554条种草视频
+    Unnamed: 13: =DISPIMG("ID_E4D5B1A8CE9C44A580BBA03233164237",1)
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 企划SA款视频拍摄
+    Unnamed: 5: 690min
+    Unnamed: 7: 1
+    Unnamed: 12: 依据当月SA款数量,平均每条剪辑时间：30-50min
+5-12月拍摄+剪辑完成183条，平均每月23条
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 秀图拍摄
+    Unnamed: 5: 60min
+    Unnamed: 7: 1
+    Unnamed: 12: 秀图需求拍摄，每套20min左右（路程、换衣、拍摄）+调色10min/每套
+平均每月2套
+  行 8:
+    Unnamed: 1: 剪辑
+    Unnamed: 2: 4
+    Unnamed: 3: 天猫种草视频剪辑
+    Unnamed: 4: 0.4
+    Unnamed: 5: 450min-1250min
+    Unnamed: 8: 1
+    Unnamed: 12: 工作量：每周种草视频剪辑15-25条
+平均每条剪辑时间：30-50min
+5-12月剪辑393条种草视频
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 企划SA款视频剪辑
+    Unnamed: 5: 690-1150min
+    Unnamed: 7: 1
+    Unnamed: 12: 依据当月SA款数量,平均每条剪辑时间：30-50min
+5-12月拍摄+剪辑完成183条，平均每月23条
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 切片剪辑
+    Unnamed: 5: 180min
+    Unnamed: 7: 1
+    Unnamed: 12: 每月30+条视频，耗时3h左右
+5-12月切片剪辑233条
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\视频组\个人日常工作内容梳理-张鹏飞.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 张鹏飞
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13, Unnamed: 14
+行数: 15
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 新媒体编导
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 张鹏飞
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 45717
+  行 2:
+    Unnamed: 1: 岗位主要职责
+    Unnamed: 3: 核心职责是完成项目的流量供给，确定大小场/上新场/爆款产品的内容展现次数及流量，分解任务，保证流量输入， 拍剪工作执行给团队去执行
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 账号运营
+    Unnamed: 2: 1
+    Unnamed: 3: 账号每日脚本撰写+上传
+    Unnamed: 4: 0.5
+    Unnamed: 5: 200
+    Unnamed: 6: 1
+    Unnamed: 12: 负责每日2-3个主播的上播脚本素材以及测款脚本
+    Unnamed: 13: =DISPIMG("ID_ACE79B9287324F3DBC2EA82AB9C22647",1)
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 视频号双账号素材上传
+    Unnamed: 4: 0.05
+    Unnamed: 5: 100
+    Unnamed: 8: 1
+    Unnamed: 12: 为后续的双开直播间上传两个视频号的内容
+    Unnamed: 13: 新账号播放量达成20W+1条  10W+2条  
+  行 7:
+    Unnamed: 1: 复盘总结
+    Unnamed: 2: 3
+    Unnamed: 3: 每周规划方向撰写
+    Unnamed: 4: 0.05
+    Unnamed: 5: 70
+    Unnamed: 8: 1
+    Unnamed: 12: 针对每周的大的方向框架拆解成可落地的执行方案
+    Unnamed: 13: =DISPIMG("ID_ACE79B9287324F3DBC2EA82AB9C22647",1)
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 每月规划方向撰写
+    Unnamed: 4: 0.02
+    Unnamed: 5: 90
+    Unnamed: 7: 1
+    Unnamed: 12: 根据年度中的月度节奏来规划当月四周的大方向框架
+    Unnamed: 14: 11月大单品销售件数：9591
+10月大单品销售件数：8755
+9月大单品销售件数：2800
+8月大单品销售件数：1500
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 月度账号总结+月度大单品数据复盘
+    Unnamed: 4: 0.08
+    Unnamed: 5: 450
+    Unnamed: 7: 1
+    Unnamed: 12: 按照账号的月度数据来分析并指导下个月的工作方向+针对当月指定的大单品款式的视频数据分析利用到下个月大单品
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 周度复盘拉数据和统计
+    Unnamed: 4: 0.02
+    Unnamed: 5: 90
+    Unnamed: 8: 1
+    Unnamed: 12: 按照账号的周度数据来分析并指导下个周的工作方向
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\视频组\个人日常工作内容梳理-邓钰熙.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 个人工作内容梳理
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 11
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 剪辑
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 邓钰熙
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.4.28
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 剪辑
+    Unnamed: 2: 1
+    Unnamed: 3: 剪辑抖音1视频
+    Unnamed: 5: 350
+    Unnamed: 6: 1
+    Unnamed: 12: 剪辑日常视频，常规一天10-15条（口播、种草、创意）
+剪辑一条需30-50min
+    Unnamed: 13: 月产出约为240条
+6月总引流：76,303  7月总引流：114,417
+8月总引流：156,035 9月总引流：324,390
+10月总引流：257,300 11月总引流：444,813
+10月-12月播放 ：30w＋5条，20w＋3,10w＋3条
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 剪辑天猫视频
+    Unnamed: 5: 200
+    Unnamed: 8: 1
+    Unnamed: 12: 剪辑天猫种草视频或氛围感视频，每周周日前交付，
+一个月产出约为25条，天猫后台可查看数据，剪辑一条需30min-50min
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 剪辑切片
+    Unnamed: 5: 100
+    Unnamed: 8: 1
+    Unnamed: 12: 直播间高光切片，30条/月
+ 一周大约两天时间安排天猫切片剪辑
+  行 8:
+    Unnamed: 2: 4
+    Unnamed: 3: 剪辑ai视频
+    Unnamed: 5: 120
+    Unnamed: 6: 1
+    Unnamed: 12: vidu或即梦制作小红书种草类、创意类ai视频，3、4/天
+    Unnamed: 13: 83条/月 每周完成18条，目前完成进度40%（包括当下流行热点、氛围感、小红书种草），每日发布3条
+发布共25条，3000＋播放量1条，1000＋5条
+
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 参加ai视频会议
+    Unnamed: 5: 60
+    Unnamed: 8: 1
+    Unnamed: 12: 复盘上周视频数据，同步下周创作主题
+    Unnamed: 13: 4次/月 每周一次例会
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 参加短视频会议
+    Unnamed: 5: 60
+    Unnamed: 8: 1
+    Unnamed: 12: 复盘上周视频数据，同步下周工作安排
+    Unnamed: 13: 4次/月 每周一次例会
+
+
+--------------------------------------------------------------------------------
+文件: 新媒体部\视频组\个人日常工作内容梳理-陈浩.xlsx
+部门: 新媒体部
+--------------------------------------------------------------------------------
+
+工作表: 陈浩
+列名: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5, Unnamed: 6, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13
+行数: 15
+
+数据预览:
+  行 1:
+    Unnamed: 1: 岗位
+    Unnamed: 3: 新媒体
+    Unnamed: 4: 员工姓名
+    Unnamed: 5: 陈浩
+    Unnamed: 6: 入职时间
+    Unnamed: 8: 2025.4.2
+  行 2:
+    Unnamed: 1: 岗位主要职责
+  行 3:
+    Unnamed: 1: 工作类别
+    Unnamed: 2: 序号
+    Unnamed: 3: 工作项
+    Unnamed: 4: 时间占比
+    Unnamed: 5: 用时（分钟） 
+    Unnamed: 6: 执行频率（打1即可）
+  行 4:
+    Unnamed: 6: 日
+    Unnamed: 7: 月
+    Unnamed: 8: 周
+    Unnamed: 9: 季
+    Unnamed: 10: 半年
+    Unnamed: 11: 年
+    Unnamed: 12: 工作明细（具体描述）
+    Unnamed: 13: 产出（如结果、数据、资料、或其他展现的成效）
+  行 5:
+    Unnamed: 1: 拍摄
+    Unnamed: 2: 1
+    Unnamed: 3: 抖音官方旗舰店
+    Unnamed: 4: 0.7
+    Unnamed: 5: 240分钟
+    Unnamed: 6: 1
+    Unnamed: 12: 主要负责抖音拍剪工作
+    Unnamed: 13: 10月：共计两条超十万播放量37w  21w
+11月：共计两条超十万播放量35w  27w
+12月：共计两条超十万播放量26w  56w
+  行 6:
+    Unnamed: 2: 2
+    Unnamed: 3: 抖音 天猫秀图拍摄
+    Unnamed: 5: 60分钟
+    Unnamed: 7: 1
+    Unnamed: 12: 剪辑抖一视频
+  行 7:
+    Unnamed: 2: 3
+    Unnamed: 3: 天猫
+    Unnamed: 5: 240分钟
+    Unnamed: 8: 1
+    Unnamed: 12: 梦雨安排视频拍摄，和天猫主播沟通拍摄时间地点以及内容
+    Unnamed: 13: =DISPIMG("ID_F92ACAD6E658455E986B81DD43951FDC",1)
+  行 8:
+    Unnamed: 1: 剪辑
+    Unnamed: 2: 4
+    Unnamed: 3: 天猫
+    Unnamed: 4: 0.3
+    Unnamed: 5: 390分钟
+    Unnamed: 8: 1
+    Unnamed: 12: 天猫主播剪辑
+  行 9:
+    Unnamed: 2: 5
+    Unnamed: 3: 抖音官方旗舰店
+    Unnamed: 5: 1080分钟
+    Unnamed: 7: 1
+    Unnamed: 12: 剪辑抖一视频
+  行 10:
+    Unnamed: 2: 6
+    Unnamed: 3: 天猫 抖音切片
+    Unnamed: 5: 120分钟
+    Unnamed: 8: 1
+    Unnamed: 12: 天猫以及抖一的临时切片的需求
+    Unnamed: 13: 只知道抖一大恩切片有一条8w播放，天猫数据未知
+
+
+================================================================================
+统计信息
+================================================================================
+【待发送】两三事服饰-信息补充表(1).xlsx: 1 个文件
+会员中心部: 2 个文件
+市场部: 21 个文件
+新媒体部: 17 个文件
+
+总计: 41 个文件

@@ -1,0 +1,85 @@
+# JAK 抑制剂 RA Phase 3 临床试验数据
+# 数据来源: ClinicalTrials.gov
+# 更新时间: 2026-01-27
+
+trials:
+  - nct_id: NCT00853385
+    title: "CP-690,550 (Tofacitinib) vs Adalimumab vs Placebo"
+    drug: Tofacitinib
+    sponsor: Pfizer
+    status: Completed
+    has_results: true
+    phase: 3
+    enrollment: ~
+    locations: 125
+
+  - nct_id: NCT02281552
+    title: "Tofacitinib MR vs IR Tablets"
+    drug: Tofacitinib
+    sponsor: Pfizer
+    status: Completed
+    has_results: true
+    phase: 3
+    enrollment: ~
+    locations: 36
+
+  - nct_id: NCT01039688
+    title: "CP-690,550 vs MTX in MTX-naive"
+    drug: Tofacitinib
+    sponsor: Pfizer
+    status: Completed
+    has_results: true
+    phase: 3
+    enrollment: ~
+    locations: 176
+
+  - nct_id: NCT04134728
+    title: "GSK3196165 (Otilimab) vs Sarilumab in bDMARD/JAKi-IR"
+    drug: Otilimab
+    sponsor: GSK
+    status: Completed
+    has_results: true
+    phase: 3
+    enrollment: ~
+    locations: 131
+
+  - nct_id: NCT05090410
+    title: "Filgotinib in RA with MTX-IR"
+    drug: Filgotinib
+    sponsor: ~
+    status: Unknown
+    has_results: false
+    phase: 3
+    enrollment: ~
+    locations: 1
+    country: Japan
+
+  - nct_id: NCT05451615
+    title: "Abatacept + JAK Inhibitor for Refractory RA"
+    drug: Abatacept + JAKi
+    sponsor: ~
+    status: Unknown
+    has_results: false
+    phase: 3
+    enrollment: ~
+    locations: 1
+    country: China
+
+  - nct_id: NCT05379322
+    title: "Synovial Biopsies in Predicting Response"
+    drug: Various biologics
+    sponsor: ~
+    status: Withdrawn
+    has_results: false
+    phase: 3
+    enrollment: ~
+    locations: 1
+    country: UAE
+
+summary:
+  total_trials: 7
+  completed: 4
+  with_results: 4
+  active: 0
+  unknown: 2
+  withdrawn: 1

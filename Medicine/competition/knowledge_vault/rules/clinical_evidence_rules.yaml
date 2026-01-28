@@ -1,0 +1,130 @@
+# 临床证据权重规则
+# Clinical Evidence Rules
+# @version 1.0.0
+# @updated 2026-01-27
+
+clinical_evidence_policy:
+
+  # 核心原则
+  principles:
+    - name: "买方怀疑主义"
+      description: "默认不信卖方材料，必须外部验证"
+
+    - name: "多源验证"
+      description: "关键数据至少 2 个独立来源确认"
+
+    - name: "证据分级"
+      description: "按数据质量分配权重"
+
+  # 证据等级定义
+  evidence_grades:
+    A:
+      name: "高质量"
+      criteria:
+        - "随机对照试验 (RCT)"
+        - "已在 ClinicalTrials.gov 注册"
+        - "同行评审期刊发表"
+        - "样本量充足"
+      weight: 1.0
+
+    B:
+      name: "中等质量"
+      criteria:
+        - "单臂研究但设计良好"
+        - "已注册但未发表"
+        - "会议摘要/Poster"
+      weight: 0.6
+
+    C:
+      name: "低质量"
+      criteria:
+        - "未注册研究"
+        - "仅卖方材料"
+        - "样本量不足"
+        - "早期数据"
+      weight: 0.3
+
+    D:
+      name: "不可信"
+      criteria:
+        - "无法验证来源"
+        - "数据矛盾"
+        - "明显偏倚"
+      weight: 0.0
+
+  # 数据源权重
+  source_weights:
+    clinicaltrials_registry: 1.0
+    peer_review_publication: 0.9
+    fda_review_document: 0.95
+    conference_presentation: 0.5
+    poster: 0.4
+    press_release: 0.3
+    seller_deck: 0.2
+    verbal_claim: 0.1
+
+  # 终点验证规则
+  endpoint_validation:
+    ra:
+      primary_endpoints:
+        - ACR50
+        - ACR70
+        - DAS28-CRP
+      required_timepoints:
+        - week_12
+        - week_24
+        - week_52
+      safety_endpoints:
+        - serious_infections
+        - herpes_zoster
+        - vte
+        - mace
+
+    csu:
+      primary_endpoints:
+        - UAS7
+        - ISS7
+      required_timepoints:
+        - week_12
+        - week_24
+      safety_endpoints:
+        - injection_site_reactions
+        - infections
+
+  # 数据成熟度评估
+  maturity_assessment:
+    mature:
+      criteria:
+        - "主要终点达到"
+        - "随访时间充足"
+        - "安全性数据完整"
+      confidence: high
+
+    interim:
+      criteria:
+        - "中期分析"
+        - "部分终点数据"
+      confidence: medium
+
+    preliminary:
+      criteria:
+        - "早期数据"
+        - "小样本"
+      confidence: low
+
+  # 偏倚风险评估
+  bias_assessment:
+    check_items:
+      - selection_bias
+      - performance_bias
+      - detection_bias
+      - attrition_bias
+      - reporting_bias
+      - sponsor_bias
+
+  # 强制验证规则
+  mandatory_validation:
+    before_ic_submission:
+      - "所有关键疗效数据必须有外部来源确认"
+      - "安全性数据必须与同类药物对比"
+      - "竞品数据必须来自公开来源"

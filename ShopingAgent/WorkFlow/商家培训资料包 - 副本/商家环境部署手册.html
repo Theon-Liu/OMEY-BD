@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>商家环境部署手册</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20mm;
+            }
+            @page {
+                size: A4;
+                margin: 20mm;
+            }
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #333;
+            font-size: 14px;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #2c3e50;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 12px;
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 10px;
+            margin-top: 32px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #34495e;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            color: #34495e;
+        }
+
+        code {
+            background-color: #f5f5f5;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 0.9em;
+            color: #e74c3c;
+            border: 1px solid #e1e4e8;
+        }
+
+        pre {
+            background-color: #f8f8f8;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #e1e4e8;
+            page-break-inside: avoid;
+            line-height: 1.4;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #333;
+            border: none;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            page-break-inside: avoid;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+            margin: 12px 0;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        li input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #666;
+            background-color: #f9f9f9;
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin: 16px 0;
+        }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.2s;
+        }
+
+        a:hover {
+            border-bottom: 1px solid #3498db;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 32px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .print-button:hover {
+            background-color: #2980b9;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            transition: background-color 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: #7f8c8d;
+        }
+
+        @media print {
+            .print-button, .back-to-top {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            body {
+                background-color: white;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ 打印/保存PDF</button>
+    <button class="back-to-top" onclick="scrollToTop()">↑</button>
+
+    <div class="container">
+        <h1 id="商家培训资料包">商家培训资料包</h1>
+
+<h2 id="资料包说明">📋 资料包说明</h2>
+
+<p>本资料包包含了商家培训所需的完整环境配置资料，包括：域名注册、n8n 工作流平台安装、DeerAPI 购买配置和 Cherry Studio 客户端安装配置。通过这些资料，您可以从零开始搭建完整的电商 AI 工作流环境。</p>
+
+<p><strong>预计完成时间</strong>：1-2 小时（根据选择的安装方式）<br />
+<strong>适用对象</strong>：参加电商 AI 工作流培训的商家</p>
+
+<p><strong>核心工具说明</strong>：<br />
+- <strong>n8n</strong>：工作流自动化平台（核心，必需）- 用于创建和运行 AI 自动化工作流<br />
+- <strong>DeerAPI</strong>：AI 模型 API 服务（必需）- 为工作流提供 AI 能力<br />
+- <strong>Cherry Studio</strong>：桌面 AI 客户端（可选）- 用于日常 AI 对话和测试</p>
+
+<hr />
+
+<h2 id="文件清单">📦 文件清单</h2>
+
+<table>
+<thead>
+<tr>
+  <th>文件名</th>
+  <th>类型</th>
+  <th>用途</th>
+  <th>何时使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>域名注册+n8n手动部署.zip</td>
+  <td>压缩包</td>
+  <td>n8n 手动部署完整文档（PDF）</td>
+  <td>第一步：手动安装 n8n</td>
+</tr>
+<tr>
+  <td>n8n一键安装/</td>
+  <td>文件夹</td>
+  <td>n8n 自动安装脚本和说明文档</td>
+  <td>第一步：自动安装 n8n（推荐）</td>
+</tr>
+<tr>
+  <td>DeerAPI购买配置指南.md</td>
+  <td>文档</td>
+  <td>详细指导 DeerAPI 的注册、购买和配置</td>
+  <td>第二步：购买 API 服务</td>
+</tr>
+<tr>
+  <td>安装Cherry-Studio.bat</td>
+  <td>脚本</td>
+  <td>一键自动安装 Cherry Studio（推荐）</td>
+  <td>第三步：安装客户端（可选）</td>
+</tr>
+<tr>
+  <td>install-cherry-studio.ps1</td>
+  <td>脚本</td>
+  <td>PowerShell 安装脚本（高级用户）</td>
+  <td>第三步：手动安装（可选）</td>
+</tr>
+<tr>
+  <td>CherryStudio配置说明.md</td>
+  <td>文档</td>
+  <td>Cherry Studio 的配置和使用指南</td>
+  <td>第三步：配置和使用（可选）</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<h2 id="使用流程">🚀 使用流程</h2>
+
+<p>请按照以下顺序完成配置：</p>
+
+<h3 id="第一步安装-n8n-工作流平台20-40分钟">第一步：安装 n8n 工作流平台（20-40分钟）</h3>
+
+<p>n8n 是电商 AI 工作流的核心平台，您需要先安装 n8n 才能使用后续的 AI 功能。</p>
+
+<p><strong>方式一：自动安装（推荐，适合新手）</strong></p>
+
+<ol>
+<li>打开 <strong>n8n一键安装</strong> 文件夹</li>
+<li>双击运行 <strong>一键安装.bat</strong></li>
+<li>按照提示完成安装：
+<ul>
+<li>自动检查系统环境</li>
+<li>自动安装 Docker 和 WSL2（如需要）</li>
+<li>自动部署 n8n 容器</li>
+</ul></li>
+<li>安装完成后，访问 <code>http://localhost:5678</code> 验证</li>
+</ol>
+
+<p><strong>详细说明</strong>：查看文件夹中的 <strong>安装说明.md</strong></p>
+
+<p><strong>方式二：手动安装（适合有技术基础的用户）</strong></p>
+
+<ol>
+<li>解压 <strong>域名注册+n8n手动部署.zip</strong></li>
+<li>打开解压后的 PDF 文档：<strong>【笔记】N8N部署手册（含公网域名配置）.pdf</strong></li>
+<li>按照文档步骤手动完成：
+<ul>
+<li>Docker 环境准备</li>
+<li>n8n 容器部署</li>
+<li>网络和端口配置</li>
+</ul></li>
+<li>安装完成后，访问 <code>http://localhost:5678</code> 验证</li>
+</ol>
+
+<p><strong>重要提示</strong>：<br />
+- 自动安装适合 Windows 10/11 专业版或企业版<br />
+- Windows 家庭版用户请查看自动安装包中的 <strong>Windows家庭版用户指南.md</strong><br />
+- 如遇问题，查看 <strong>常见问题排查.md</strong></p>
+
+<h3 id="第二步购买和配置-deerapi15-20分钟">第二步：购买和配置 DeerAPI（15-20分钟）</h3>
+
+<ol>
+<li>打开 <strong>《DeerAPI购买配置指南.md》</strong></li>
+<li>按照文档完成：
+<ul>
+<li>注册 DeerAPI 账号</li>
+<li>购买 API 节点和算力包</li>
+<li>获取 API 密钥并妥善保存</li>
+</ul></li>
+<li>确认账户有可用余额</li>
+</ol>
+
+<p><strong>重要提示</strong>：API 密钥是后续配置的关键，请务必保存好！</p>
+
+<h3 id="第三步安装-cherry-studio5-10分钟可选">第三步：安装 Cherry Studio（5-10分钟，可选）</h3>
+
+<p>Cherry Studio 是桌面 AI 客户端，用于日常 AI 对话和测试。如果您主要使用 n8n 工作流，可以跳过此步骤。</p>
+
+<p><strong>方式一：一键安装（推荐）</strong><br />
+1. 右键点击 <strong>《安装Cherry-Studio.bat》</strong><br />
+2. 选择"以管理员身份运行"<br />
+3. 按照提示完成安装</p>
+
+<p><strong>方式二：手动安装</strong><br />
+1. 查看 <strong>《CherryStudio配置说明.md》</strong> 中的"手动安装"部分<br />
+2. 或直接运行 <strong>install-cherry-studio.ps1</strong> 脚本</p>
+
+<h3 id="第四步配置-cherry-studio10-15分钟可选">第四步：配置 Cherry Studio（10-15分钟，可选）</h3>
+
+<ol>
+<li>打开 <strong>《CherryStudio配置说明.md》</strong></li>
+<li>按照文档完成：
+<ul>
+<li>启动 Cherry Studio</li>
+<li>添加 DeerAPI 提供商</li>
+<li>填写 API 密钥和配置信息</li>
+<li>测试连接</li>
+</ul></li>
+<li>创建第一个对话，测试 AI 功能</li>
+</ol>
+
+<hr />
+
+<h2 id="前置要求">⚙️ 前置要求</h2>
+
+<p>开始配置前，请确认您已准备好：</p>
+
+<h3 id="系统要求">系统要求</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Windows 10 或更高版本的操作系统</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Windows 专业版/企业版（推荐）或家庭版</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 至少 8GB 内存，16GB 或更多（推荐）</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 至少 20GB 可用磁盘空间</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 管理员权限（用于安装软件）</li>
+</ul>
+
+<h3 id="网络和账号">网络和账号</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 稳定的网络连接（用于下载和 API 调用）</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 支付方式（支付宝/微信，用于购买 DeerAPI）</li>
+</ul>
+
+<h3 id="时间和预算">时间和预算</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 预留 1-2 小时的完整时间</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 准备 100-200 元预算（DeerAPI 购买费用，可根据需求调整）</li>
+</ul>
+
+<hr />
+
+<h2 id="详细文档说明">📖 详细文档说明</h2>
+
+<h3 id="n8n-安装文档">n8n 安装文档</h3>
+
+<p><strong>n8n一键安装/</strong></p>
+
+<p><strong>内容概览</strong>：<br />
+- 一键安装.bat：自动化安装启动脚本<br />
+- 安装说明.md：详细的安装步骤和说明<br />
+- 常见问题排查.md：安装过程中的问题解决<br />
+- Windows家庭版用户指南.md：家庭版系统的特殊说明<br />
+- install.ps1、install-wsl2.ps1、deploy-n8n.ps1：自动化安装脚本<br />
+- check-env.ps1：环境检查脚本</p>
+
+<p><strong>适用场景</strong>：推荐所有用户使用，特别是不熟悉 Docker 和命令行的新手</p>
+
+<p><strong>域名注册+n8n手动部署.zip</strong></p>
+
+<p><strong>内容概览</strong>：<br />
+- 【笔记】N8N部署手册（含公网域名配置）.pdf：完整的手动部署文档<br />
+- n8n 2.3.2.zip：n8n 安装包</p>
+
+<p><strong>适用场景</strong>：有技术基础，希望了解详细部署过程，或需要自定义配置的用户</p>
+
+<h3 id="deerapi购买配置指南md">DeerAPI购买配置指南.md</h3>
+
+<p><strong>内容概览</strong>：<br />
+- DeerAPI 平台介绍和产品说明<br />
+- 账号注册详细步骤<br />
+- 套餐选择建议和费用估算<br />
+- 购买流程和支付方式<br />
+- API 密钥获取和管理<br />
+- 常见问题解答</p>
+
+<p><strong>适用场景</strong>：首次使用 DeerAPI，需要从零开始注册和购买</p>
+
+<h3 id="cherrystudio配置说明md">CherryStudio配置说明.md</h3>
+
+<p><strong>内容概览</strong>：<br />
+- Cherry Studio 介绍和功能特点<br />
+- 一键安装和手动安装两种方式<br />
+- DeerAPI 连接配置详细步骤<br />
+- 基本使用方法和高级功能<br />
+- 使用技巧和快捷键<br />
+- 故障排查和常见问题</p>
+
+<p><strong>适用场景</strong>：安装和配置 Cherry Studio 客户端，连接 DeerAPI 服务</p>
+
+<h3 id="安装脚本说明">安装脚本说明</h3>
+
+<p><strong>安装Cherry-Studio.bat</strong>：<br />
+- 双击即可运行的批处理文件<br />
+- 自动调用 PowerShell 脚本完成安装<br />
+- 适合不熟悉命令行的用户</p>
+
+<p><strong>install-cherry-studio.ps1</strong>：<br />
+- PowerShell 自动化安装脚本<br />
+- 自动下载最新版本<br />
+- 提供安装日志和错误处理<br />
+- 可选配置 DeerAPI 连接</p>
+
+<hr />
+
+<h2 id="快速问答">❓ 快速问答</h2>
+
+<h3 id="q1-我需要准备多少预算">Q1: 我需要准备多少预算？</h3>
+
+<p>建议准备 100-200 元用于购买 DeerAPI 服务。具体费用取决于您选择的套餐和使用量，详见《DeerAPI购买配置指南.md》中的费用估算部分。</p>
+
+<h3 id="q2-整个配置过程需要多久">Q2: 整个配置过程需要多久？</h3>
+
+<p>预计 1-2 小时，包括：<br />
+- n8n 安装：20-40 分钟（根据选择的方式）<br />
+- DeerAPI 购买配置：15-20 分钟<br />
+- Cherry Studio 安装：5-10 分钟（可选）<br />
+- Cherry Studio 配置：10-15 分钟（可选）</p>
+
+<h3 id="q3-如果安装或配置失败怎么办">Q3: 如果安装或配置失败怎么办？</h3>
+
+<ol>
+<li>查看对应文档的"常见问题"或"故障排查"部分</li>
+<li>检查网络连接和系统权限</li>
+<li>查看安装日志文件（位于 logs 文件夹）</li>
+<li>联系培训讲师获取帮助</li>
+</ol>
+
+<h3 id="q4-我应该选择自动安装还是手动安装-n8n">Q4: 我应该选择自动安装还是手动安装 n8n？</h3>
+
+<p><strong>推荐自动安装</strong>，适合：<br />
+- 不熟悉 Docker 和命令行<br />
+- 希望快速完成安装<br />
+- Windows 专业版/企业版用户</p>
+
+<p><strong>选择手动安装</strong>，如果：<br />
+- 有技术基础，希望了解详细过程<br />
+- 需要自定义配置<br />
+- 自动安装遇到问题时的备选方案</p>
+
+<h3 id="q5-cherry-studio-是必需的吗">Q5: Cherry Studio 是必需的吗？</h3>
+
+<p>不是必需的。Cherry Studio 是可选的桌面 AI 客户端：<br />
+- <strong>n8n</strong>：核心平台（必需），用于创建和运行自动化工作流<br />
+- <strong>Cherry Studio</strong>：辅助工具（可选），用于日常 AI 对话和测试</p>
+
+<p>如果您主要使用 n8n 工作流，可以不安装 Cherry Studio。</p>
+
+<h3 id="q6-配置完成后如何验证是否成功">Q6: 配置完成后如何验证是否成功？</h3>
+
+<p><strong>验证 n8n 安装</strong>：<br />
+1. 打开浏览器，访问 <code>http://localhost:5678</code><br />
+2. 如果能看到 n8n 登录/注册页面，说明安装成功<br />
+3. 创建账号并登录</p>
+
+<p><strong>验证 DeerAPI 配置</strong>：<br />
+1. 登录 DeerAPI 控制台<br />
+2. 查看账户余额和 API 密钥<br />
+3. 在 n8n 或 Cherry Studio 中测试 API 调用</p>
+
+<p><strong>验证 Cherry Studio</strong>（如果安装）：<br />
+1. 启动 Cherry Studio<br />
+2. 创建新对话<br />
+3. 发送测试消息（如"你好"）<br />
+4. 如果收到 AI 回复，说明配置成功</p>
+
+<hr />
+
+<h2 id="获取帮助">💬 获取帮助</h2>
+
+<h3 id="遇到问题时">遇到问题时</h3>
+
+<ol>
+<li><strong>查看文档</strong>：先查看对应文档的常见问题部分</li>
+<li><strong>检查配置</strong>：确认 API 密钥、网络连接等基本配置</li>
+<li><strong>查看日志</strong>：安装脚本会生成日志文件，可以帮助定位问题</li>
+<li><strong>联系讲师</strong>：准备好问题描述和错误截图，联系培训讲师</li>
+</ol>
+
+<h3 id="技术支持资源">技术支持资源</h3>
+
+<ul>
+<li><strong>DeerAPI 官方支持</strong>：https://www.deerapi.com</li>
+<li><strong>Cherry Studio GitHub</strong>：https://github.com/kangfenmao/cherry-studio</li>
+<li><strong>培训讲师</strong>：通过培训群或指定联系方式获取帮助</li>
+</ul>
+
+<hr />
+
+<h2 id="配置完成检查清单">✅ 配置完成检查清单</h2>
+
+<p>完成所有配置后，请确认：</p>
+
+<h3 id="n8n-安装">n8n 安装</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> n8n 已成功安装</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 能够访问 <code>http://localhost:5678</code></li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已创建 n8n 账号并登录</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> n8n 界面显示正常</li>
+</ul>
+
+<h3 id="deerapi-配置">DeerAPI 配置</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已成功注册 DeerAPI 账号</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已购买 API 节点和算力包</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已获取并保存 API 密钥</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 账户有可用余额</li>
+</ul>
+
+<h3 id="cherry-studio-安装可选">Cherry Studio 安装（可选）</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Cherry Studio 已成功安装</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 能够正常启动程序</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 桌面有快捷方式</li>
+</ul>
+
+<h3 id="cherry-studio-配置可选">Cherry Studio 配置（可选）</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 已添加 DeerAPI 提供商</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> API 连接测试成功</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 能够创建对话并收到 AI 回复</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> 对话历史正常保存</li>
+</ul>
+
+<hr />
+
+<h2 id="注意事项">📝 注意事项</h2>
+
+<ol>
+<li><strong>系统要求</strong>：确保您的系统满足 n8n 和 Docker 的运行要求</li>
+<li><strong>API 密钥安全</strong>：请妥善保管您的 API 密钥，不要分享给他人</li>
+<li><strong>费用控制</strong>：定期检查 DeerAPI 使用情况，避免超出预算</li>
+<li><strong>网络要求</strong>：使用 AI 功能需要稳定的网络连接</li>
+<li><strong>备份配置</strong>：建议导出 n8n 工作流和配置文件进行备份</li>
+<li><strong>安装顺序</strong>：建议按照文档顺序完成配置，避免出现依赖问题</li>
+</ol>
+
+<hr />
+
+<p><strong>文档版本</strong>：v1.0<br />
+<strong>创建日期</strong>：2026-01-13<br />
+<strong>适用培训</strong>：电商 AI 工作流培训</p>
+
+<p>祝您配置顺利！如有问题，请随时联系培训讲师。</p>
+
+    </div>
+
+    <script>
+        // Back to top button
+        window.onscroll = function() {
+            var btn = document.querySelector('.back-to-top');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Keyboard shortcut for printing
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>

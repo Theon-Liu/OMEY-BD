@@ -1,0 +1,145 @@
+{
+  "name": "虚拟试衣测试_简化版",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        300
+      ],
+      "id": "manual-trigger",
+      "name": "手动触发"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "prompt",
+              "value": "将黑色花卉刺绣衣服穿在模特身上，保持蓝天白云背景"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        300
+      ],
+      "id": "set-prompt",
+      "name": "设置提示词"
+    },
+    {
+      "parameters": {
+        "filePath": "C:/Users/Theon/Desktop/product.jpg",
+        "options": {
+          "propertyName": "product_image"
+        }
+      },
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ],
+      "id": "read-product-image",
+      "name": "读取产品图"
+    },
+    {
+      "parameters": {
+        "filePath": "C:/Users/Theon/Desktop/scene.jpg",
+        "options": {
+          "propertyName": "scene_image"
+        }
+      },
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        400,
+        300
+      ],
+      "id": "read-scene-image",
+      "name": "读取场景图"
+    },
+    {
+      "parameters": {
+        "mode": "image",
+        "imageModel": "nano-banana-pro-all",
+        "userPrompt": "={{ $('设置提示词').item.json.prompt }}",
+        "aspectRatio": "9:13",
+        "imageSize": "2K"
+      },
+      "type": "n8n-nodes-deerapi.deerApi",
+      "typeVersion": 1,
+      "position": [
+        600,
+        300
+      ],
+      "id": "deerapi-generate",
+      "name": "DeerAPI生成图片",
+      "credentials": {
+        "deerApi": {
+          "id": "WaitFTv9Dl0SobnZ",
+          "name": "DeerAPI account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "手动触发": {
+      "main": [
+        [
+          {
+            "node": "设置提示词",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "设置提示词": {
+      "main": [
+        [
+          {
+            "node": "读取产品图",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "读取产品图": {
+      "main": [
+        [
+          {
+            "node": "读取场景图",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "读取场景图": {
+      "main": [
+        [
+          {
+            "node": "DeerAPI生成图片",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "test-v1-20260115",
+  "tags": []
+}

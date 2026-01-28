@@ -1,0 +1,103 @@
+# 示例项目清单
+# Example Manifest
+
+project:
+  name: "TLL-018 AD 评估"
+  asset: "TLL-018"
+  target: "IL-4Rα"
+  indication: "Atopic Dermatitis"
+  sponsor: "Example Biotech"
+  date: "2026-01-27"
+  analyst: ""
+  purpose: "初筛评估"
+
+# 数据源说明 - 必填！
+data_sources:
+  # 数据完整性声明
+  is_complete: true  # 所有Excel加起来是否包含完整数据
+  is_complete_scope: |
+    完整 = 包含该适应症的：
+    1. 所有已上市药物
+    2. 所有申请上市药物
+    3. 所有II期及以上在研管线
+    4. 每个管线的关键临床数据（如有）
+
+  # 通用说明
+  notes: |
+    - 数据来源：医药魔方
+    - 临床数据可能不完善，需PubMed补充验证
+    - 必须逐条核对每张表，不能遗漏
+
+  # Excel文件列表
+  excel_files:
+    - filename: "RA_竞品管线.xlsx"
+      indication: "类风湿性关节炎"
+      content: "管线清单"
+
+    - filename: "CSU_竞品管线.xlsx"
+      indication: "慢性自发性荨麻疹"
+      content: "管线清单"
+
+    - filename: "RA_临床数据.xlsx"
+      indication: "类风湿性关节炎"
+      content: "临床终点数据"
+
+    - filename: "CSU_临床数据.xlsx"
+      indication: "慢性自发性荨麻疹"
+      content: "临床终点数据"
+
+files:
+  - filename: "example_seller_deck.pdf"
+    type: seller_material
+    description: "卖方提供的项目介绍材料"
+    trust_level: low
+    contains:
+      - pipeline_overview
+      - mechanism_description
+      - efficacy_claims
+      - market_opportunity
+    notes: |
+      - 疗效数据需与 ClinicalTrials.gov 核对
+      - 市场规模数据需独立验证
+      - 竞品分析可能有偏见
+
+  - filename: "example_phase2_data.xlsx"
+    type: clinical_data
+    description: "Phase 2 临床数据汇总"
+    trust_level: medium
+    source: "卖方提供，声称来自 NCT00000000"
+    contains:
+      - primary_endpoint: "EASI-75"
+      - secondary_endpoints: ["IGA", "DLQI"]
+      - safety_summary
+    validation_needed:
+      - "在 ClinicalTrials.gov 验证 NCT 编号"
+      - "查找是否有会议摘要或发表"
+      - "与 Dupixent Phase 2 数据对比"
+
+  - filename: "example_term_sheet.pdf"
+    type: deal_document
+    description: "初步交易条款"
+    trust_level: medium
+    contains:
+      - upfront: "$30M"
+      - milestones: "$200M"
+      - royalties: "tiered 8-12%"
+    notes: "需法务和财务复核"
+
+# 分析指引
+analysis_guidance:
+  focus_areas:
+    - "与 Dupixent 的差异化"
+    - "Sponsor 执行能力"
+    - "中国注册路径"
+
+  key_questions:
+    - "Phase 2 数据是否支持继续开发？"
+    - "竞争格局是否过于拥挤？"
+    - "估值是否合理？"
+
+  red_flags_to_check:
+    - "同靶点 me-too 风险"
+    - "Sponsor 单资产公司风险"
+    - "数据成熟度不足"

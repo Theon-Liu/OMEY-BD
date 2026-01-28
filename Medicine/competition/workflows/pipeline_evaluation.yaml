@@ -1,0 +1,92 @@
+# 管线评估完整工作流
+# Pipeline Evaluation Workflow v1.0
+
+name: pipeline_evaluation
+version: "1.0"
+description: 从需求收集到投委会输出的完整流程
+
+# 触发条件
+triggers:
+  - command: "使用 Pipeline Evaluation Factory"
+  - command: "评估管线"
+  - command: "管线 DD"
+
+# 状态定义
+states:
+  intake:
+    name: "STATE 1: 需求收集"
+    actions:
+      - collect_pipeline_info
+      - identify_gaps
+      - clarify_questions
+    next: production
+
+  production:
+    name: "STATE 2: 生产执行"
+    substates:
+      - competition_scan
+      - sponsor_dd
+      - clinical_validation
+    actions:
+      - fetch_clinicaltrials
+      - fetch_pubmed
+      - analyze_competition
+      - verify_sponsor
+      - validate_clinical_data
+    next: qa
+
+  qa:
+    name: "STATE 3: 质量门禁"
+    actions:
+      - red_team_review
+      - check_completeness
+      - verify_logic
+      - assess_risks
+    gates:
+      - external_validation_done
+      - competition_scan_done
+      - sponsor_dd_done
+    next_if_pass: output
+    next_if_fail: production
+
+  output:
+    name: "STATE 4: 输出与沉淀"
+    actions:
+      - generate_ic_memo
+      - generate_ppt_outline
+      - archive_case_study
+      - update_rules
+    outputs:
+      - ic_memo
+      - competition_matrix
+      - risk_assessment
+      - recommendation
+
+# 数据源配置
+data_sources:
+  clinicaltrials:
+    type: playwright
+    url: "https://clinicaltrials.gov"
+
+  pubmed:
+    type: webfetch
+    url: "https://pubmed.ncbi.nlm.nih.gov"
+
+  pharma_cube:
+    type: playwright
+    url: "https://www.pharmcube.com"
+    requires_login: true
+
+# 输出模板
+output_templates:
+  ic_memo: "knowledge_vault/templates/ic_memo_template.md"
+  competition_matrix: "knowledge_vault/templates/competition_matrix.md"
+
+# 知识库引用
+knowledge_refs:
+  rules:
+    - "knowledge_vault/rules/immunology_dd_rules.yaml"
+    - "knowledge_vault/rules/sponsor_dd_rules.yaml"
+  playbooks:
+    - "knowledge_vault/playbooks/immunology/"
+    - "knowledge_vault/playbooks/oncology/"

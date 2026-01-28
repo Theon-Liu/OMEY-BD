@@ -1,0 +1,77 @@
+{
+  "name": "ComfyUI 图片生成工作流",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "手动触发",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [240, 300],
+      "id": "1"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "product_image_url",
+              "value": "https://example.com/product.jpg"
+            },
+            {
+              "name": "prompt",
+              "value": "a beautiful scene with product placement"
+            },
+            {
+              "name": "seed",
+              "value": "={{ Math.floor(Math.random() * 1000000) }}"
+            }
+          ]
+        }
+      },
+      "name": "准备输入数据",
+      "type": "n8n-nodes-base.set",
+      "position": [440, 300],
+      "id": "2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://your-runninghub-url:8188/prompt",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "prompt",
+              "value": "={{ JSON.stringify($json.comfyui_workflow) }}"
+            },
+            {
+              "name": "client_id",
+              "value": "n8n_workflow"
+            }
+          ]
+        }
+      },
+      "name": "提交ComfyUI任务",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [640, 300],
+      "id": "3"
+    }
+  ],
+  "connections": {
+    "手动触发": {
+      "main": [[{"node": "准备输入数据", "type": "main", "index": 0}]]
+    },
+    "准备输入数据": {
+      "main": [[{"node": "提交ComfyUI任务", "type": "main", "index": 0}]]
+    }
+  }
+}

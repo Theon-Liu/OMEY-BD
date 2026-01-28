@@ -1,0 +1,56 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-VpOGjiBH5FgPheAuFmIT0dB5DxT4hq8unejzETxdYyoLziJR",
+    "ANTHROPIC_BASE_URL": "https://dd.lvis.lol",
+    "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
+    "DISABLE_TELEMETRY": "1",
+    "HTTPS_PROXY": "http://127.0.0.1:10808",
+    "HTTP_PROXY": "http://127.0.0.1:10808",
+    "NO_PROXY": "localhost,127.0.0.1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(powershell -Command:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\ShopingAgent\\\\WorkFlow\\\\create-package.ps1\")",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(curl:*)",
+      "Bash(npm config set:*)",
+      "Bash(npm pack:*)",
+      "Bash(npm config:*)",
+      "Bash(tar:*)",
+      "Bash(ls:*)",
+      "Bash(unzip:*)",
+      "Bash(pandoc:*)",
+      "Bash(python md2pdf.py:*)",
+      "Bash(pip install:*)",
+      "Bash(python convert_md.py:*)",
+      "Bash(python convert_html.py:*)",
+      "Bash(python batch_convert.py:*)",
+      "Bash(python:*)",
+      "Bash(del \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\ShopingAgent\\\\WorkFlow\\\\商家培训资料包 - 副本\\\\打开检查清单.bat\")",
+      "Bash(npx @playwright/mcp@latest:*)",
+      "Bash(npx:*)",
+      "Bash(claude mcp list:*)",
+      "Bash(claude mcp add:*)",
+      "mcp__playwright__browser_navigate",
+      "Bash(if not exist \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\ShopingAgent\\\\WorkFlow\\\\.claude\\\\commands\" mkdir \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\ShopingAgent\\\\WorkFlow\\\\.claude\\\\commands\")",
+      "Bash(claude plugins list:*)",
+      "Bash(claude plugin list:*)",
+      "Bash(echo:*)",
+      "Bash(npm view:*)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "ccline",
+    "padding": 0
+  },
+  "MAX_THINKING_TOKENS": "10000",
+  "maxContextTokens": 200000,
+  "verbose": false
+}
