@@ -27,7 +27,12 @@
       "Bash(cmd /c \"set PATH=%PATH%;C:\\\\Program Files\\\\GitHub CLI && gh --version\")",
       "Bash(\"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" --version)",
       "Bash(\"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" auth status)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(git push)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(cmd /c \"dir /s /b C:\\\\Users\\\\Theon\\\\.claude\")",
+      "Bash(cmd /c \"dir /s /b C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\")"
     ]
   },
   "enableAllProjectMcpServers": true,
