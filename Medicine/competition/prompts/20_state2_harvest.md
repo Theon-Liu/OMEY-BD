@@ -77,6 +77,13 @@ normalization_rules:
     baricitinib: ["巴瑞替尼", "Olumiant", "LY3009104"]
     remibrutinib: ["瑞米布替尼", "LOU064"]
 
+  company_names:
+    action: "统一公司名称"
+    rules:
+      - "使用官方注册名称"
+      - "处理收购/更名历史"
+      - "标注母公司关系"
+
   phases:
     approved: "已上市"
     submitted: "申请上市"
@@ -84,10 +91,28 @@ normalization_rules:
     phase2: "II期"
     phase1: "I期"
 
+  endpoints:
+    standardize:
+      - "ACR20/50/70 → ACR响应率"
+      - "DAS28-CRP/ESR → DAS28"
+      - "HAQ-DI → 功能评分"
+      - "UAS7/ISS7 → 荨麻疹评分"
+
   confidence_levels:
     high: "RCT + PMID 验证"
     medium: "会议摘要/Poster"
     low: "卖方材料/未验证"
+
+deduplication_rules:
+  trial_level:
+    key: "NCT_number"
+    action: "合并同一试验的多条记录"
+  drug_level:
+    key: "INN_name"
+    action: "合并同一药物的不同拼写"
+  publication_level:
+    key: "PMID"
+    action: "去除重复文献"
 ```
 
 ---

@@ -45,8 +45,27 @@ benchmark_workflow:
       - 新药 vs 成熟药
     output: "定位矩阵图"
 
-  # 步骤4: 关键洞察
-  step_4_insights:
+  # 步骤4: 试验设计对比
+  step_4_trial_design:
+    action: "对比试验设计差异"
+    dimensions:
+      - sample_size（样本量）
+      - control_arm（对照组）
+      - patient_population（患者人群）
+      - duration（试验时长）
+    output: "试验设计对比表"
+
+  # 步骤5: 时间线分析
+  step_5_timeline:
+    action: "分析开发时间线"
+    dimensions:
+      - current_phase（当前阶段）
+      - expected_approval（预计获批）
+      - regulatory_pathway（监管路径）
+    output: "时间线图"
+
+  # 步骤6: 关键洞察
+  step_6_insights:
     action: "总结 SWOT 分析"
     sections:
       - Strengths（优势）
@@ -108,7 +127,9 @@ benchmark_workflow:
 2. 安全性对比表
 3. 竞争定位矩阵
 4. SWOT 分析
-5. 数据追问清单（基于分析发现的缺口）
+5. 试验设计对比表
+6. 时间线图
+7. 数据追问清单（基于分析发现的缺口）
 
 ---
 

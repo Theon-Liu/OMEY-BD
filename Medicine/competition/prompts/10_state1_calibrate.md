@@ -30,12 +30,15 @@ calibrate_workflow:
       indication_scope:
         primary: ""        # 主适应症
         secondary: []      # 次要适应症
+        treatment_line: "" # 治疗线数（一线/二线/三线）
       competition_scope:
         mechanism_class: "" # 机制类别
+        include_adjacent: false  # 是否包含相邻机制
         phase_filter: ["已上市", "III期", "II期"]
       evaluation_context:
         purpose: ""        # 投委会/初筛/深度DD
         region: ""         # 中国/全球
+        timeline: ""       # 决策时间线
     output: "范围确认表"
 
   # 步骤2: 指南基准
