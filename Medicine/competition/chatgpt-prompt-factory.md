@@ -100,7 +100,7 @@ knowledge_vault/
 │
 ├─ rules/                      # 硬规则（系统护栏）
 ├─ playbooks/                  # 行业方法论（软知识）
-├─ case_studies/               # 项目复盘资产
+├─ cases/                      # 项目复盘资产
 ├─ benchmarks/                 # 对标基准
 ├─ datasets/                   # 结构化表
 ├─ templates/                  # 输出模板

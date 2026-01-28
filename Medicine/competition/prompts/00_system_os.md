@@ -25,6 +25,8 @@ STATE 0: Scope Lock（范围锁定）
     ↓
 STATE 1: Search Strategy（搜索策略）
     ↓
+STATE 1.5: Endpoint Calibration（指标校准）
+    ↓
 STATE 2: Harvest（数据收割）
     ↓
 STATE 3: Normalize（数据标准化）

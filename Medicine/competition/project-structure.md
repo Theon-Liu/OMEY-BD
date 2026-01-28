@@ -34,7 +34,7 @@ pharma_dd_system/
 │   │       ├── license_in_strategy.md  # License-in 策略
 │   │       └── valuation_framework.md  # 估值框架
 │   │
-│   ├── case_studies/                   # 项目复盘资产
+│   ├── cases/                          # 项目复盘资产
 │   │   ├── TLL-018/
 │   │   │   ├── summary.md              # 项目摘要
 │   │   │   ├── mistakes.md             # 踩坑记录

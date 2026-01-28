@@ -12,7 +12,7 @@
 加载顺序:
   1. rules/          # 硬规则优先级最高
   2. playbooks/      # 行业方法论
-  3. case_studies/   # 历史案例
+  3. cases/         # 历史案例
   4. benchmarks/     # 对标基准
   5. templates/      # 输出模板
   6. glossary/       # 术语表

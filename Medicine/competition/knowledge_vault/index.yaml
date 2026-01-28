@@ -1,6 +1,6 @@
 # Knowledge Vault Index
 # Claude 知识库索引配置
-# Version: 1.0.0
+# Version: 1.5.0
 
 knowledge_index:
 
@@ -16,8 +16,8 @@ knowledge_index:
     usage: domain_guidance
     description: 行业方法论（软知识），指导分析思路
 
-  case_studies:
-    path: case_studies/
+  cases:
+    path: cases/
     priority: medium
     usage: pattern_learning
     description: 项目复盘资产，历史经验教训
@@ -51,12 +51,12 @@ loading_policy:
   before_analysis:
     - load applicable rules from /rules
     - retrieve relevant playbooks based on indication
-    - check similar case_studies
+    - check similar cases
     - load benchmarks for market reference
 
   priority_order:
     - rules override playbooks
-    - case_studies override generic assumptions
+    - cases override generic assumptions
     - datasets override estimates
 
   citation_required: true

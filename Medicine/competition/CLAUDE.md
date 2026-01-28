@@ -12,7 +12,7 @@ pharma_dd_system/
 ├── knowledge_vault/        # RAG 知识库
 │   ├── rules/             # 硬规则（系统护栏）
 │   ├── playbooks/         # 行业方法论
-│   ├── case_studies/      # 项目复盘
+│   ├── cases/             # 项目复盘
 │   ├── benchmarks/        # 对标基准
 │   ├── datasets/          # 结构化数据
 │   ├── templates/         # 输出模板
@@ -47,8 +47,8 @@ pharma_dd_system/
 ## 工作流状态机
 
 ```
-STATE 0: Scope Lock → STATE 1: Search Strategy → STATE 2: Harvest →
-STATE 3: Normalize → STATE 4: Benchmark → STATE 5: IC Output → QA
+STATE 0: Scope Lock → STATE 1: Search Strategy → STATE 1.5: Endpoint Calibration →
+STATE 2: Harvest → STATE 3: Normalize → STATE 4: Benchmark → STATE 5: IC Output → QA
 ```
 
 ### 执行模式规则 ⚠️ 重要
@@ -141,14 +141,14 @@ STATE 3: Normalize → STATE 4: Benchmark → STATE 5: IC Output → QA
 启动时自动加载 `knowledge_vault/` 中的资产，优先级：
 1. rules/ - 硬规则
 2. playbooks/ - 方法论
-3. case_studies/ - 历史案例
+3. cases/ - 历史案例
 4. templates/ - 输出模板
 
 ## 开发规范
 
 - 新增规则写入 `knowledge_vault/rules/`
 - 方法论写入 `knowledge_vault/playbooks/`
-- 项目复盘写入 `knowledge_vault/case_studies/`
+- 项目复盘写入 `knowledge_vault/cases/`
 - 输出模板写入 `knowledge_vault/templates/`
 
 ## 自动维护规则

@@ -3,21 +3,22 @@
 
 system:
   name: "Competition Intelligence Factory"
-  version: "1.0.0"
-  updated: "2026-01-27"
+  version: "1.5.0"
+  updated: "2026-01-28"
   description: "医药投研竞争情报系统"
 
 # 组件版本
 components:
   prompts:
-    system_os: "1.0.0"
-    state0_scope_lock: "1.0.0"
-    state1_search_strategy: "1.0.0"
-    state2_harvest: "1.0.0"
-    state3_normalize: "1.0.0"
-    state4_benchmark: "1.0.0"
-    state5_ic_output: "1.0.0"
-    qa_checklist: "1.0.0"
+    system_os: "1.5.0"
+    state0_scope_lock: "1.5.0"
+    state1_search_strategy: "1.5.0"
+    state1_5_endpoint_calibration: "1.5.0"
+    state2_harvest: "2.0.0"
+    state3_normalize: "1.5.0"
+    state4_benchmark: "1.5.0"
+    state5_ic_output: "1.5.0"
+    qa_checklist: "1.5.0"
 
   rules:
     domain_rules: "1.0.0"
@@ -34,8 +35,22 @@ components:
     ra_jak_queries: "1.0.0"
     csu_queries: "1.0.0"
 
+  knowledge_vault:
+    index: "1.5.0"
+
 # 版本历史
 changelog:
+  - version: "1.5.0"
+    date: "2026-01-28"
+    changes:
+      - "新增 STATE 1.5 指标校准阶段"
+      - "集成 MCP 扩展工具 (Memory, Sequential Thinking, SQLite, Fetch)"
+      - "添加数据获取降级策略 (WebSearch → WebFetch → Playwright)"
+      - "添加 MCP Playwright 故障处理和人机验证流程"
+      - "添加 STATE 与工具映射配置"
+      - "统一目录引用 (case_studies → cases)"
+      - "添加工具可用性检查机制"
+
   - version: "1.0.0"
     date: "2026-01-27"
     changes:

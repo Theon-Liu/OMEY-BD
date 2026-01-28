@@ -129,7 +129,7 @@ Claude 医药投研系统
 │   │   ├── immunology_dd_rules.yml
 │   │   └── oncology_dd_rules.yml
 │   ├── playbooks/：方法论
-│   ├── case_studies/：历史案例
+│   ├── cases/：历史案例
 │   ├── benchmarks/：对标基准
 │   └── templates/：输出模板
 │
