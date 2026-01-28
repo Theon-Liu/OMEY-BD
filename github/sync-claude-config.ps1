@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $SourceDir = "$env:USERPROFILE\.claude"
-$TargetDir = "$PSScriptRoot\github\.claude"
+$TargetDir = "$PSScriptRoot\.claude"
 
 $SyncItems = @("CLAUDE.md", "commands", "scripts", "settings.local.json")
 
@@ -52,7 +52,7 @@ if ($Push) {
     Set-Location $PSScriptRoot
     $status = git status --porcelain
     if ($status) {
-        git add github/.claude
+        git add .claude
         $date = Get-Date -Format "yyyy-MM-dd HH:mm"
         git commit -m "Sync Claude config $date"
         git push
