@@ -3,22 +3,18 @@
 
 system:
   name: "Competition Intelligence Factory"
-  version: "1.5.0"
+  version: "2.0.0"
   updated: "2026-01-28"
   description: "医药投研竞争情报系统"
 
-# 组件版本
+# 组件版本 (v2.0 精简版)
 components:
   prompts:
-    system_os: "1.5.0"
-    state0_scope_lock: "1.5.0"
-    state1_search_strategy: "1.5.0"
-    state1_5_endpoint_calibration: "1.5.0"
+    system_os: "2.0.0"
+    state1_calibrate: "2.0.0"
     state2_harvest: "2.0.0"
-    state3_normalize: "1.5.0"
-    state4_benchmark: "1.5.0"
-    state5_ic_output: "1.5.0"
-    qa_checklist: "1.5.0"
+    state3_benchmark: "2.0.0"
+    state4_output: "2.0.0"
 
   rules:
     domain_rules: "1.0.0"
@@ -36,26 +32,30 @@ components:
     csu_queries: "1.0.0"
 
   knowledge_vault:
-    index: "1.5.0"
+    index: "2.0.0"
 
 # 版本历史
 changelog:
+  - version: "2.0.0"
+    date: "2026-01-28"
+    changes:
+      - "重构状态机: 7 步精简为 4 步"
+      - "STATE 1 Calibrate: 合并范围锁定 + 指标校准"
+      - "STATE 2 Harvest: 合并数据收集 + 标准化"
+      - "STATE 3 Benchmark: 对标分析"
+      - "STATE 4 Output: 合并 IC 输出 + QA 检查"
+      - "删除 STATE 1 Search Strategy (内置到 playbook)"
+      - "新文件位于 prompts/v2/ 目录"
+
   - version: "1.5.0"
     date: "2026-01-28"
     changes:
       - "新增 STATE 1.5 指标校准阶段"
-      - "集成 MCP 扩展工具 (Memory, Sequential Thinking, SQLite, Fetch)"
-      - "添加数据获取降级策略 (WebSearch → WebFetch → Playwright)"
-      - "添加 MCP Playwright 故障处理和人机验证流程"
-      - "添加 STATE 与工具映射配置"
-      - "统一目录引用 (case_studies → cases)"
-      - "添加工具可用性检查机制"
+      - "集成 MCP 扩展工具"
+      - "添加数据获取降级策略"
 
   - version: "1.0.0"
     date: "2026-01-27"
     changes:
       - "初始版本"
       - "完成状态机流程 (STATE 0-5 + QA)"
-      - "创建知识库结构 (rules, playbooks, cases, query_packs)"
-      - "添加输入文件管理 (inputs/)"
-      - "添加版本控制系统"

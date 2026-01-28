@@ -44,12 +44,20 @@ pharma_dd_system/
 - 未完成竞争格局扫描
 - 未完成 Sponsor DD
 
-## 工作流状态机
+## 工作流状态机 (v2.0)
 
 ```
-STATE 0: Scope Lock → STATE 1: Search Strategy → STATE 1.5: Endpoint Calibration →
-STATE 2: Harvest → STATE 3: Normalize → STATE 4: Benchmark → STATE 5: IC Output → QA
+STATE 1: Calibrate（校准）→ STATE 2: Harvest（收集）→ STATE 3: Benchmark（对标）→ STATE 4: Output（输出）
 ```
+
+### STATE 说明
+
+| STATE | 名称 | 作用 | 输出 |
+|-------|------|------|------|
+| 1 | Calibrate | 范围锁定 + 指标校准 + 卖方回避分析 | 数据收集清单 |
+| 2 | Harvest | 数据收集 + 标准化 | JSON + Markdown |
+| 3 | Benchmark | 疗效/安全性对标 + 竞争定位 | 对标报告 |
+| 4 | Output | IC 报告 + QA 检查 | 最终报告 |
 
 ### 执行模式规则 ⚠️ 重要
 
@@ -82,7 +90,7 @@ STATE 2: Harvest → STATE 3: Normalize → STATE 4: Benchmark → STATE 5: IC O
 
 **禁止行为**:
 - ❌ 未经确认自动执行多个 STATE
-- ❌ 跳过 STATE 0 (Scope Lock) 的确认
+- ❌ 跳过 STATE 1 (Calibrate) 的确认
 - ❌ 在用户未明确说"自动执行"前批量执行
 
 ## 数据源
