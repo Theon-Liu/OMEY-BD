@@ -47,7 +47,24 @@
       "Bash(git commit:*)",
       "Bash(git push)",
       "Bash(ls:*)",
-      "Bash(xargs:*)"
+      "Bash(xargs:*)",
+      "Skill(screenshot)",
+      "Bash(npx @anthropic-ai/mcp-client playwright browser_navigate:*)",
+      "Bash(where:*)",
+      "Bash(npx:*)",
+      "Bash(claude mcp list:*)",
+      "Bash(\"C:\\\\Program Files\\\\Git\\\\bin\\\\bash.exe\" -c \"claude mcp list\")",
+      "Bash(set CLAUDE_CODE_GIT_BASH_PATH=D:programGitusrbinbash.exe)",
+      "Bash(npm root:*)",
+      "Bash(npm config:*)",
+      "Bash(del \"D:\\\\CladueProject\\\\github\\\\test-screenshot.png\")",
+      "Bash(git -C \"D:\\\\CladueProject\\\\github\" status --short)",
+      "Bash(pip --version:*)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(docker --version:*)",
+      "Bash(git --version:*)",
+      "Bash(\"C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.exe\" --version)"
     ]
   },
   "statusLine": {
