@@ -1,0 +1,85 @@
+# 上下文提取工具配置
+
+# 分类定义（可自定义）
+categories:
+  project:
+    file: project.md
+    description: 项目背景、用户需求、目标、约束条件
+    keywords:
+      - 需求
+      - 用户
+      - 客户
+      - 目标
+      - 背景
+      - 场景
+      - 约束
+
+  decisions:
+    file: decisions.md
+    description: 技术决策、选型理由、架构决定
+    keywords:
+      - 决定
+      - 选择
+      - 为什么用
+      - 权衡
+      - 对比
+      - 方案
+
+  architecture:
+    file: architecture.md
+    description: 系统架构、模块设计、数据流
+    keywords:
+      - 架构
+      - 模块
+      - 组件
+      - 接口
+      - 数据流
+      - 设计
+
+  pitfalls:
+    file: pitfalls.md
+    description: 问题、踩坑、难点、解决方案
+    keywords:
+      - 问题
+      - 难点
+      - 坑
+      - bug
+      - 错误
+      - 解决
+
+  progress:
+    file: progress.md
+    description: 完成事项、进行中、待办
+    keywords:
+      - 完成
+      - 做完
+      - 进行中
+      - 待办
+      - TODO
+      - 下一步
+
+  domain:
+    file: domain.md
+    description: 领域知识、技术概念、术语
+    keywords:
+      - 是什么
+      - 概念
+      - 原理
+      - 技术
+      - 知识
+
+# 忽略的内容模式
+ignore_patterns:
+  - claude.md
+  - 上下文
+  - 会话迁移
+  - 跨设备
+  - 帮我
+  - 请问
+  - 谢谢
+
+# LLM配置
+llm:
+  model: gpt-4o-mini
+  temperature: 0.1
+  min_confidence: 0.6

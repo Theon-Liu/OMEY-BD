@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>直播AI问答助手 - 提词器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 状态栏 -->
+        <header class="status-bar">
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">连接中...</span>
+            </div>
+            <div class="stats">
+                <span>队列: <strong id="pendingCount">0</strong></span>
+                <span>已回答: <strong id="answeredCount">0</strong></span>
+            </div>
+        </header>
+
+        <!-- 实时转写区域 -->
+        <section class="transcript-section">
+            <div class="section-header">实时语音</div>
+            <div class="transcript-content" id="transcript">
+                <span class="placeholder">等待语音输入...</span>
+            </div>
+        </section>
+
+        <!-- 当前问题 -->
+        <section class="question-section">
+            <div class="section-header">当前问题</div>
+            <div class="question-content" id="currentQuestion">
+                <span class="placeholder">等待检测问题...</span>
+            </div>
+            <div class="action-hints">
+                <span class="hint">[ESC] 跳过</span>
+                <span class="hint primary">[Enter] 确认</span>
+                <span class="hint">[Space] 下一个</span>
+            </div>
+        </section>
+
+        <!-- AI回答 -->
+        <section class="answer-section">
+            <div class="section-header">AI建议回答</div>
+            <div class="answer-content" id="aiAnswer">
+                <span class="placeholder">确认问题后显示回答...</span>
+            </div>
+        </section>
+
+        <!-- 队列预览 -->
+        <section class="queue-section">
+            <div class="section-header">队列预览</div>
+            <ul class="queue-list" id="queueList">
+                <li class="placeholder">暂无待回答问题</li>
+            </ul>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

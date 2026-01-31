@@ -1,0 +1,9 @@
+{
+  "name": "context-manager",
+  "version": "3.0.0",
+  "description": "个人与项目上下文管理插件 - 构建持久化用户画像、追踪成长、管理项目知识",
+  "author": {
+    "name": "your-name"
+  },
+  "keywords": ["context", "knowledge", "personal", "growth", "profile", "session"]
+}
