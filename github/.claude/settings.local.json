@@ -67,7 +67,8 @@
       "Bash(\"C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.exe\" --version)",
       "Bash(git config:*)",
       "Bash(done)",
-      "Bash(powershell -ExecutionPolicy Bypass -File sync-global-config.ps1:*)"
+      "Bash(powershell -ExecutionPolicy Bypass -File sync-global-config.ps1:*)",
+      "Bash(move \"D:\\\\CladueProject\\\\github\\\\.claude\\\\CLAUDE.md\" \"D:\\\\CladueProject\\\\github\\\\CLAUDE.md\")"
     ]
   },
   "statusLine": {

@@ -1,5 +1,5 @@
 ---
-allowed-tools: Bash(git:*), Bash(gh:*), Bash(*gh.exe*)
+allowed-tools: Bash(git:*), Bash(gh:*), Bash(*gh.exe*), Bash(powershell*)
 description: 快速提交并推送到 GitHub
 argument-hint: <commit message>
 ---
@@ -13,6 +13,14 @@ argument-hint: <commit message>
 快速提交所有更改并推送到 GitHub。
 
 ## 执行步骤
+
+### 0. 同步全局配置
+
+每次推送前，先同步全局配置到备份仓库：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "D:\CladueProject\github\system\sync-global-config.ps1"
+```
 
 ### 1. 查看更改
 
