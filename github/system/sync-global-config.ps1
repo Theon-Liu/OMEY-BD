@@ -2,19 +2,16 @@
 .SYNOPSIS
     Claude Code global config sync script
 .DESCRIPTION
-    Sync ~/.claude/ global config to github/system/ for Git backup
-.PARAMETER IncludePlugins
-    Include plugins directory
+    Sync ~/.claude/ global config to github/system/ for Git backup.
+    Uses blacklist mode: syncs everything except excluded items.
 .PARAMETER DryRun
     Show what would be synced without actually syncing
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File sync-global-config.ps1
     powershell -ExecutionPolicy Bypass -File sync-global-config.ps1 -DryRun
-    powershell -ExecutionPolicy Bypass -File sync-global-config.ps1 -IncludePlugins
 #>
 
 param(
-    [switch]$IncludePlugins,
     [switch]$DryRun
 )
 
@@ -24,28 +21,31 @@ $ErrorActionPreference = "Stop"
 $SourceDir = "$env:USERPROFILE\.claude"
 $TargetDir = $PSScriptRoot
 
-# Files to sync
-$FilesToSync = @(
-    "CLAUDE.md",
-    "settings.json",
-    "settings.local.json"
+# === BLACKLIST MODE ===
+# Exclude these files (cache, logs, temp data)
+$ExcludeFiles = @(
+    "history.jsonl"
 )
 
-# Directories to sync
-$DirsToSync = @(
-    "commands",
-    "scripts",
-    "skills",
-    "evolution"
-)
-
-# Optional directories
-$OptionalDirs = @(
+# Exclude these directories (cache, temp, generated data)
+$ExcludeDirs = @(
+    "cache"
+    "debug"
+    "downloads"
+    "file-history"
+    "image-cache"
+    "plans"
     "plugins"
+    "projects"
+    "shell-snapshots"
+    "statsig"
+    "tasks"
+    "todos"
 )
 
 Write-Host "========================================"
 Write-Host "  Claude Global Config Sync Tool"
+Write-Host "  (Blacklist Mode)"
 Write-Host "========================================"
 Write-Host ""
 Write-Host "Source: $SourceDir"
@@ -66,29 +66,39 @@ if (-not (Test-Path $SourceDir)) {
 # Stats
 $syncedFiles = 0
 $syncedDirs = 0
+$skippedFiles = 0
+$skippedDirs = 0
 $errors = @()
+
+# Get all items in source directory
+$allItems = Get-ChildItem $SourceDir
 
 # Sync files
 Write-Host "--- Syncing config files ---"
-foreach ($file in $FilesToSync) {
-    $src = Join-Path $SourceDir $file
-    $dst = Join-Path $TargetDir $file
+$files = $allItems | Where-Object { -not $_.PSIsContainer }
+foreach ($file in $files) {
+    $fileName = $file.Name
 
-    if (Test-Path $src) {
-        if ($DryRun) {
-            Write-Host "  [Will sync] $file"
-        } else {
-            try {
-                Copy-Item $src $dst -Force
-                Write-Host "  [OK] $file"
-                $syncedFiles++
-            } catch {
-                Write-Host "  [FAILED] $file - $_"
-                $errors += $file
-            }
-        }
+    if ($ExcludeFiles -contains $fileName) {
+        Write-Host "  [Exclude] $fileName"
+        $skippedFiles++
+        continue
+    }
+
+    $src = $file.FullName
+    $dst = Join-Path $TargetDir $fileName
+
+    if ($DryRun) {
+        Write-Host "  [Will sync] $fileName"
     } else {
-        Write-Host "  [Skip] $file (not found)"
+        try {
+            Copy-Item $src $dst -Force
+            Write-Host "  [OK] $fileName"
+            $syncedFiles++
+        } catch {
+            Write-Host "  [FAILED] $fileName - $_"
+            $errors += $fileName
+        }
     }
 }
 
@@ -96,57 +106,33 @@ Write-Host ""
 
 # Sync directories
 Write-Host "--- Syncing config directories ---"
-foreach ($dir in $DirsToSync) {
-    $src = Join-Path $SourceDir $dir
-    $dst = Join-Path $TargetDir $dir
+$dirs = $allItems | Where-Object { $_.PSIsContainer }
+foreach ($dir in $dirs) {
+    $dirName = $dir.Name
 
-    if (Test-Path $src) {
-        $count = (Get-ChildItem $src -Recurse -File).Count
-        if ($DryRun) {
-            Write-Host "  [Will sync] $dir/ ($count files)"
-        } else {
-            try {
-                if (Test-Path $dst) {
-                    Remove-Item $dst -Recurse -Force
-                }
-                Copy-Item $src $dst -Recurse -Force
-                Write-Host "  [OK] $dir/ ($count files)"
-                $syncedDirs++
-            } catch {
-                Write-Host "  [FAILED] $dir/ - $_"
-                $errors += $dir
-            }
-        }
-    } else {
-        Write-Host "  [Skip] $dir/ (not found)"
+    if ($ExcludeDirs -contains $dirName) {
+        Write-Host "  [Exclude] $dirName/"
+        $skippedDirs++
+        continue
     }
-}
 
-# Optional: sync plugins
-if ($IncludePlugins) {
-    Write-Host ""
-    Write-Host "--- Syncing plugins ---"
-    foreach ($dir in $OptionalDirs) {
-        $src = Join-Path $SourceDir $dir
-        $dst = Join-Path $TargetDir $dir
+    $src = $dir.FullName
+    $dst = Join-Path $TargetDir $dirName
+    $count = (Get-ChildItem $src -Recurse -File -ErrorAction SilentlyContinue).Count
 
-        if (Test-Path $src) {
-            $count = (Get-ChildItem $src -Recurse -File).Count
-            if ($DryRun) {
-                Write-Host "  [Will sync] $dir/ ($count files)"
-            } else {
-                try {
-                    if (Test-Path $dst) {
-                        Remove-Item $dst -Recurse -Force
-                    }
-                    Copy-Item $src $dst -Recurse -Force
-                    Write-Host "  [OK] $dir/ ($count files)"
-                    $syncedDirs++
-                } catch {
-                    Write-Host "  [FAILED] $dir/ - $_"
-                    $errors += $dir
-                }
+    if ($DryRun) {
+        Write-Host "  [Will sync] $dirName/ ($count files)"
+    } else {
+        try {
+            if (Test-Path $dst) {
+                Remove-Item $dst -Recurse -Force
             }
+            Copy-Item $src $dst -Recurse -Force
+            Write-Host "  [OK] $dirName/ ($count files)"
+            $syncedDirs++
+        } catch {
+            Write-Host "  [FAILED] $dirName/ - $_"
+            $errors += $dirName
         }
     }
 }
@@ -158,8 +144,8 @@ if ($DryRun) {
     Write-Host "  DryRun complete, nothing synced"
 } else {
     Write-Host "  Sync complete!"
-    Write-Host "  Files: $syncedFiles"
-    Write-Host "  Directories: $syncedDirs"
+    Write-Host "  Files: $syncedFiles synced, $skippedFiles excluded"
+    Write-Host "  Directories: $syncedDirs synced, $skippedDirs excluded"
     if ($errors.Count -gt 0) {
         Write-Host "  Failed: $($errors.Count)"
         Write-Host "  Failed items: $($errors -join ', ')"

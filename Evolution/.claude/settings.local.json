@@ -69,7 +69,9 @@
       "Bash(done)",
       "Bash(powershell -ExecutionPolicy Bypass -File sync-global-config.ps1:*)",
       "Bash(xcopy:*)",
-      "Bash(powershell -ExecutionPolicy Bypass -File:*)"
+      "Bash(powershell -ExecutionPolicy Bypass -File:*)",
+      "Bash(powershell -File:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -Command:*)"
     ]
   },
   "statusLine": {
