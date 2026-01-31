@@ -10,9 +10,18 @@ evolution/
 │   ├── PROFILE.md       # 身份、技能、偏好、目标
 │   ├── patterns.md      # 行为/思维模式
 │   ├── growth.md        # 成长档案
-│   └── observations.md  # 观察缓冲区
+│   ├── observations.md  # 观察缓冲区
+│   ├── projects.md      # 项目进展总览
+│   ├── timeline/        # 时间线（按月组织）
+│   │   ├── index.md     # 里程碑索引
+│   │   └── YYYY-MM.md   # 月度记录
+│   └── recordings/      # 录音档案
+│       ├── index.md     # 录音索引
+│       └── YYYY-MM-DD_xxx.md
 ├── people/              # 其他人的画像
-│   └── xinyewang.md     # 示例：女朋友
+│   ├── xinyewang.md     # 女朋友
+│   ├── rongsun.md       # 合伙人
+│   └── xiaoming.md      # 朋友
 └── relationships.md     # 关系网络总览
 ```
 
@@ -22,6 +31,17 @@ evolution/
 - 发现新的信息维度 → 创建新文件或子目录
 - 相关信息聚合 → 创建子目录
 - 信息过时 → 归档到 history/
+
+## 时间维度
+
+系统支持时间相关的信息记录：
+- **timeline/**：按月组织事件、状态变化、想法记录
+- **recordings/**：录音提取的结构化信息
+- **人物档案**：每个人物有独立的时间线章节
+
+查询方式：
+- 按时间浏览："2026年1月我在做什么" → timeline/2026-01.md
+- 查询背景："这个决定是在什么情况下做的" → 搜索关联事件
 
 ## 信息收集方式
 
