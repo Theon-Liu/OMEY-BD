@@ -34,7 +34,9 @@ $FilesToSync = @(
 # Directories to sync
 $DirsToSync = @(
     "commands",
-    "scripts"
+    "scripts",
+    "skills",
+    "evolution"
 )
 
 # Optional directories

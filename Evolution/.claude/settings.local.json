@@ -68,7 +68,8 @@
       "Bash(git config:*)",
       "Bash(done)",
       "Bash(powershell -ExecutionPolicy Bypass -File sync-global-config.ps1:*)",
-      "Bash(xcopy:*)"
+      "Bash(xcopy:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File:*)"
     ]
   },
   "statusLine": {
