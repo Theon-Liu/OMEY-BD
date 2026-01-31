@@ -65,14 +65,17 @@
 
 ### 步骤 1：确认备份位置
 
-备份文件位于当前仓库的 `.claude/` 目录：
+备份文件位于当前仓库的 `system/` 目录：
 
 ```
-github/.claude/
+github/system/
 ├── CLAUDE.md              # 全局指令文件
+├── settings.json          # 全局设置
+├── settings.local.json    # 环境变量和权限配置
 ├── commands/              # 38个自定义 Skill 命令
 ├── scripts/               # Python 工具脚本
-└── settings.local.json    # 环境变量和权限配置
+├── export-sessions.ps1    # 会话导出脚本
+└── sync-global-config.ps1 # 同步脚本（用于备份时同步配置）
 ```
 
 ### 步骤 2：执行恢复
@@ -80,13 +83,14 @@ github/.claude/
 将备份文件复制到用户的 `~/.claude/` 目录：
 
 ```powershell
-$src = "<当前仓库路径>\.claude"
+$src = "<当前仓库路径>\system"
 $dst = "$env:USERPROFILE\.claude"
 
 Copy-Item "$src\CLAUDE.md" "$dst\CLAUDE.md" -Force
+Copy-Item "$src\settings.json" "$dst\settings.json" -Force
+Copy-Item "$src\settings.local.json" "$dst\settings.local.json" -Force
 Copy-Item "$src\commands" "$dst\commands" -Recurse -Force
 Copy-Item "$src\scripts" "$dst\scripts" -Recurse -Force
-Copy-Item "$src\settings.local.json" "$dst\settings.local.json" -Force
 ```
 
 ### 步骤 3：清理 settings.local.json
@@ -172,14 +176,15 @@ npx playwright open https://www.baidu.com
 
 ## 恢复内容说明
 
-### 配置文件（随仓库备份）
+### 配置文件（随仓库备份，位于 github/system/）
 
 | 项目 | 数量 | 说明 |
 |------|------|------|
 | CLAUDE.md | 1 | 全局指令（工作约束、环境信息、脚本库索引） |
-| commands/ | 38 | 自定义命令（/gh-push, /n8n-logs, /fetch 等） |
-| scripts/ | 13 | Python 脚本（Excel、PDF、数据转换、工具） |
+| settings.json | 1 | 全局设置 |
 | settings.local.json | 1 | 环境变量、代理、权限配置 |
+| commands/ | 38 | 自定义命令（/gh-push, /n8n-logs, /fetch 等） |
+| scripts/ | 14 | Python 脚本（Excel、PDF、数据转换、工具） |
 
 ### 全局依赖（需重新安装）
 
@@ -218,6 +223,14 @@ npx playwright install chromium
 ```powershell
 # 测试截图
 npx playwright screenshot https://www.baidu.com test.png
+```
+
+### Q: 如何定期备份全局配置？
+
+在 `github/system/` 目录下运行同步脚本：
+```powershell
+cd D:\CladueProject\github\system
+powershell -ExecutionPolicy Bypass -File sync-global-config.ps1
 ```
 
 ---

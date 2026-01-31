@@ -64,7 +64,10 @@
       "Bash(npm --version:*)",
       "Bash(docker --version:*)",
       "Bash(git --version:*)",
-      "Bash(\"C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.exe\" --version)"
+      "Bash(\"C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.exe\" --version)",
+      "Bash(git config:*)",
+      "Bash(done)",
+      "Bash(powershell -ExecutionPolicy Bypass -File sync-global-config.ps1:*)"
     ]
   },
   "statusLine": {

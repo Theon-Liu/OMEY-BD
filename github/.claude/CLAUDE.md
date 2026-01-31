@@ -1,101 +1,55 @@
-# 工作约束
+# Claude Code 配置备份仓库
 
-- 新建文件时不要超过100行，如果内容超过100行则先新建基础框架，再通过编辑方式添加内容
-- 编辑单次也不超过100行
-- 多步骤任务必须使用TodoWrite跟踪进度，让用户看到执行过程
-- 重要操作（删除文件、修改系统配置、重建容器等）前先说明计划和影响
+本项目用于备份和迁移 Claude Code 的全局配置文件。
 
-## 脚本管理规则
+## 项目目的
 
-当需要创建 Python 脚本处理文件或数据时：
-1. **优先使用现有脚本**：检查下方"可用脚本库"是否已有合适的脚本
-2. **创建到脚本目录**：新脚本必须保存到 `~/.claude/scripts/` 对应子目录
-   - Excel 相关 → `~/.claude/scripts/excel/`
-   - PDF 相关 → `~/.claude/scripts/pdf/`
-   - 数据转换 → `~/.claude/scripts/data/`
-   - 格式转换 → `~/.claude/scripts/convert/`
-   - 其他工具 → `~/.claude/scripts/utils/`
-3. **更新 CLAUDE.md**：创建新脚本后，必须更新本文件的"可用脚本库"章节
-4. **不要创建临时脚本**：禁止在项目目录或临时目录创建一次性脚本
+1. **备份全局配置**：将 ~/.claude/ 下的配置同步到 system/ 目录
+2. **版本控制**：通过 Git 追踪配置变更历史
+3. **跨设备迁移**：换电脑时快速恢复 Claude Code 环境
+4. **文档记录**：维护目录结构和恢复指南
 
-# 环境信息
+## 目录结构
 
-## 系统环境
-- 操作系统：Windows
-- 工作目录：C:\Users\Theon
-- 代理：v2ray SOCKS5 (127.0.0.1:10808)
+```
+github/
+├── .claude/                  # 项目级配置
+│   ├── CLAUDE.md             # 本文件
+│   └── commands/
+│       └── sync-config.md    # /sync-config 命令
+├── system/                   # 全局配置备份 ★
+│   ├── CLAUDE.md             # 全局指令文件
+│   ├── settings.json         # 全局设置
+│   ├── settings.local.json   # 本地设置
+│   ├── commands/             # Skill 命令
+│   ├── scripts/              # Python 脚本
+│   └── sync-global-config.ps1
+├── CLAUDE-DIRECTORY-STRUCTURE.md   # 目录结构文档
+└── CLAUDE-MIGRATION-GUIDE.md       # 恢复指南
+```
 
-## Python 环境
-- Python 版本：3.13.11
-- 包管理：pip 25.3, conda 25.11.1
-- 主要已安装包：
-  - 数据处理：pandas 2.3.3, numpy 2.4.1, openpyxl 3.1.5
-  - 文档处理：python-docx 1.2.0, pypdf 6.5.0, Markdown 3.10, weasyprint 67.0
-  - Web 相关：requests 2.32.5, lxml 6.0.2
-  - AI/ML：pydantic 2.12.4
-  - 其他工具：python-dotenv 1.1.0, rich 14.2.0, typer 0.20.0
+## 常用操作
 
-## Node.js 环境
-- Node.js 版本：v25.2.1
-- npm 版本：11.6.2
-- 全局已安装包：
-  - @anthropic-ai/claude-code@2.1.7
-  - @playwright/mcp@0.0.55 (浏览器自动化 MCP Server)
+| 命令 | 说明 |
+|------|------|
+| `/sync-config` | 同步全局配置到 system/ 并更新文档 |
+| `/gh-push` | 提交并推送到远程仓库 |
 
-## 开发工具
-- Docker Desktop（容器化部署）
-- v2ray（网络代理）
-- Playwright（浏览器自动化，通过 MCP 可用）
-- n8n（工作流自动化平台，Docker 部署）
+## 工作流程
 
-# 交流偏好
+### 日常备份
+```
+/sync-config  → 同步配置、检查变化、更新文档
+/gh-push      → 提交推送
+```
 
-- 使用中文交流
-- 提供详细的技术解释和原理说明
-- 遇到问题时分析根本原因，不只是提供解决方案
-- 承认知识局限，不确定时明确说明，不猜测
+### 新设备恢复
+1. 克隆本仓库
+2. 让 Claude 读取 CLAUDE-MIGRATION-GUIDE.md
+3. Claude 自动检查环境并执行恢复
 
-# 当前项目
+## 注意事项
 
-- n8n工作流自动化平台
-- 自定义节点开发（NewAPI节点用于调用AI模型）
-- Docker容器化部署
-- 需要通过代理访问外部API服务
-
-# 可用脚本库
-
-处理文件时优先使用以下脚本，不要重新编写临时脚本。
-
-## Excel 处理
-| 脚本 | 用法 | 说明 |
-|------|------|------|
-| read_excel.py | `python ~/.claude/scripts/excel/read_excel.py file.xlsx [sheet]` | 读取 Excel |
-| write_excel.py | `python ~/.claude/scripts/excel/write_excel.py out.xlsx data.json` | 写入 Excel |
-| merge_excel.py | `python ~/.claude/scripts/excel/merge_excel.py out.xlsx f1.xlsx f2.xlsx` | 合并 Excel |
-
-## PDF 处理
-| 脚本 | 用法 | 说明 |
-|------|------|------|
-| read_pdf.py | `python ~/.claude/scripts/pdf/read_pdf.py file.pdf [pages]` | 读取 PDF |
-| merge_pdf.py | `python ~/.claude/scripts/pdf/merge_pdf.py out.pdf f1.pdf f2.pdf` | 合并 PDF |
-
-## 数据转换
-| 脚本 | 用法 | 说明 |
-|------|------|------|
-| json_to_csv.py | `python ~/.claude/scripts/data/json_to_csv.py input.json` | JSON 转 CSV |
-| csv_to_json.py | `python ~/.claude/scripts/data/csv_to_json.py input.csv` | CSV 转 JSON |
-| excel_to_json.py | `python ~/.claude/scripts/data/excel_to_json.py input.xlsx` | Excel 转 JSON |
-
-## 工具脚本
-| 脚本 | 用法 | 说明 |
-|------|------|------|
-| download.py | `python ~/.claude/scripts/utils/download.py url [output] [--proxy]` | 下载文件 |
-| encode.py | `python ~/.claude/scripts/utils/encode.py input [output] [from] [to]` | 编码转换 |
-| read_docx.py | `python ~/.claude/scripts/utils/read_docx.py file.docx` | 读取 Word |
-| batch_rename.py | `python ~/.claude/scripts/utils/batch_rename.py dir pattern repl [--run]` | 批量重命名 |
-
-## 格式转换
-| 脚本 | 用法 | 说明 |
-|------|------|------|
-| md_to_pdf.py | `python ~/.claude/scripts/convert/md_to_pdf.py input.md [output.pdf]` | Markdown 转 PDF |
-| md_to_html.py | `python ~/.claude/scripts/convert/md_to_html.py input.md [output.html]` | Markdown 转 HTML |
+- system/ 目录是 ~/.claude/ 的镜像备份
+- 全局 npm 包（如 @playwright/mcp）不在备份范围，需手动安装
+- settings.local.json 恢复后需检查路径是否适配新设备
