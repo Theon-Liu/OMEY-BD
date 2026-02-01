@@ -4,7 +4,7 @@ last_updated: 2026-01-31
 
 # XinYeWang
 
-用户的女朋友。
+用户的女朋友。详见 [[me/PROFILE|个人档案]] 和 [[relationships|关系网络]]。
 
 ## 基本信息
 

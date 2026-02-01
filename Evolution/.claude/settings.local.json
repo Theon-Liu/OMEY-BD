@@ -71,7 +71,9 @@
       "Bash(xcopy:*)",
       "Bash(powershell -ExecutionPolicy Bypass -File:*)",
       "Bash(powershell -File:*)",
-      "Bash(powershell -ExecutionPolicy Bypass -Command:*)"
+      "Bash(powershell -ExecutionPolicy Bypass -Command:*)",
+      "Bash(winget search:*)",
+      "Bash(winget install:*)"
     ]
   },
   "statusLine": {
