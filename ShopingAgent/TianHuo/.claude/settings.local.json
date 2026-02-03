@@ -1,7 +1,7 @@
 {
   "env": {
-    "ANTHROPIC_AUTH_TOKEN": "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",
-    "ANTHROPIC_BASE_URL": "https://dd.lvis.lol",
+    "ANTHROPIC_AUTH_TOKEN": "sk-IfnzOGi3hQrGRDvHSaijWLk1z7myrCF7mznAzqjrZ4AwdEGG",
+    "ANTHROPIC_BASE_URL": "https://api.lvis.lol",
     "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
     "DISABLE_TELEMETRY": "1",
     "HTTPS_PROXY": "http://127.0.0.1:10808",

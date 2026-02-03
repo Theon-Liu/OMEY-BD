@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # New API 主服务
+  new-api:
+    image: calciumion/new-api:latest
+    container_name: new-api
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - SQL_DSN=postgres://newapi:newapi123@postgres:5432/newapi?sslmode=disable
+      - REDIS_CONN_STRING=redis://redis:6379
+      - SESSION_SECRET=your-session-secret-change-this
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./data/new-api:/data
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - api-network
+
+  # PostgreSQL 数据库
+  postgres:
+    image: postgres:15-alpine
+    container_name: new-api-postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=newapi
+      - POSTGRES_PASSWORD=newapi123
+      - POSTGRES_DB=newapi
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+      - ./init-audit.sql:/docker-entrypoint-initdb.d/init-audit.sql
+    networks:
+      - api-network
+
+  # Redis 缓存
+  redis:
+    image: redis:7-alpine
+    container_name: new-api-redis
+    restart: always
+    volumes:
+      - ./data/redis:/data
+    networks:
+      - api-network
+
+  # 审计服务
+  audit-service:
+    build: ./audit
+    container_name: audit-service
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=postgres://newapi:newapi123@postgres:5432/newapi?sslmode=disable
+      - UPSTREAM_URL=http://new-api:3000
+      - AUDIT_RETENTION_DAYS=30
+    depends_on:
+      - postgres
+      - new-api
+    networks:
+      - api-network
+
+networks:
+  api-network:
+    driver: bridge

@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-01-31
+last_updated: 2026-02-01
 version: 3
 ---
 
@@ -31,6 +31,7 @@ version: 3
 
 - **开发环境**：Windows + Docker Desktop
 - **技术栈**：Python、Node.js
+- **知识管理**：Obsidian（管理 evolution 目录）
 
 ## 偏好与风格
 
