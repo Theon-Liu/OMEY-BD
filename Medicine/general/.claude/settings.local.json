@@ -133,7 +133,15 @@
       "WebFetch(domain:vcbeat.top)",
       "WebFetch(domain:www.vbdata.cn)",
       "WebFetch(domain:www.liecaijing.com)",
-      "WebFetch(domain:liecaijing.com)"
+      "WebFetch(domain:liecaijing.com)",
+      "WebFetch(domain:www.cyzone.cn)",
+      "WebFetch(domain:news.futunn.com)",
+      "WebFetch(domain:www.sohu.com)",
+      "WebFetch(domain:www.sogou.com)",
+      "WebFetch(domain:weixin.sogou.com)",
+      "WebFetch(domain:www.ifenxi.com)",
+      "WebFetch(domain:xueqiu.com)",
+      "WebFetch(domain:baike.baidu.com)"
     ]
   },
   "hooks": {
