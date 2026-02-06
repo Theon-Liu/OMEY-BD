@@ -1,0 +1,184 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-Pw7UlptMR6rUkSL1QcggG3jOczVTEG2h0GWqYXt2B0zOxA7y",
+    "ANTHROPIC_BASE_URL": "https://api.lvis.lol",
+    "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
+    "DISABLE_TELEMETRY": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(powershell -Command:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(python:*)",
+      "Bash(pip:*)",
+      "WebFetch(domain:chatgpt.com)",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_wait_for",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_press_key",
+      "mcp__playwright__browser_run_code",
+      "Bash(findstr:*)",
+      "WebFetch(domain:clinicaltrials.gov)",
+      "WebFetch(domain:pubmed.ncbi.nlm.nih.gov)",
+      "Bash(tree /F \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\knowledge_vault\")",
+      "Bash(cmd /c \"tree /F C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\knowledge_vault\")",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\" -Recurse -Name)",
+      "Bash(Sort-Object)",
+      "Bash(chcp:*)",
+      "Bash(cmd /c \"chcp 65001 >nul && python -c \"\"import pandas as pd; import sys; import io; sys.stdout = io.TextIOWrapper\\(sys.stdout.buffer, encoding=''utf-8''\\); file_path = r''C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\inputs\\\\TLL-018\\\\NextPharma-基础查询-药品数据-RA在研管线.xlsx''; xl = pd.ExcelFile\\(file_path\\); print\\(''Sheets:'', xl.sheet_names\\); df = pd.read_excel\\(xl, sheet_name=xl.sheet_names[0]\\); print\\(f''Rows: {len\\(df\\)}''\\); print\\(''Columns:'', list\\(df.columns\\)[:10]\\)\"\"\")",
+      "Bash(del \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\inputs\\\\TLL-018\\\\temp_*.json\")",
+      "WebFetch(domain:www.fortunebusinessinsights.com)",
+      "mcp__playwright__browser_install",
+      "Bash(tasklist:*)",
+      "Bash(dir \"C:\\\\Users\\\\Theon\\\\AppData\\\\Local\\\\ms-playwright\"\" 2>nul || echo \"Directory not found \")",
+      "Bash(dir:*)",
+      "Bash(del \"C:\\\\Users\\\\Theon\\\\AppData\\\\Local\\\\ms-playwright\\\\mcp-chrome-9f2eacd\\\\Default\\\\SingletonLock\")",
+      "Bash(del \"C:\\\\Users\\\\Theon\\\\AppData\\\\Local\\\\ms-playwright\\\\mcp-chrome-9f2eacd\\\\SingletonLock\")",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_type",
+      "mcp__playwright__browser_close",
+      "Bash(move \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\outputs\\\\TLL-018_evaluation_report.md\" \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\outputs\\\\TLL-018\"\" && move \"C:UsersTheonDocumentsCladueProjectMedicinecompetitionoutputsTLL-018_state2_data.md\" \"C:UsersTheonDocumentsCladueProjectMedicinecompetitionoutputsTLL-018\"\")",
+      "Bash(move:*)",
+      "WebFetch(domain:www.ncbi.nlm.nih.gov)",
+      "WebFetch(domain:pmc.ncbi.nlm.nih.gov)",
+      "WebFetch(domain:www.nejm.org)",
+      "WebFetch(domain:acrjournals.onlinelibrary.wiley.com)",
+      "WebFetch(domain:ir.celldex.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Skill(*)",
+      "Bash(npx:*)",
+      "Bash(npm search:*)",
+      "Bash(npm view:*)",
+      "Bash(uvx mcp-server-sqlite:*)",
+      "Bash(uv tool run:*)",
+      "Bash(echo:*)",
+      "Bash(grep:*)",
+      "Bash(iconv:*)",
+      "WebFetch(domain:www.mckinsey.com)",
+      "WebFetch(domain:www.nature.com)",
+      "WebFetch(domain:www.grandviewresearch.com)",
+      "WebFetch(domain:www.unlearn.ai)",
+      "WebFetch(domain:www.pharmaceutical-technology.com)",
+      "WebFetch(domain:www.macrotrends.net)",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebFetch(domain:www.wisesheets.io)",
+      "WebFetch(domain:deep6.ai)",
+      "WebFetch(domain:www.saama.com)",
+      "WebFetch(domain:www.cbinsights.com)",
+      "WebFetch(domain:www.medidata.com)",
+      "WebFetch(domain:vial.com)",
+      "WebFetch(domain:www.iqvia.com)",
+      "WebFetch(domain:www.fiercebiotech.com)",
+      "WebFetch(domain:www.tempus.com)",
+      "WebFetch(domain:insilico.com)",
+      "WebFetch(domain:www.wuxiapptec.com)",
+      "WebFetch(domain:www.tigermedgrp.com)",
+      "WebFetch(domain:www.biopharmatrend.com)",
+      "WebFetch(domain:www.recursion.com)",
+      "WebFetch(domain:flywheel.io)",
+      "WebFetch(domain:www.antidote.me)",
+      "WebFetch(domain:www.veeva.com)",
+      "WebFetch(domain:www.intelligencia.ai)",
+      "WebFetch(domain:phesi.com)",
+      "WebFetch(domain:www.trialspark.com)",
+      "WebFetch(domain:www.medable.com)",
+      "WebFetch(domain:formation.bio)",
+      "WebFetch(domain:www.paradigm.com)",
+      "WebFetch(domain:www.concertohealthai.com)",
+      "WebFetch(domain:www.huma.com)",
+      "WebFetch(domain:www.fda.gov)",
+      "WebFetch(domain:www.drugdiscoverytrends.com)",
+      "WebFetch(domain:www.certara.com)",
+      "WebFetch(domain:flatironhealth.com)",
+      "WebFetch(domain:flatiron.com)",
+      "WebFetch(domain:www.dtra.org)",
+      "WebFetch(domain:www.bcg.com)",
+      "WebFetch(domain:www.benchling.com)",
+      "WebFetch(domain:www.linkedin.com)",
+      "WebFetch(domain:www.sophiagenetics.com)",
+      "WebFetch(domain:www.deep6.ai)",
+      "WebFetch(domain:www.evaluate.com)",
+      "WebFetch(domain:finance.yahoo.com)",
+      "WebFetch(domain:www.google.com)",
+      "WebFetch(domain:www.36kr.com)",
+      "WebFetch(domain:www.tianyancha.com)",
+      "WebFetch(domain:www.baidu.com)",
+      "WebFetch(domain:aiqicha.baidu.com)",
+      "WebFetch(domain:www.qcc.com)",
+      "WebFetch(domain:www.dipharma.ai)",
+      "WebFetch(domain:www.donews.com)",
+      "WebFetch(domain:www.dipharma.cn)",
+      "WebFetch(domain:dipharma.ai)",
+      "WebFetch(domain:36kr.com)",
+      "WebFetch(domain:www.itjuzi.com)",
+      "WebFetch(domain:www.bing.com)",
+      "WebFetch(domain:news.sina.com.cn)",
+      "WebFetch(domain:so.toutiao.com)",
+      "WebFetch(domain:dip-ai.com)",
+      "WebFetch(domain:www.pedaily.cn)",
+      "WebFetch(domain:www.chinaventure.com.cn)",
+      "WebFetch(domain:www.crunchbase.com)",
+      "WebFetch(domain:www.leju.com)",
+      "WebFetch(domain:finance.sina.com.cn)",
+      "WebFetch(domain:search.sina.com.cn)",
+      "WebFetch(domain:m.donews.com)",
+      "WebFetch(domain:www.163.com)",
+      "WebFetch(domain:m.163.com)",
+      "WebFetch(domain:www.cls.cn)",
+      "WebFetch(domain:www.vcbeat.net)",
+      "WebFetch(domain:vcbeat.top)",
+      "WebFetch(domain:www.vbdata.cn)",
+      "WebFetch(domain:www.liecaijing.com)",
+      "WebFetch(domain:liecaijing.com)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/Theon/Documents/CladueProject/Medicine/competition/.claude/hooks/scripts/load_knowledge_vault.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/Theon/Documents/CladueProject/Medicine/competition/.claude/hooks/scripts/validate_output.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "检查当前任务是否完成。如果是管线评估任务，检查是否完成了当前 STATE 的所有步骤。如果任务未完成，返回 {\"ok\": false, \"reason\": \"说明未完成的内容和下一步操作\"}。如果已完成，返回 {\"ok\": true}。",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "ccline",
+    "padding": 0
+  },
+  "MAX_THINKING_TOKENS": "10000",
+  "maxContextTokens": 200000,
+  "verbose": false
+}

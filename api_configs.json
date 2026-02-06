@@ -1,17 +1,17 @@
 {
   "configs": [
     {
-      "name": "代理1",
+      "name": "qianqian",
       "url": "https://api.lvis.lol",
       "key": "sk-VpOGjiBH5FgPheAuFmIT0dB5DxT4hq8unejzETxdYyoLziJR"
     },
     {
-      "name": "代理2",
+      "name": "liubo",
       "url": "https://api.lvis.lol",
       "key": "sk-Pw7UlptMR6rUkSL1QcggG3jOczVTEG2h0GWqYXt2B0zOxA7y"
     },
     {
-      "name": "代理3",
+      "name": "xinren",
       "url": "https://api.lvis.lol",
       "key": "sk-IfnzOGi3hQrGRDvHSaijWLk1z7myrCF7mznAzqjrZ4AwdEGG"
     },
@@ -19,6 +19,11 @@
       "name": "代理4",
       "url": "https://api.lvis.lol",
       "key": "sk-UQetHkUyUN5s9kUoMOqnjWqEFEvp6ubVkUJk1k3fsU8ecBEE"
+    },
+    {
+      "name": "个人",
+      "url": "https://api.lvis.lol",
+      "key": "sk-WOD22e2eD1TRdw6WBkLYndoWyXVCS3ekklPlNB5kOc4aDUup"
     },
     {
       "name": "备选1",

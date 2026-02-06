@@ -117,6 +117,48 @@ evolution/
 - Playwright（浏览器自动化，通过 MCP 可用）
 - n8n（工作流自动化平台，Docker 部署）
 
+# 外部平台 API
+
+## 飞书开放平台
+
+用于读取飞书文档、妙记转录等内容。
+
+```yaml
+app_id: cli_a9b8f7f2bdf81bc4
+app_secret: hy38Hz9RGgTmJpNIEqdSde1mxXxz2aY7
+```
+
+**获取 Token**：
+```bash
+curl -X POST 'https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal' \
+  -H 'Content-Type: application/json' \
+  -d '{"app_id":"cli_a9b8f7f2bdf81bc4","app_secret":"hy38Hz9RGgTmJpNIEqdSde1mxXxz2aY7"}'
+```
+
+**读取文档**（从 URL 提取 doc_id）：
+```bash
+curl -X GET 'https://open.feishu.cn/open-apis/docx/v1/documents/{doc_id}/raw_content' \
+  -H 'Authorization: Bearer {token}'
+```
+
+**获取文档块结构**（含链接）：
+```bash
+curl -X GET 'https://open.feishu.cn/open-apis/docx/v1/documents/{doc_id}/blocks' \
+  -H 'Authorization: Bearer {token}'
+```
+
+**支持的链接**：
+- `my.feishu.cn/docx/{id}` → 文档、智能纪要、文字记录
+- `*.feishu.cn/minutes/{id}` → 妙记（需额外权限 minutes:minutes:readonly）
+
+## 钉钉开放平台
+
+```yaml
+# TODO: 待配置
+app_key:
+app_secret:
+```
+
 # 交流偏好
 
 - 使用中文交流
