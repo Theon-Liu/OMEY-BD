@@ -1,0 +1,67 @@
+# 外部平台 API 凭证
+
+## 飞书开放平台
+
+用于读取飞书文档、妙记转录等内容。
+
+```yaml
+app_id: cli_a9b8f7f2bdf81bc4
+app_secret: hy38Hz9RGgTmJpNIEqdSde1mxXxz2aY7
+```
+
+**获取 Token**：
+```bash
+curl -X POST 'https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal' \
+  -H 'Content-Type: application/json' \
+  -d '{"app_id":"cli_a9b8f7f2bdf81bc4","app_secret":"hy38Hz9RGgTmJpNIEqdSde1mxXxz2aY7"}'
+```
+
+**读取文档**（从 URL 提取 doc_id）：
+```bash
+curl -X GET 'https://open.feishu.cn/open-apis/docx/v1/documents/{doc_id}/raw_content' \
+  -H 'Authorization: Bearer {token}'
+```
+
+**获取文档块结构**（含链接）：
+```bash
+curl -X GET 'https://open.feishu.cn/open-apis/docx/v1/documents/{doc_id}/blocks' \
+  -H 'Authorization: Bearer {token}'
+```
+
+**支持的链接**：
+- `my.feishu.cn/docx/{id}` → 文档、智能纪要、文字记录
+- `*.feishu.cn/minutes/{id}` → 妙记（需额外权限 minutes:minutes:readonly）
+
+## 钉钉开放平台
+
+用于读取钉钉文档、闪记转录等内容。
+
+```yaml
+corp_id: dingcfaab78c68151252f2c783f7214b6d69
+app_key (Client ID): dinglrcpzlowhyafk9sr
+app_secret (Client Secret): DULTMfrYUllffRabHUCwQUMabrn82BGsn1aUufW_FVGD1nkXl9df609L2KpqfSjq
+app_id: 4af52e77-09d4-441a-85a9-73a2a055ff05
+agent_id: 4251673339
+组织: 宁波智颍科技有限公司
+```
+
+**获取 Token**：
+```python
+import requests
+resp = requests.post('https://api.dingtalk.com/v1.0/oauth2/accessToken',
+    json={'appKey': 'dinglrcpzlowhyafk9sr',
+          'appSecret': 'DULTMfrYUllffRabHUCwQUMabrn82BGsn1aUufW_FVGD1nkXl9df609L2KpqfSjq'})
+token = resp.json()['accessToken']  # 有效期 7200 秒
+```
+
+**读取文档**（需开通 Document.Workspace.Read 等权限）：
+```python
+headers = {'x-acs-dingtalk-access-token': token}
+requests.get('https://api.dingtalk.com/v1.0/doc/workspaces',
+    headers=headers, params={'operatorId': userId})
+```
+
+**待开通权限**：需在开发者后台 → 应用 → 权限管理中搜索"知识库"/"文档"确认实际 scope 名称
+
+> 搜索类 API（Brave、Tavily、SerpAPI）见 `rules/api-search.md`
+> 工具类 API（Firecrawl、Server酱）见 `rules/api-tools.md`

@@ -74,90 +74,68 @@ evolution/
 - 多步骤任务必须使用TodoWrite跟踪进度，让用户看到执行过程
 - 重要操作（删除文件、修改系统配置、重建容器等）前先说明计划和影响
 
-## 脚本管理规则
+## 信息准确性规则
 
-当需要创建 Python 脚本处理文件或数据时：
-1. **优先使用现有脚本**：检查下方"可用脚本库"是否已有合适的脚本
-2. **创建到脚本目录**：新脚本必须保存到 `~/.claude/scripts/` 对应子目录
-   - Excel 相关 → `~/.claude/scripts/excel/`
-   - PDF 相关 → `~/.claude/scripts/pdf/`
-   - 数据转换 → `~/.claude/scripts/data/`
-   - 格式转换 → `~/.claude/scripts/convert/`
-   - 其他工具 → `~/.claude/scripts/utils/`
-3. **更新 CLAUDE.md**：创建新脚本后，必须更新本文件的"可用脚本库"章节
-4. **不要创建临时脚本**：禁止在项目目录或临时目录创建一次性脚本
+- **禁止编造 API 名称、权限 scope、配置项**：涉及第三方平台（钉钉、飞书、GitHub 等）的 API 接口名、权限名、scope ID、参数名等，必须从官方文档或实际调用结果中获取，禁止凭印象或推测编写
+- **查不到就明说**：如果无法通过搜索/抓取获得准确信息，直接告知用户"我无法确认，需要你从官方后台/文档中核实"，不要用看似合理的名称填充
+- **引用来源**：写入 CLAUDE.md 或其他配置文件的技术信息（API 地址、权限名、参数格式等），必须标注信息来源（官方文档 URL、用户提供、实际调用验证）
+- **未验证信息标记**：如果信息尚未经过验证，必须用 `[待验证]` 标记，不得以确定语气写入
 
-# 环境信息
+## 搜索策略规则
 
-## 系统环境
-- 操作系统：Windows
-- 工作目录：C:\Users\Theon
-- 代理：v2ray SOCKS5 (127.0.0.1:10808)
+- **3 次失败即切换**：同一个搜索工具连续失败 3 次，必须立即切换到其他工具（Playwright 浏览器、不同搜索引擎、直接 WebFetch 目标网站），禁止无效重试
+- **中文内容优先用百度**：WebSearch 对中文互联网覆盖差，搜索中文公司、中文新闻、中文行业信息时，优先用 Playwright 操作百度搜索，或用 SerpAPI 百度接口（如已配置）
+- **并行搜索**：多个独立搜索必须并行发起，禁止串行等待
+- **已有工具优先**：发起搜索前先检查环境中是否已有可用工具（如 Playwright MCP），不要忽略已配置的能力
+- **付费 API 错误必须上报**：Brave Search、Tavily 等搜索 API 均为付费服务。调用返回 401/403/429 或余额不足相关错误时，必须立即明确告知用户（包含具体错误码和信息），不得静默忽略或自行跳过。可能是额度用完，用户需要知道以便充值
+- **付费 API 调用必须输出记录**：每次调用付费第三方 API 时，必须在对话中输出格式化记录：`[API调用] 工具名 | 查询: xxx | 状态: 200 OK | 结果: N 条`。适用于 Brave Search、Tavily、Firecrawl、SerpAPI、DeepL 等所有付费 API，不适用于 WebSearch、WebFetch 等内置工具
 
-## Python 环境
-- Python 版本：3.13.11
-- 包管理：pip 25.3, conda 25.11.1
-- 主要已安装包：
-  - 数据处理：pandas 2.3.3, numpy 2.4.1, openpyxl 3.1.5
-  - 文档处理：python-docx 1.2.0, pypdf 6.5.0, Markdown 3.10, weasyprint 67.0
-  - Web 相关：requests 2.32.5, lxml 6.0.2
-  - AI/ML：pydantic 2.12.4
-  - 其他工具：python-dotenv 1.1.0, rich 14.2.0, typer 0.20.0
+### 搜索优先级
 
-## Node.js 环境
-- Node.js 版本：v25.2.1
-- npm 版本：11.6.2
-- 全局已安装包：
-  - @anthropic-ai/claude-code@2.1.7
-  - @playwright/mcp@0.0.55 (浏览器自动化 MCP Server)
+**关键词搜索**：
 
-## 开发工具
-- Docker Desktop（容器化部署）
-- v2ray（网络代理）
-- Playwright（浏览器自动化，通过 MCP 可用）
-- n8n（工作流自动化平台，Docker 部署）
+| 优先级 | 工具 | 场景 |
+|--------|------|------|
+| 1 | WebSearch | 通用搜索，首选 |
+| 2 | SerpAPI | 中文搜索、site 限定（微信/小红书/知乎），必须直连不走代理 |
+| 3 | Brave Search | 英文搜索效果好 |
+| 4 | Tavily | WebSearch 不可用时的备选 |
 
-# 外部平台 API
+**页面内容获取**：
 
-## 飞书开放平台
+先判断 URL 所属平台，再决定工具链路：
 
-用于读取飞书文档、妙记转录等内容。
-
-```yaml
-app_id: cli_a9b8f7f2bdf81bc4
-app_secret: hy38Hz9RGgTmJpNIEqdSde1mxXxz2aY7
+```
+URL 属于已配置 API 的平台？（飞书 feishu.cn / 钉钉 dingtalk.com）
+  ├─ 是 → 直接用平台 API（免费、稳定、结构化数据）
+  └─ 否 → 通用抓取链路：
+           ① WebFetch（普通页面）
+           ② Jina Reader（WebFetch 拿到空壳/SPA，URL 前加 r.jina.ai/，免费）
+           ③ Firecrawl（Jina Reader 失败，或需批量爬取多页面）
 ```
 
-**获取 Token**：
-```bash
-curl -X POST 'https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal' \
-  -H 'Content-Type: application/json' \
-  -d '{"app_id":"cli_a9b8f7f2bdf81bc4","app_secret":"hy38Hz9RGgTmJpNIEqdSde1mxXxz2aY7"}'
-```
+**已配置平台 API**：
 
-**读取文档**（从 URL 提取 doc_id）：
-```bash
-curl -X GET 'https://open.feishu.cn/open-apis/docx/v1/documents/{doc_id}/raw_content' \
-  -H 'Authorization: Bearer {token}'
-```
+| 平台 | URL 特征 | API |
+|------|----------|-----|
+| 飞书 | `*.feishu.cn` | 飞书开放平台（token 已配置） |
+| 钉钉 | `*.dingtalk.com` | 钉钉开放平台（token 已配置，权限待开通） |
+| GitHub | `github.com` | gh CLI（需安装：`winget install GitHub.cli`，需登录：`gh auth login`） |
 
-**获取文档块结构**（含链接）：
-```bash
-curl -X GET 'https://open.feishu.cn/open-apis/docx/v1/documents/{doc_id}/blocks' \
-  -H 'Authorization: Bearer {token}'
-```
+**GitHub 操作**：优先使用 `gh` CLI（`gh search repos`、`gh repo view`、`gh issue list`、`gh pr list`）。报错 command not found → 提醒安装：`winget install GitHub.cli && gh auth login`
 
-**支持的链接**：
-- `my.feishu.cn/docx/{id}` → 文档、智能纪要、文字记录
-- `*.feishu.cn/minutes/{id}` → 妙记（需额外权限 minutes:minutes:readonly）
+### 降级判定规则
 
-## 钉钉开放平台
+**关键词搜索**：
+- 返回 0 结果 → 计为失败，累计 3 次切换下一工具
+- 搜索中文内容 → 跳过 WebSearch，直接用 SerpAPI
+- API 报错（401/403/429）→ 立即切换，不等 3 次
 
-```yaml
-# TODO: 待配置
-app_key:
-app_secret:
-```
+**页面抓取**：
+- WebFetch 返回空壳 HTML / 登录页 / 无实际内容 → 直接升级 Jina Reader
+- 已知 SPA 域名（如 `open.dingtalk.com`）→ 跳过 WebFetch
+- Jina Reader 也失败 → 升级 Firecrawl
+- 需要登录且有平台 API → 跳过所有抓取工具，直接用 API
 
 # 交流偏好
 
@@ -165,48 +143,3 @@ app_secret:
 - 提供详细的技术解释和原理说明
 - 遇到问题时分析根本原因，不只是提供解决方案
 - 承认知识局限，不确定时明确说明，不猜测
-
-# 当前项目
-
-- n8n工作流自动化平台
-- 自定义节点开发（NewAPI节点用于调用AI模型）
-- Docker容器化部署
-- 需要通过代理访问外部API服务
-
-# 可用脚本库
-
-处理文件时优先使用以下脚本，不要重新编写临时脚本。
-
-## Excel 处理
-| 脚本 | 用法 | 说明 |
-|------|------|------|
-| read_excel.py | `python ~/.claude/scripts/excel/read_excel.py file.xlsx [sheet]` | 读取 Excel |
-| write_excel.py | `python ~/.claude/scripts/excel/write_excel.py out.xlsx data.json` | 写入 Excel |
-| merge_excel.py | `python ~/.claude/scripts/excel/merge_excel.py out.xlsx f1.xlsx f2.xlsx` | 合并 Excel |
-
-## PDF 处理
-| 脚本 | 用法 | 说明 |
-|------|------|------|
-| read_pdf.py | `python ~/.claude/scripts/pdf/read_pdf.py file.pdf [pages]` | 读取 PDF |
-| merge_pdf.py | `python ~/.claude/scripts/pdf/merge_pdf.py out.pdf f1.pdf f2.pdf` | 合并 PDF |
-
-## 数据转换
-| 脚本 | 用法 | 说明 |
-|------|------|------|
-| json_to_csv.py | `python ~/.claude/scripts/data/json_to_csv.py input.json` | JSON 转 CSV |
-| csv_to_json.py | `python ~/.claude/scripts/data/csv_to_json.py input.csv` | CSV 转 JSON |
-| excel_to_json.py | `python ~/.claude/scripts/data/excel_to_json.py input.xlsx` | Excel 转 JSON |
-
-## 工具脚本
-| 脚本 | 用法 | 说明 |
-|------|------|------|
-| download.py | `python ~/.claude/scripts/utils/download.py url [output] [--proxy]` | 下载文件 |
-| encode.py | `python ~/.claude/scripts/utils/encode.py input [output] [from] [to]` | 编码转换 |
-| read_docx.py | `python ~/.claude/scripts/utils/read_docx.py file.docx` | 读取 Word |
-| batch_rename.py | `python ~/.claude/scripts/utils/batch_rename.py dir pattern repl [--run]` | 批量重命名 |
-
-## 格式转换
-| 脚本 | 用法 | 说明 |
-|------|------|------|
-| md_to_pdf.py | `python ~/.claude/scripts/convert/md_to_pdf.py input.md [output.pdf]` | Markdown 转 PDF |
-| md_to_html.py | `python ~/.claude/scripts/convert/md_to_html.py input.md [output.html]` | Markdown 转 HTML |

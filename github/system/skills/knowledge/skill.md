@@ -39,9 +39,18 @@ description: 当用户说"记录这个知识"、"这是个行业经验"、"添�
 
 用户说："关于 XX 的知识"、"我之前记录过..."
 
-1. 搜索知识库中的相关条目
-2. 展示匹配结果
-3. 可展开详情
+1. 先用语义搜索查找相关条目：
+   ```bash
+   python ~/.claude/scripts/knowledge/knowledge_db.py search "用户的查询"
+   ```
+2. 如果语义搜索无结果或索引不存在，回退到 Grep 关键词搜索
+3. 展示匹配结果
+4. 可展开详情
+
+**注意**：新增知识后需重建索引才能被语义搜索到：
+```bash
+python ~/.claude/scripts/knowledge/knowledge_db.py index
+```
 
 ## 知识条目格式
 

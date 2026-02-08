@@ -15,6 +15,15 @@
       "Bash(powershell -Command:*)",
       "WebSearch",
       "WebFetch(domain:github.com)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(rm -fr:*)"
+    ],
+    "ask": [
+      "Bash(git push --force:*)",
+      "Read(.env)",
+      "Read(~/.ssh/**)"
     ]
   },
   "statusLine": {
