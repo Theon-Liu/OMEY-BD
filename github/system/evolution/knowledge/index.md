@@ -21,6 +21,8 @@ last_updated: 2026-02-07
 | 医药/AI+CRO | medicine/ai-cro.md | 1 | AI Agent 在 CRO 各环节的真实作用评估 |
 | 医药/公司分析 | medicine/dip-analysis.md | 1 | 深度智耀（DIP）公司尽调与风险分析 |
 | 技术/API逆向 | tech/dingtalk-internal-api.md | 1 | 钉钉文档内部 API 逆向方案（绕过 orgAuthLevelNotEnough） |
+| AI职业/算法定位 | ai-career/algorithm-positioning.md | 1 | 算法工程师在 AI 时代的职业定位（来自 fangwang） |
+| AI职业/工业制造 | ai-career/industrial-manufacturing.md | 1 | 工业制造 AI 落地方向（大小模型结合） |
 
 <!--
 示例：

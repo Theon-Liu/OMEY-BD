@@ -47,11 +47,6 @@ description: 当用户说"记录这个知识"、"这是个行业经验"、"添�
 3. 展示匹配结果
 4. 可展开详情
 
-**注意**：新增知识后需重建索引才能被语义搜索到：
-```bash
-python ~/.claude/scripts/knowledge/knowledge_db.py index
-```
-
 ## 知识条目格式
 
 ```markdown
@@ -109,7 +104,11 @@ knowledge/
 3. 检查是否已有相关条目（避免重复）
 4. 写入领域文件
 5. 更新 index.md
-6. 确认输出
+6. **自动更新向量索引**：
+   ```bash
+   python ~/.claude/scripts/knowledge/knowledge_db.py index
+   ```
+7. 确认输出
 
 ### 输出示例
 

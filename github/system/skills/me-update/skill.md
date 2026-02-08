@@ -78,7 +78,13 @@ description: 当用户说"更新我的信息"、"记住这个关于我的"、"�
 | 项目状态变化 | `me/projects.md` |
 | 其他人的信息 | `people/[name].md` |
 | 人际关系 | `relationships.md` |
+| **行业知识/专业经验/领域洞察** | **`knowledge/` → 按 knowledge skill 格式写入** |
 | 新维度 | 根据实际情况创建新文件 |
+
+**知识路由说明**：当用户说"记住这个"但内容是行业知识、专业经验而非个人信息时，路由到 `knowledge/` 目录，按 knowledge skill 的条目格式写入，写入后自动更新向量索引：
+```bash
+python ~/.claude/scripts/knowledge/knowledge_db.py index
+```
 
 ## 时间线记录判断
 

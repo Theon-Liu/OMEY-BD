@@ -1,6 +1,6 @@
 {
   "env": {
-    "ANTHROPIC_AUTH_TOKEN": "sk-Pw7UlptMR6rUkSL1QcggG3jOczVTEG2h0GWqYXt2B0zOxA7y",
+    "ANTHROPIC_AUTH_TOKEN": "sk-WOD22e2eD1TRdw6WBkLYndoWyXVCS3ekklPlNB5kOc4aDUup",
     "ANTHROPIC_BASE_URL": "https://api.lvis.lol",
     "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
     "DISABLE_TELEMETRY": "1"
@@ -18,7 +18,16 @@
       "Bash(gh search:*)",
       "WebFetch(domain:newapi.lvis.lol)",
       "Bash(npx @anthropic-ai/claude-code@latest mcp__playwright__browser_navigate \"{\"\"url\"\": \"\"http://newapi.lvis.lol/\"\"}\")",
-      "WebFetch(domain:www.deerapi.com)"
+      "WebFetch(domain:www.deerapi.com)",
+      "Bash(dir:*)",
+      "Bash(pip install:*)",
+      "WebFetch(domain:sct.ftqq.com)",
+      "WebFetch(domain:shanji.dingtalk.com)",
+      "Bash(node -e \"\nconst { chromium } = require\\(''playwright''\\);\n\\(async \\(\\) => {\n    const browser = await chromium.launch\\({ headless: true }\\);\n    const page = await browser.newPage\\(\\);\n    await page.goto\\(''https://shanji.dingtalk.com/app/transcribes/76327569643230343433303030335f333736363535333830315f32'', { timeout: 30000, waitUntil: ''networkidle'' }\\);\n    await page.waitForTimeout\\(5000\\);\n    const title = await page.title\\(\\);\n    console.log\\(''页面标题:'', title\\);\n    const text = await page.innerText\\(''body''\\);\n    console.log\\(''页面内容 \\(前3000字符\\):''\\);\n    console.log\\(text.substring\\(0, 3000\\)\\);\n    await browser.close\\(\\);\n}\\)\\(\\);\n\")",
+      "Bash(where:*)",
+      "Bash(node -e \"\nconst playwright = require\\(''C:/Users/24234/AppData/Roaming/npm/node_modules/playwright''\\);\nconst { chromium } = playwright;\n\\(async \\(\\) => {\n    const browser = await chromium.launch\\({ headless: true }\\);\n    const page = await browser.newPage\\(\\);\n    await page.goto\\(''https://shanji.dingtalk.com/app/transcribes/76327569643230343433303030335f333736363535333830315f32'', { timeout: 30000, waitUntil: ''networkidle'' }\\);\n    await page.waitForTimeout\\(5000\\);\n    const title = await page.title\\(\\);\n    console.log\\(''页面标题:'', title\\);\n    const text = await page.innerText\\(''body''\\);\n    console.log\\(''--- 页面内容 \\(前3000字符\\) ---''\\);\n    console.log\\(text.substring\\(0, 3000\\)\\);\n    await browser.close\\(\\);\n}\\)\\(\\);\n\")",
+      "WebFetch(domain:alidocs.dingtalk.com)",
+      "WebFetch(domain:open.dingtalk.com)"
     ]
   },
   "statusLine": {

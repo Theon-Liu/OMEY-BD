@@ -11,54 +11,14 @@
 
 ## API 凭证
 
-### 飞书开放平台
-
-```yaml
-app_id: cli_a9b8f7f2bdf81bc4
-app_secret: hy38Hz9RGgTmJpNIEqdSde1mxXxz2aY7
-```
-
-**获取 Token**：
-```bash
-curl -X POST 'https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal' \
-  -H 'Content-Type: application/json' \
-  -d '{"app_id":"cli_a9b8f7f2bdf81bc4","app_secret":"hy38Hz9RGgTmJpNIEqdSde1mxXxz2aY7"}'
-```
-
-**读取文档**：
-```bash
-curl -X GET 'https://open.feishu.cn/open-apis/docx/v1/documents/{doc_id}/raw_content' \
-  -H 'Authorization: Bearer {token}'
-```
+凭证统一存放在全局 `~/.claude/rules/api-credentials.md`，本项目不重复维护。
 
 **支持的链接类型**：
-| 类型 | URL 格式 | 状态 |
-|------|----------|------|
-| 文档 | `my.feishu.cn/docx/{id}` | ✅ 可用 |
-| 智能纪要 | `my.feishu.cn/docx/{id}` | ✅ 可用 |
-| 文字记录 | `my.feishu.cn/docx/{id}` | ✅ 可用 |
-| 妙记 | `*.feishu.cn/minutes/{id}` | ❌ 需额外权限 |
-
-### 钉钉开放平台
-
-```yaml
-app_id: 4af52e77-09d4-441a-85a9-73a2a055ff05
-client_id: dinglrcpzlowhyafk9sr
-client_secret: DULTMfrYUllffRabHUCwQUMabrn82BGsn1aUufW_FVGD1nkXl9df609L2KpqfSjq
-agent_id: 4251673339
-```
-
-**获取 Token**：
-```bash
-curl -X POST 'https://api.dingtalk.com/v1.0/oauth2/accessToken' \
-  -H 'Content-Type: application/json' \
-  -d '{"appKey":"dinglrcpzlowhyafk9sr","appSecret":"DULTMfrYUllffRabHUCwQUMabrn82BGsn1aUufW_FVGD1nkXl9df609L2KpqfSjq"}'
-```
-
-**支持的链接类型**：
-| 类型 | URL 格式 | 状态 |
-|------|----------|------|
-| 闪记 | `shanji.dingtalk.com/app/transcribes/{id}` | ⏳ 待开通权限 |
+| 平台 | 类型 | URL 格式 | 状态 |
+|------|------|----------|------|
+| 飞书 | 文档/智能纪要/文字记录 | `my.feishu.cn/docx/{id}` | ✅ 可用 |
+| 飞书 | 妙记 | `*.feishu.cn/minutes/{id}` | ❌ 需额外权限 |
+| 钉钉 | 闪记 | `shanji.dingtalk.com/app/transcribes/{id}` | ⏳ 待开通权限 |
 
 ## 工作流程
 
@@ -73,8 +33,13 @@ Recording/
 ├── CLAUDE.md       # 项目配置（API、规则）
 ├── README.md       # 项目说明
 ├── recordings.md   # 录音索引 + 摘要（快速浏览）
-└── archives/       # 详细档案（深入了解）
-    └── YYYY-MM-DD_slug.md
+├── archives/       # 详细档案（深入了解）
+│   └── YYYY-MM-DD_slug.md
+└── raw_recording/  # 原始文档备份（从平台下载的原文）
+    └── YYYY-MM-DD_slug/
+        ├── transcript.md  # 转录全文
+        ├── summary.md     # 纪要
+        └── ...            # 其他相关文档
 ```
 
 ## 录音档案格式
@@ -83,6 +48,13 @@ Recording/
 
 - **recordings.md**：索引 + 摘要，用于快速浏览所有录音
 - **archives/xxx.md**：详细档案，包含完整分析、原文摘录、准备材料等
+- **raw_recording/xxx/**：原始文档备份，每条录音一个子目录，存放从平台下载的原文
+
+### raw_recording 规则
+- 目录名与 archives 保持一致：`YYYY-MM-DD_slug/`
+- 文件命名约定：`transcript.md`（转录全文）、`summary.md`（纪要）、其他按内容命名
+- recordings.md 的 `links.raw` 字段指向该目录
+- 一条录音可有多个原始文件（转录、纪要、会议文档等）
 
 ### recordings.md 内容
 - YAML 代码块：结构化元数据（日期、链接、说话人映射、状态）

@@ -17,6 +17,8 @@ tags:
 | binhou    | `people/binhou.md`    | rongsun的合伙人 | 辅助rongsun，以前卖海鲜 |
 | xiaoming  | `people/xiaoming.md`  | 朋友          | 视频号情感博主         |
 
+| fangwang  | `people/fangwang.md`  | 前主管        | 阿里/饿了么算法主管，现创业 |
+
 *新人物需先在 `~/.claude/evolution/people/` 创建档案*
 
 ---
@@ -57,6 +59,48 @@ extracted:
 - [ ] 设置底线：无明确协议则按市场价拿工资
 
 👉 **详细分析**：[[2026-01-30_partner-negotiation]]
+
+---
+
+### 2. 职业规划咨询 - 与前主管 FangWang
+
+```yaml
+id: 2026-02-02_career-advice-fangwang
+date: 2026-02-02
+duration: 47m42s
+status: processed
+links:
+  transcript: D:\CladueProject\Recording\transcript_0202.txt
+  dingtalk_folder: https://alidocs.dingtalk.com/i/nodes/Amq4vjg890QaGqavtQ3zKLQ7J3kdP0wQ
+  raw: raw_recording/2026-02-02_career-advice-fangwang/
+  detail: archives/2026-02-02_career-advice-fangwang.md
+speaker_map:
+  刘博: me
+  fangwang: fangwang
+extracted:
+  knowledge: 3
+  people: 1
+  timeline: 1
+  actions: 5
+```
+
+**背景**：主动约前主管 fangwang 见面，咨询职业规划和创业方向
+
+**关键结论**：
+- 做 n8n 培训对算法是贬值，培训做一年就够了
+- 算法要往 agent 调度/评测方向走
+- 工业制造是 AI 落地好方向（大小模型结合）
+- 保证不贬值是第一优先级
+- 卖 TOKEN 是伪命题，要能规模化
+
+**行动项**：
+- [ ] 考虑工业制造方向
+- [ ] 了解 agent 调度/评测技术
+- [ ] 给培训业务设时间限制
+- [ ] 后续约 fangwang 深聊
+- [ ] 了解 fangwang 介绍的算法岗位机会
+
+👉 **详细分析**：[[2026-02-02_career-advice-fangwang]]
 
 ---
 

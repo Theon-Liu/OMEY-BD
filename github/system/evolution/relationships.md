@@ -33,6 +33,13 @@ last_updated: 2026-01-31
 - **需求**：直播时 AI 实时辅助回答粉丝问题
 - **相关项目**：Media/live-ai-assistant
 
+### [[people/fangwang|FangWang]]
+
+- **关系**：前主管（饿了么时期）
+- **背景**：阿里/饿了么算法主管 → 智谱垂直模型训练 → 创业（AI 定制）
+- **价值**：职业建议、行业资源（工业智造/医疗方向招聘）
+- **互动**：2026-02-02 见面聊职业规划
+
 ## 关系索引
 
 | 人物 | 关系 | 领域 | 相关项目 |
@@ -40,3 +47,4 @@ last_updated: 2026-01-31
 | [[people/xinyewang\|XinYeWang]] | 女朋友 | 医药投资 | Medicine/competition, Crawling/medicine |
 | [[people/rongsun\|RongSun]] | 合伙人 | 电商 AI | ShopingAgent/LiangSanShi |
 | [[people/xiaoming\|XiaoMing]] | 朋友 | 直播/网红 | Media/live-ai-assistant |
+| [[people/fangwang\|FangWang]] | 前主管 | 算法/AI创业 | 职业建议 |

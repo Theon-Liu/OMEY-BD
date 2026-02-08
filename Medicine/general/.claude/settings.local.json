@@ -141,7 +141,14 @@
       "WebFetch(domain:weixin.sogou.com)",
       "WebFetch(domain:www.ifenxi.com)",
       "WebFetch(domain:xueqiu.com)",
-      "WebFetch(domain:baike.baidu.com)"
+      "WebFetch(domain:baike.baidu.com)",
+      "Bash(curl:*)",
+      "WebFetch(domain:news.qq.com)",
+      "WebFetch(domain:view.inews.qq.com)",
+      "WebFetch(domain:www.pharmcube.com)",
+      "WebFetch(domain:m.36kr.com)",
+      "WebFetch(domain:m.cyzone.cn)",
+      "Bash(ls -la \"C:\\\\Users\\\\24234\\\\.claude\\\\evolution\\\\knowledge\"\" 2>/dev/null || echo \"Directory not found \")"
     ]
   },
   "hooks": {
