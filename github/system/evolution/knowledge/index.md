@@ -20,6 +20,7 @@ last_updated: 2026-02-07
 |------|------|--------|------|
 | 医药/AI+CRO | medicine/ai-cro.md | 1 | AI Agent 在 CRO 各环节的真实作用评估 |
 | 医药/公司分析 | medicine/dip-analysis.md | 1 | 深度智耀（DIP）公司尽调与风险分析 |
+| 技术/API逆向 | tech/dingtalk-internal-api.md | 1 | 钉钉文档内部 API 逆向方案（绕过 orgAuthLevelNotEnough） |
 
 <!--
 示例：

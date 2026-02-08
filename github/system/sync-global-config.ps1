@@ -63,11 +63,19 @@ if (-not (Test-Path $SourceDir)) {
     exit 1
 }
 
+# Items that only exist in target (repo-specific), never delete
+$ProtectItems = @(
+    ".git"
+    ".gitignore"
+    "sync-global-config.ps1"
+)
+
 # Stats
 $syncedFiles = 0
 $syncedDirs = 0
 $skippedFiles = 0
 $skippedDirs = 0
+$cleanedItems = 0
 $errors = @()
 
 # Get all items in source directory
@@ -137,6 +145,39 @@ foreach ($dir in $dirs) {
     }
 }
 
+Write-Host ""
+
+# Clean up stale items in target that no longer exist in source
+Write-Host "--- Cleaning stale items ---"
+$targetItems = Get-ChildItem $TargetDir
+foreach ($item in $targetItems) {
+    $itemName = $item.Name
+
+    # Skip protected items (repo-specific files)
+    if ($ProtectItems -contains $itemName) { continue }
+
+    # Skip excluded items (not managed by sync)
+    if ($item.PSIsContainer -and $ExcludeDirs -contains $itemName) { continue }
+    if (-not $item.PSIsContainer -and $ExcludeFiles -contains $itemName) { continue }
+
+    # Check if source still has this item
+    $srcPath = Join-Path $SourceDir $itemName
+    if (-not (Test-Path $srcPath)) {
+        if ($DryRun) {
+            Write-Host "  [Will delete] $itemName"
+        } else {
+            try {
+                Remove-Item $item.FullName -Recurse -Force
+                Write-Host "  [Deleted] $itemName"
+                $cleanedItems++
+            } catch {
+                Write-Host "  [FAILED] delete $itemName - $_"
+                $errors += $itemName
+            }
+        }
+    }
+}
+
 # Summary
 Write-Host ""
 Write-Host "========================================"
@@ -146,6 +187,7 @@ if ($DryRun) {
     Write-Host "  Sync complete!"
     Write-Host "  Files: $syncedFiles synced, $skippedFiles excluded"
     Write-Host "  Directories: $syncedDirs synced, $skippedDirs excluded"
+    Write-Host "  Cleaned: $cleanedItems stale items"
     if ($errors.Count -gt 0) {
         Write-Host "  Failed: $($errors.Count)"
         Write-Host "  Failed items: $($errors -join ', ')"

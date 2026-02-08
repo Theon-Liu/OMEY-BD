@@ -38,6 +38,7 @@ version: 4
 ## 技能与工具
 
 - **核心技能**：推荐算法、营销算法（3年经验，市场价值高）
+- **逆向工程**：能通过 Playwright 抓包、分析网络请求/WebSocket，发现并利用未公开的内部 API（如钉钉 alidocs 内部 API）
 - **开发环境**：Windows + Docker Desktop
 - **技术栈**：Python、Node.js
 - **知识管理**：Obsidian（管理 evolution 目录）
