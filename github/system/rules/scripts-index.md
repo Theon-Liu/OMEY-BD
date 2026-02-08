@@ -43,3 +43,9 @@
 | knowledge_db.py | `python ~/.claude/scripts/knowledge/knowledge_db.py index` | 建立/更新向量索引 |
 | knowledge_db.py | `python ~/.claude/scripts/knowledge/knowledge_db.py search <query>` | 语义搜索知识库 |
 | knowledge_db.py | `python ~/.claude/scripts/knowledge/knowledge_db.py reindex` | 清空并重建索引 |
+
+## 钉钉文档
+| 脚本 | 用法 | 说明 |
+|------|------|------|
+| read_doc.py | `python ~/.claude/scripts/dingtalk/read_doc.py <URL或UUID> [--raw] [--save out.txt]` | 读取钉钉文档内容（内部API+cookie认证） |
+| refresh_cookie.js | `node ~/.claude/scripts/dingtalk/refresh_cookie.js` | 刷新钉钉 alidocs cookie |
