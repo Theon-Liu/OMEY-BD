@@ -1,0 +1,30 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-Pw7UlptMR6rUkSL1QcggG3jOczVTEG2h0GWqYXt2B0zOxA7y",
+    "ANTHROPIC_BASE_URL": "https://api.lvis.lol",
+    "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
+    "DISABLE_TELEMETRY": "1",
+    "HTTPS_PROXY": "http://127.0.0.1:10808",
+    "HTTP_PROXY": "http://127.0.0.1:10808",
+    "NO_PROXY": "localhost,127.0.0.1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(powershell -Command:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(python:*)",
+      "Bash(cmd /c \"chcp 65001 >nul && python -X utf8 -c \"\"import sys; sys.stdout.reconfigure\\(encoding=''utf-8''\\); from docx import Document; doc = Document\\(r''D:\\\\CladueProject\\\\Media\\\\dermina\\\\鸥美达播BD业务流程.docx''\\); [print\\(f''{i}: {p.text}''\\) for i, p in enumerate\\(doc.paragraphs\\) if p.text.strip\\(\\)]\"\"\")"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "ccline",
+    "padding": 0
+  },
+  "MAX_THINKING_TOKENS": "10000",
+  "maxContextTokens": 200000,
+  "verbose": false
+}
