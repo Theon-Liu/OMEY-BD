@@ -109,7 +109,9 @@
       "Bash(copy \"D:\\\\CladueProject\\\\Recording\\\\cookies.json\" \"C:\\\\Users\\\\24234\\\\.claude\\\\scripts\\\\dingtalk\\\\cookies.json\")",
       "Bash(move \"D:\\\\CladueProject\\\\Recording\\\\api_configs.json\" \"D:\\\\CladueProject\\\\Recording\\\\api_switch\\\\api_configs.json\")",
       "Bash(move \"D:\\\\CladueProject\\\\Recording\\\\switch_api.py\" \"D:\\\\CladueProject\\\\Recording\\\\api_switch\\\\switch_api.py\")",
-      "Bash(move \"D:\\\\CladueProject\\\\Recording\\\\切换API.bat\" \"D:\\\\CladueProject\\\\Recording\\\\api_switch\\\\切换API.bat\")"
+      "Bash(move \"D:\\\\CladueProject\\\\Recording\\\\切换API.bat\" \"D:\\\\CladueProject\\\\Recording\\\\api_switch\\\\切换API.bat\")",
+      "Bash(gh api:*)",
+      "Bash(gh repo view:*)"
     ]
   },
   "statusLine": {
