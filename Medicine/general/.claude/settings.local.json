@@ -151,7 +151,8 @@
       "Bash(ls -la \"C:\\\\Users\\\\24234\\\\.claude\\\\evolution\\\\knowledge\"\" 2>/dev/null || echo \"Directory not found \")",
       "Bash(conda env list:*)",
       "Bash(D:programMinicondaenvsgenpython.exe --version)",
-      "Bash(D:programMinicondapython.exe --version)"
+      "Bash(D:programMinicondapython.exe --version)",
+      "Bash(powershell -c \"\\(Get-Item ''D:\\\\CladueProject\\\\Medicine\\\\general\\\\逸达-金赛合作协议.md''\\).Length / 1KB\")"
     ]
   },
   "hooks": {
