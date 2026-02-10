@@ -1,34 +1,61 @@
-"""友望数据平台配置常量"""
+"""友望数据平台配置常量 — 从 config.yaml 加载，缺失时使用默认值"""
+import sys
+import yaml
 from pathlib import Path
 
-# === 路径 ===
-PROJECT_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_DIR / "data"
+# === 路径（frozen-aware）===
+if getattr(sys, "frozen", False):
+    # PyInstaller 打包后：exe 所在目录
+    BASE_DIR = Path(sys.executable).resolve().parent
+else:
+    # 开发环境：项目根目录（youwang/ 的上级）
+    BASE_DIR = Path(__file__).resolve().parent.parent
+
+DATA_DIR = BASE_DIR / "data"
 COOKIE_FILE = DATA_DIR / "yw_cookies.json"
+_CONFIG_FILE = BASE_DIR / "config.yaml"
+
+# === 加载 YAML ===
+_cfg = {}
+if _CONFIG_FILE.exists():
+    with open(_CONFIG_FILE, "r", encoding="utf-8") as f:
+        _cfg = yaml.safe_load(f) or {}
+else:
+    print(f"[config] 未找到 {_CONFIG_FILE}，使用默认值")
+
+_yw = _cfg.get("youwang", {})
+_feishu = _cfg.get("feishu", {})
+_browser = _cfg.get("browser", {})
+_delay = _cfg.get("delay", {})
+_scrape = _cfg.get("scrape", {})
 
 # === 友望平台 ===
 YW_BASE = "https://www.youwant.cn"
-YW_LOGIN_URL = f"{YW_BASE}/home/#/search/blogger"  # 内页，有已登录标志
-YW_RANK_URL = f"{YW_BASE}/home/#/liveSearch/saleRank"  # 内部直播带货榜
-YW_PHONE = "13764558487"
-YW_PASSWORD = "yzj123456"
+YW_LOGIN_URL = f"{YW_BASE}/home/#/search/blogger"
+YW_RANK_URL = f"{YW_BASE}/home/#/liveSearch/saleRank"
+YW_PHONE = _yw.get("phone", "")
+YW_PASSWORD = _yw.get("password", "")
 
 # === 浏览器 ===
-HEADLESS = False
-VIEWPORT = {"width": 1440, "height": 900}
-CDP_PORT = 9222
-LOGIN_TIMEOUT_SEC = 120
-PAGE_LOAD_TIMEOUT_MS = 30000
-ACTION_DELAY_SEC = 2
-DELAY_MIN = 1.5
-DELAY_MAX = 4.0
+HEADLESS = _browser.get("headless", False)
+VIEWPORT = {
+    "width": _browser.get("viewport_width", 1440),
+    "height": _browser.get("viewport_height", 900),
+}
+CDP_PORT = _browser.get("cdp_port", 9222)
+CHROME_PATH = _browser.get("chrome_path", "")
+LOGIN_TIMEOUT_SEC = _browser.get("login_timeout_sec", 120)
+PAGE_LOAD_TIMEOUT_MS = _browser.get("page_load_timeout_ms", 30000)
+ACTION_DELAY_SEC = _delay.get("action", 2)
+DELAY_MIN = _delay.get("min", 1.5)
+DELAY_MAX = _delay.get("max", 4.0)
 
 # === 采集参数 ===
-DEFAULT_PAGES = 5
-BATCH_SIZE = 50
+DEFAULT_PAGES = _scrape.get("pages", 5)
+BATCH_SIZE = _scrape.get("batch_size", 50)
 
 # === 飞书多维表格 ===
-FEISHU_APP_ID = "cli_a903d3c1d0719bc2"
-FEISHU_APP_SECRET = "TnVYLyEhHrPwp6l1uK5YHhwjj5dcYGMS"
-FEISHU_APP_TOKEN = "VgFVbKTQ1aIxsHsZTLNclydAnGg"
-FEISHU_TABLE_ID = "tbly6TXUAJWaNQhN"
+FEISHU_APP_ID = _feishu.get("app_id", "")
+FEISHU_APP_SECRET = _feishu.get("app_secret", "")
+FEISHU_APP_TOKEN = _feishu.get("app_token", "")
+FEISHU_TABLE_ID = _feishu.get("table_id", "")

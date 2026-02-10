@@ -18,6 +18,7 @@ from .config import (
     DATA_DIR,
     DEFAULT_PAGES,
     CDP_PORT,
+    CHROME_PATH,
 )
 from .cookie_manager import load_cookies, ensure_login
 from .navigator import navigate_to_rank
@@ -41,9 +42,51 @@ def parse_args():
     return parser.parse_args()
 
 
+def _find_chrome(p, shutil):
+    """查找 Chrome 可执行文件路径"""
+    from pathlib import Path
+    import os
+
+    # 1. config.yaml 中用户手动指定
+    if CHROME_PATH:
+        cp = Path(CHROME_PATH)
+        if cp.exists():
+            return str(cp)
+        print(f"[warn] config.yaml 指定的 chrome_path 不存在: {CHROME_PATH}")
+
+    # 2. Playwright 自带 chromium（开发环境）
+    try:
+        pw_path = p.chromium.executable_path
+        if pw_path and Path(pw_path).exists():
+            return pw_path
+    except Exception:
+        pass
+
+    # 3. PATH 中查找
+    for name in ("chrome", "chromium", "google-chrome"):
+        found = shutil.which(name)
+        if found:
+            return found
+
+    # 4. Windows 常见安装路径
+    candidates = [
+        Path(os.environ.get("PROGRAMFILES", "")) / "Google/Chrome/Application/chrome.exe",
+        Path(os.environ.get("PROGRAMFILES(X86)", "")) / "Google/Chrome/Application/chrome.exe",
+        Path(os.environ.get("LOCALAPPDATA", "")) / "Google/Chrome/Application/chrome.exe",
+    ]
+    for c in candidates:
+        if c.exists():
+            return str(c)
+
+    raise FileNotFoundError(
+        "找不到 Chrome 浏览器。请在 config.yaml 中设置 browser.chrome_path，"
+        "例如: chrome_path: 'C:/Program Files/Google/Chrome/Application/chrome.exe'"
+    )
+
+
 async def get_browser(p):
     """优先 CDP 连接已有浏览器，连不上则启动独立进程"""
-    import subprocess, time, socket
+    import subprocess, time, socket, shutil
     cdp_url = f"http://127.0.0.1:{CDP_PORT}"
 
     def _port_open():
@@ -51,7 +94,7 @@ async def get_browser(p):
             return s.connect_ex(("127.0.0.1", CDP_PORT)) == 0
 
     if not _port_open():
-        chrome_path = p.chromium.executable_path
+        chrome_path = _find_chrome(p, shutil)
         user_data = str(DATA_DIR / "chrome_profile")
         cmd = [
             chrome_path,
@@ -62,13 +105,13 @@ async def get_browser(p):
             f"--window-size={VIEWPORT['width']},{VIEWPORT['height']}",
         ]
         subprocess.Popen(cmd)
-        print(f"[browser] 启动 chromium (CDP:{CDP_PORT})")
+        print(f"[browser] 启动 Chrome (CDP:{CDP_PORT})")
         for _ in range(30):
             if _port_open():
                 break
             time.sleep(0.5)
         else:
-            raise RuntimeError("chromium 启动超时")
+            raise RuntimeError("Chrome 启动超时")
 
     browser = await p.chromium.connect_over_cdp(cdp_url)
     print(f"[browser] 已连接 (CDP:{CDP_PORT})")

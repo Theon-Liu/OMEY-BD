@@ -1,0 +1,35 @@
+# 友望数据采集配置文件
+# 复制为 config.yaml 后填写实际值
+
+# 友望平台账号
+youwang:
+  phone: ""           # 登录手机号
+  password: ""        # 登录密码
+
+# 飞书多维表格
+feishu:
+  app_id: ""          # 飞书应用 App ID
+  app_secret: ""      # 飞书应用 App Secret
+  app_token: ""       # 多维表格 app_token（从 URL 获取）
+  table_id: ""        # 数据表 table_id
+
+# 采集参数
+scrape:
+  pages: 5            # 采集页数
+  batch_size: 50      # 飞书写入批次大小
+
+# 浏览器
+browser:
+  headless: false
+  cdp_port: 9222      # Chrome 远程调试端口
+  chrome_path: ""     # Chrome 路径（留空自动查找，打包 exe 后建议填写）
+  viewport_width: 1440
+  viewport_height: 900
+  login_timeout_sec: 120
+  page_load_timeout_ms: 30000
+
+# 反风控延迟（秒）
+delay:
+  min: 1.5
+  max: 4.0
+  action: 2           # 操作间隔

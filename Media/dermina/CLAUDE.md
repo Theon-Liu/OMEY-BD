@@ -70,8 +70,16 @@ python -m scraper --pages=5                             # 正式采集
 ### 与 scraper 的差异
 - 登录方式：手机号+密码（可自动填写），非微信扫码
 - 数据来源：直播带货榜（非达人广场）
-- 联系方式：详情页商务合作区域（非 popover）
-- 翻页：URL 参数 `/rank/livesale/{page}/...`
+- 联系方式：详情页 `.inner-intro` 简介原文（非标准格式，存原文后续在飞书提取）
+- 翻页：el-pagination 分页组件
+
+### 关键技术约束
+
+- **DOM 结构**：数据行 `div.list-row` + `div.col-cell`（非 HTML table）
+- **月榜切换**：`.el-button-group button:has-text('月榜')`，检查 `el-button--primary` 确认激活
+- **简介提取**：详情页 `.inner-intro` 元素，含非标准格式联系方式（emoji + 微信号混排）
+- **Windows 编码**：print 含 emoji 文本需 `encode("gbk", errors="replace")` 避免崩溃
+- **飞书字段类型**：全部为文本类型（type=1），采集时间为日期类型（type=5）
 
 ### 代码结构
 
@@ -80,20 +88,34 @@ youwang/
 ├── config.py           # 友望 URL、账号、飞书凭证
 ├── cookie_manager.py   # Cookie 管理 + 手机号密码自动登录
 ├── navigator.py        # 导航到直播带货榜 + 美妆类目筛选
-├── extractor.py        # 榜单列表提取 + 详情页联系方式
-├── feishu_writer.py    # 飞书写入（14字段映射）
+├── extractor.py        # 榜单列表提取 + 详情页简介原文提取
+├── feishu_writer.py    # 飞书写入（15字段映射，含达人简介）
 └── main.py             # 主入口，串联全流程
 ```
 
 ### 飞书多维表格
 - app_token: `VgFVbKTQ1aIxsHsZTLNclydAnGg`
 - table_id: `tbly6TXUAJWaNQhN`
-- 14 字段：达人名称、视频号、排名、直播场次、预估销售额、预估销量、场均销售额、场均观看人次、粉丝数、商务微信号、手机号、采集时间、来源平台、BD状态
+- 15 字段：达人名称、视频号、排名、直播场次、预估销售额、预估销量、场均销售额、场均观看人次、粉丝数、达人简介、采集时间、来源平台、BD状态
 
 ### 运行命令
 
 ```bash
-python -m youwang --skip-feishu --pages=1 --no-contact  # 调试
-python -m youwang --skip-feishu --pages=1 --max-contact=2  # 测试联系方式
-python -m youwang --pages=5                              # 正式采集
+python -m youwang --skip-feishu --pages=1 --no-contact  # 调试（不提取简介、不写飞书）
+python -m youwang --skip-feishu --pages=1               # 测试简介提取
+python -m youwang --pages=5                              # 正式采集（含简介+飞书写入）
 ```
+
+### 已完成
+
+- [x] 登录流程（手机号+密码自动填写）
+- [x] 月榜切换（el-button-group）
+- [x] 列表数据提取（10条/页）
+- [x] 详情页简介原文提取
+- [x] 飞书多维表格写入（15字段）
+- [x] Windows gbk 编码兼容（emoji 安全输出）
+
+### 待完成
+
+- [ ] 多页采集翻页功能验证
+- [ ] 飞书中从简介提取联系方式（后处理）

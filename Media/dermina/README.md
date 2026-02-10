@@ -111,3 +111,55 @@ dermina/
 - 开发调试用 `--no-contact` 或 `--max-contact 3` 减少配额消耗
 - Cookie 是 session cookie，关闭 Chrome 后失效
 - 脚本通过 CDP 连接浏览器，退出后浏览器保持打开
+
+---
+
+## 友望数据采集模块 (youwang/)
+
+独立模块，采集 [友望数据](https://www.youwant.cn) 直播带货榜达人信息，提取详情页简介原文写入飞书。
+
+### 功能
+
+- 通过 CDP 连接用户已有 Chrome
+- 手机号+密码自动登录（Cookie 持久化）
+- 导航到直播带货榜，自动切换月榜
+- 提取榜单达人基本信息（排名、销售额、粉丝数等）
+- 进入详情页提取简介原文（含非标准格式联系方式）
+- 批量写入飞书多维表格（15 字段）
+
+### 运行
+
+```bash
+# 调试（不提取简介、不写飞书）
+python -m youwang --skip-feishu --pages=1 --no-contact
+
+# 测试简介提取（不写飞书）
+python -m youwang --skip-feishu --pages=1
+
+# 正式采集（含简介 + 飞书写入）
+python -m youwang --pages=5
+```
+
+### 项目结构
+
+```
+youwang/
+├── __init__.py          # 包初始化
+├── __main__.py          # 模块入口（python -m youwang）
+├── main.py              # 主流程：登录→导航→采集→写入
+├── config.py            # 配置常量（URL、账号、飞书凭证）
+├── cookie_manager.py    # Cookie 管理 + 手机号密码自动登录
+├── navigator.py         # 导航到直播带货榜 + 月榜切换
+├── extractor.py         # 榜单列表提取 + 详情页简介原文
+└── feishu_writer.py     # 飞书多维表格批量写入
+```
+
+### 命令行参数
+
+| 参数 | 说明 | 默认值 |
+|------|------|--------|
+| `--pages N` | 采集页数 | 5 |
+| `--skip-feishu` | 跳过飞书写入 | 关闭 |
+| `--no-contact` | 跳过详情页简介提取 | 关闭 |
+| `--max-contact N` | 每页最多提取简介数量 | 0（全部） |
+| `--headless` | 无头模式 | 关闭 |
