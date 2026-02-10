@@ -62,3 +62,38 @@ python -m scraper --pages=5                             # 正式采集
 - [ ] 飞书表格已创建对应字段，代码尚未实现提取逻辑
 - [ ] 多页采集翻页功能待验证
 - [ ] 清理 data/ 下的诊断脚本（diag_*.py）
+
+## 友望数据采集模块 (youwang/)
+
+独立模块，采集友望数据平台（youwant.cn）直播带货榜达人信息。
+
+### 与 scraper 的差异
+- 登录方式：手机号+密码（可自动填写），非微信扫码
+- 数据来源：直播带货榜（非达人广场）
+- 联系方式：详情页商务合作区域（非 popover）
+- 翻页：URL 参数 `/rank/livesale/{page}/...`
+
+### 代码结构
+
+```
+youwang/
+├── config.py           # 友望 URL、账号、飞书凭证
+├── cookie_manager.py   # Cookie 管理 + 手机号密码自动登录
+├── navigator.py        # 导航到直播带货榜 + 美妆类目筛选
+├── extractor.py        # 榜单列表提取 + 详情页联系方式
+├── feishu_writer.py    # 飞书写入（14字段映射）
+└── main.py             # 主入口，串联全流程
+```
+
+### 飞书多维表格
+- app_token: `VgFVbKTQ1aIxsHsZTLNclydAnGg`
+- table_id: `tbly6TXUAJWaNQhN`
+- 14 字段：达人名称、视频号、排名、直播场次、预估销售额、预估销量、场均销售额、场均观看人次、粉丝数、商务微信号、手机号、采集时间、来源平台、BD状态
+
+### 运行命令
+
+```bash
+python -m youwang --skip-feishu --pages=1 --no-contact  # 调试
+python -m youwang --skip-feishu --pages=1 --max-contact=2  # 测试联系方式
+python -m youwang --pages=5                              # 正式采集
+```

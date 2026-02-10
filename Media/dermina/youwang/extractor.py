@@ -1,0 +1,214 @@
+"""达人信息提取：榜单列表 + 详情页联系方式 + 翻页
+
+内部直播带货榜 DOM 结构（实测）：
+- 数据行: div.list-row（每行 8 个 div.col-cell）
+- 列顺序: 排名 | 主播信息 | 带货直播(场次) | 观众总数 | 场均观看 | 预估销量 | 预估销售额 | 操作
+- 排名: span.num.rank
+- 主播名: div.custom-user-name-wrapper 内文本
+- 详情按钮: div.curp.orange.option-btns
+- 分页: el-pagination（如果有）
+"""
+import asyncio
+import random
+import re
+from datetime import datetime
+from playwright.async_api import Page
+from .config import DATA_DIR, DELAY_MIN, DELAY_MAX
+
+
+async def _human_delay(multiplier=1.0):
+    await asyncio.sleep(
+        random.uniform(DELAY_MIN, DELAY_MAX) * multiplier)
+
+
+async def extract_talent_list(page: Page) -> list[dict]:
+    """提取当前页榜单中所有达人基本信息"""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    await asyncio.sleep(2)
+
+    rows = page.locator(".list-row")
+    count = await rows.count()
+    print(f"[extract] 找到 {count} 行数据")
+
+    if count == 0:
+        await page.screenshot(
+            path=str(DATA_DIR / "yw_debug_empty.png"),
+            timeout=10000)
+        return []
+
+    talents = []
+    for i in range(count):
+        row = rows.nth(i)
+        info = await _parse_row(row, i)
+        if info:
+            talents.append(info)
+
+    print(f"[extract] 当前页提取 {len(talents)} 条达人信息")
+    return talents
+
+
+async def _parse_row(row, index: int) -> dict | None:
+    """解析 .list-row 中的达人信息
+
+    每行 8 个 .col-cell:
+    [0]排名 [1]主播信息 [2]带货直播 [3]观众总数
+    [4]场均观看 [5]预估销量 [6]预估销售额 [7]操作
+    """
+    try:
+        cells = row.locator(".col-cell")
+        cell_count = await cells.count()
+        if cell_count < 7:
+            return None
+
+        cell_texts = []
+        for j in range(cell_count):
+            t = (await cells.nth(j).inner_text()).strip()
+            cell_texts.append(t)
+
+        # 排名
+        rank = cell_texts[0].strip()
+
+        # 主播名称（cell[1] 可能包含多行：名称、认证信息等）
+        name_lines = [
+            l.strip() for l in cell_texts[1].split("\n")
+            if l.strip()]
+        name = name_lines[0] if name_lines else ""
+        # 第二行可能是认证信息/描述
+        desc = name_lines[1] if len(name_lines) > 1 else ""
+
+        if not name:
+            return None
+
+        return {
+            "rank": rank,
+            "name": name,
+            "desc": desc,
+            "video_id": "",
+            "live_count": cell_texts[2] if len(cell_texts) > 2 else "",
+            "total_viewers": cell_texts[3] if len(cell_texts) > 3 else "",
+            "avg_viewers": cell_texts[4] if len(cell_texts) > 4 else "",
+            "est_sales_volume": cell_texts[5] if len(cell_texts) > 5 else "",
+            "est_sales_amount": cell_texts[6] if len(cell_texts) > 6 else "",
+            "wechat": "",
+            "phone": "",
+            "collect_time": datetime.now().strftime(
+                "%Y-%m-%d %H:%M"),
+            "source": "友望数据",
+            "bd_status": "",
+        }
+    except Exception as e:
+        print(f"[extract] 解析行 {index} 失败: {e}")
+        return None
+
+
+async def get_contact_info(page: Page, row) -> dict:
+    """点击详情按钮进入达人详情页，提取联系方式
+
+    详情按钮是 div.curp.orange.option-btns，点击后在新 tab 打开。
+    """
+    result = {"wechat": "", "phone": ""}
+    detail_page = None
+    try:
+        try:
+            await row.scroll_into_view_if_needed(timeout=5000)
+            await asyncio.sleep(0.5)
+        except Exception:
+            pass
+
+        # 点击"详情"按钮
+        detail_btn = row.locator(".option-btns").first
+        if await detail_btn.count() == 0:
+            detail_btn = row.get_by_text("详情").first
+
+        async with page.context.expect_page(
+                timeout=15000) as new_pg:
+            await detail_btn.click(timeout=10000)
+        detail_page = await new_pg.value
+        await detail_page.wait_for_load_state(
+            "domcontentloaded")
+        await _human_delay(multiplier=2.0)
+
+        result = await _extract_detail_contact(detail_page)
+    except Exception as e:
+        print(f"[extract] 获取联系方式失败: {e}")
+    finally:
+        if detail_page and not detail_page.is_closed():
+            await detail_page.close()
+        await asyncio.sleep(random.uniform(1.0, 2.0))
+    return result
+
+
+async def _extract_detail_contact(detail_page: Page) -> dict:
+    """在详情页提取商务合作微信号和手机号"""
+    result = {"wechat": "", "phone": ""}
+
+    debug_path = DATA_DIR / "yw_debug_detail.png"
+    if not debug_path.exists():
+        try:
+            await detail_page.screenshot(
+                path=str(debug_path), timeout=10000)
+        except Exception:
+            pass
+
+    try:
+        text = await detail_page.inner_text("body")
+    except Exception:
+        return result
+
+    # 提取手机号（11位）
+    phone_m = re.search(r"1[3-9]\d{9}", text)
+    if phone_m:
+        result["phone"] = phone_m.group()
+
+    # 提取微信号
+    wx_patterns = [
+        r"商务合作[：:\s]*([a-zA-Z0-9_-]{4,30})",
+        r"(?:商务微信|微信号?)[：:\s]+([a-zA-Z0-9_-]{4,30})",
+        r"(?:WeChat|wechat|wx)[：:\s]+([a-zA-Z0-9_-]{4,30})",
+    ]
+    for pat in wx_patterns:
+        m = re.search(pat, text)
+        if m:
+            result["wechat"] = m.group(1)
+            break
+
+    if result["wechat"] or result["phone"]:
+        print(f"[extract] 微信={result['wechat']}"
+              f" 手机={result['phone']}")
+    else:
+        print("[extract] 未提取到联系方式")
+    return result
+
+
+async def go_next_page(
+        page: Page, current_page: int) -> bool:
+    """翻到下一页，成功返回 True
+
+    内部页面使用 el-pagination 分页组件。
+    """
+    try:
+        # 策略1：el-pagination 下一页按钮
+        next_btn = page.locator(
+            ".el-pagination .btn-next:not(.disabled)")
+        if await next_btn.count() > 0:
+            await next_btn.click(timeout=5000)
+            await asyncio.sleep(3)
+            print(f"[extract] 已翻到第 {current_page + 2} 页")
+            return True
+
+        # 策略2：点击页码
+        next_num = current_page + 2
+        page_btn = page.locator(
+            f".el-pagination li.number"
+            f":has-text('{next_num}')")
+        if await page_btn.count() > 0:
+            await page_btn.click(timeout=5000)
+            await asyncio.sleep(3)
+            print(f"[extract] 已翻到第 {next_num} 页")
+            return True
+
+        print("[extract] 没有更多页了")
+        return False
+    except Exception as e:
+        print(f"[extract] 翻页失败: {e}")
+        return False
