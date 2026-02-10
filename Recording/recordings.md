@@ -67,6 +67,89 @@ extracted:
 
 ---
 
+## 2025-12
+
+### 1. 个人生活与职业发展经历分享
+
+```yaml
+id: 2025-12-10_personal-career-sharing
+date: 2025-12-10
+duration: ~15m
+status: processed
+links:
+  main: https://my.feishu.cn/docx/WYQCdNj8uoNaVKxcdkPcFbsGnZf
+  transcript: https://my.feishu.cn/docx/LHvqdGT4WoeevmxX5bCcKUiYndc
+  raw: raw_recording/2025-12-10_personal-career-sharing/
+  detail: archives/2025-12-10_personal-career-sharing.md
+speaker_map:
+  说话人 1: rongsun
+  说话人 2: me
+  说话人 3: binhou
+extracted:
+  knowledge: 1
+  people: 2
+  timeline: 1
+  actions: 2
+```
+
+**背景**：三人非正式闲聊，用户更新个人事务（离婚/美签），RongSun 分享完整职业经历（黑客→游戏安全→物联网→新浪→网红广告→小红书种草鼻祖）
+
+**关键结论**：
+- RongSun 职业经历极其丰富：03年黑客特招、08年游戏安全创业、09年物联网创业（破产）、新浪安全架构师、微博最大网红广告经纪公司、小红书种草鼻祖
+- 易小星至今仍是 RongSun 的合伙人
+- RongSun 23年开始研究 AI，认为成功需要"懂 AI + 懂业务 + 商务能力"的综合体
+- 用户离婚只差签字，1-2周后可全职
+
+**行动项**：
+- [ ] 用户全职加入后深入了解 RongSun 的资源网络
+- [ ] 美签申请跟进
+
+👉 **详细分析**：[[2025-12-10_personal-career-sharing]]
+
+---
+
+### 2. AI课程业务与合作方案详谈
+
+```yaml
+id: 2025-12-17_ai-course-business-collab
+date: 2025-12-17
+duration: ~72m
+status: processed
+links:
+  main: https://my.feishu.cn/docx/L8hkdHMjAoW4ozxxE8ccPZs6nib
+  transcript: https://my.feishu.cn/docx/HTGYdU1lMoHYVfxEvwpc5g33nSb
+  raw: raw_recording/2025-12-17_ai-course-business-collab/
+  detail: archives/2025-12-17_ai-course-business-collab.md
+speaker_map:
+  说话人 1: me
+  说话人 2: binhou
+  说话人 3: rongsun
+extracted:
+  knowledge: 2
+  people: 2
+  timeline: 1
+  actions: 4
+```
+
+**背景**：第二次与 rongsun、binhou 线下会面，rongsun 正式介绍公司完整业务体系（AI 课程工厂），讨论合作方式和利益分配
+
+**关键结论**：
+- 公司定位 AI 课程工厂：大课 29,800/人 + 陪跑 + 深度落地 + 订阅服务
+- 三个能力层：AE 开发组（前端交付）、AD Plan 组（内部脚手架）、课程研发组
+- 利益分配：基础薪酬 + 项目提成，前期项目制，后期可转公司制实体
+- 用户看重长期收益，应届 40 多万年薪，纯薪资没吸引力
+- 达成共识：先简单分配形式合作，一两周找位置后再敲定
+
+**行动项**：
+- [x] 熟悉 CC 工具（已完成）
+- [x] 下周一去阿布处了解交付（已完成）
+- [ ] 用一两周找到团队位置 → 发展为 2026-01 试合作
+- [ ] rongsun 发阿布需求和演示案例
+
+👉 **详细分析**：[[2025-12-17_ai-course-business-collab]]
+
+---
+
 ## 2026-02
 
 ### 1. 合伙人谈判

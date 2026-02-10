@@ -123,7 +123,8 @@
       "Bash(\"C:\\\\Program Files\\\\Python314\\\\python.exe\" -m pip show langgraph)",
       "Bash(\"D:\\\\program\\\\Miniconda\\\\envs\\\\gen\\\\Scripts\\\\pip.exe\" install:*)",
       "Bash(\"D:\\\\program\\\\Miniconda\\\\envs\\\\gen\\\\python.exe\" -m pytest competition_langgraph/tests/test_graph.py -v)",
-      "Bash(\"D:\\\\program\\\\Miniconda\\\\envs\\\\gen\\\\python.exe\" -c \"from competition_langgraph.graph import build_graph; g = build_graph\\(\\); print\\(f''Graph nodes: {len\\(g.nodes\\)}''\\); print\\(list\\(g.nodes.keys\\(\\)\\)\\)\")"
+      "Bash(\"D:\\\\program\\\\Miniconda\\\\envs\\\\gen\\\\python.exe\" -c \"from competition_langgraph.graph import build_graph; g = build_graph\\(\\); print\\(f''Graph nodes: {len\\(g.nodes\\)}''\\); print\\(list\\(g.nodes.keys\\(\\)\\)\\)\")",
+      "Bash(del \"D:\\\\CladueProject\\\\Recording\\\\raw_recording\\\\temp_doc.txt\")"
     ]
   },
   "statusLine": {
