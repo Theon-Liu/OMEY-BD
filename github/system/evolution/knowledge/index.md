@@ -29,6 +29,7 @@ last_updated: 2026-02-10
 | AI职业/Agent技术栈 | ai-career/agent-tech-stack.md | 1 | Agent 调度/评测技术栈详解 |
 | AI职业/创业模式 | ai-career/startup-business-model.md | 1 | 创业商业模式判断框架（规模化、闭环） |
 | 电商/微信小店Scraper | ecommerce/wechat-store-scraper.md | 15 | 完整技术链路、Shadow DOM穿透、弹窗关闭、Cookie管理、popover提取、频率限制、方法论 |
+| 电商/友望数据Scraper | ecommerce/youwang-scraper.md | 7 | 双页面系统、登录检测、Element UI选择器、联系方式提取、Tab累积、BD流程、跨平台对比 |
 
 <!--
 示例：

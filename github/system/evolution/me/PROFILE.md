@@ -81,7 +81,7 @@ version: 6
 | Crawling/medicine        | [[people/xinyewang\|XinYeWang]]（女朋友） | 医药数据爬虫     |
 | Media/live-ai-assistant  | [[people/xiaoming\|XiaoMing]]（朋友）   | 直播 AI 问答助手 |
 | ShopingAgent/LiangSanShi | [[people/rongsun\|RongSun]]（合伙人）   | 电商 AI 工作流  |
-| Media/dermina            | [[people/xiaoxiaohu\|XiaoXiaoHu]]     | 欧美药妆 BD 达人采集 |
+| Media/dermina            | [[people/xiaoxiaohu\|XiaoXiaoHu]]     | 欧美药妆 BD 达人采集（微信小店+友望数据双平台） |
 
 ### 创业/探索方向
 
