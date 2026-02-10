@@ -10,7 +10,6 @@
 """
 import asyncio
 import random
-import re
 from datetime import datetime
 from playwright.async_api import Page
 from .config import DATA_DIR, DELAY_MIN, DELAY_MAX
@@ -89,8 +88,7 @@ async def _parse_row(row, index: int) -> dict | None:
             "avg_viewers": cell_texts[4] if len(cell_texts) > 4 else "",
             "est_sales_volume": cell_texts[5] if len(cell_texts) > 5 else "",
             "est_sales_amount": cell_texts[6] if len(cell_texts) > 6 else "",
-            "wechat": "",
-            "phone": "",
+            "bio": "",
             "collect_time": datetime.now().strftime(
                 "%Y-%m-%d %H:%M"),
             "source": "友望数据",
@@ -102,11 +100,12 @@ async def _parse_row(row, index: int) -> dict | None:
 
 
 async def get_contact_info(page: Page, row) -> dict:
-    """点击详情按钮进入达人详情页，提取联系方式
+    """点击详情按钮进入达人详情页，提取简介原文
 
     详情按钮是 div.curp.orange.option-btns，点击后在新 tab 打开。
+    简介原文包含非标准格式的联系方式，后续在飞书中处理。
     """
-    result = {"wechat": "", "phone": ""}
+    result = {"bio": ""}
     detail_page = None
     try:
         try:
@@ -115,7 +114,6 @@ async def get_contact_info(page: Page, row) -> dict:
         except Exception:
             pass
 
-        # 点击"详情"按钮
         detail_btn = row.locator(".option-btns").first
         if await detail_btn.count() == 0:
             detail_btn = row.get_by_text("详情").first
@@ -128,9 +126,11 @@ async def get_contact_info(page: Page, row) -> dict:
             "domcontentloaded")
         await _human_delay(multiplier=2.0)
 
-        result = await _extract_detail_contact(detail_page)
+        result = await _extract_detail_bio(detail_page)
     except Exception as e:
-        print(f"[extract] 获取联系方式失败: {e}")
+        safe_e = str(e).encode("gbk", errors="replace").decode(
+            "gbk", errors="replace")
+        print(f"[extract] 获取详情失败: {safe_e}")
     finally:
         if detail_page and not detail_page.is_closed():
             await detail_page.close()
@@ -138,45 +138,39 @@ async def get_contact_info(page: Page, row) -> dict:
     return result
 
 
-async def _extract_detail_contact(detail_page: Page) -> dict:
-    """在详情页提取商务合作微信号和手机号"""
-    result = {"wechat": "", "phone": ""}
-
-    debug_path = DATA_DIR / "yw_debug_detail.png"
-    if not debug_path.exists():
-        try:
-            await detail_page.screenshot(
-                path=str(debug_path), timeout=10000)
-        except Exception:
-            pass
+async def _extract_detail_bio(detail_page: Page) -> dict:
+    """在详情页提取简介原文"""
+    result = {"bio": ""}
 
     try:
-        text = await detail_page.inner_text("body")
-    except Exception:
-        return result
+        # 简介在 .inner-intro 元素中
+        intro = detail_page.locator(".inner-intro")
+        if await intro.count() > 0:
+            text = (await intro.first.inner_text()).strip()
+            # 去掉"简介："前缀
+            if text.startswith("简介：") or text.startswith("简介:"):
+                text = text[3:].strip()
+            result["bio"] = text
+        else:
+            # 回退：从 body 文本中找简介
+            body = await detail_page.inner_text("body")
+            for line in body.split("\n"):
+                l = line.strip()
+                if l.startswith("简介：") or l.startswith("简介:"):
+                    result["bio"] = l[3:].strip()
+                    break
 
-    # 提取手机号（11位）
-    phone_m = re.search(r"1[3-9]\d{9}", text)
-    if phone_m:
-        result["phone"] = phone_m.group()
-
-    # 提取微信号
-    wx_patterns = [
-        r"商务合作[：:\s]*([a-zA-Z0-9_-]{4,30})",
-        r"(?:商务微信|微信号?)[：:\s]+([a-zA-Z0-9_-]{4,30})",
-        r"(?:WeChat|wechat|wx)[：:\s]+([a-zA-Z0-9_-]{4,30})",
-    ]
-    for pat in wx_patterns:
-        m = re.search(pat, text)
-        if m:
-            result["wechat"] = m.group(1)
-            break
-
-    if result["wechat"] or result["phone"]:
-        print(f"[extract] 微信={result['wechat']}"
-              f" 手机={result['phone']}")
-    else:
-        print("[extract] 未提取到联系方式")
+        if result["bio"]:
+            bio_short = result["bio"][:60]
+            safe = bio_short.encode("gbk", errors="replace").decode(
+                "gbk", errors="replace")
+            print(f"[extract] 简介: {safe}...")
+        else:
+            print("[extract] 未找到简介")
+    except Exception as e:
+        safe_e = str(e).encode("gbk", errors="replace").decode(
+            "gbk", errors="replace")
+        print(f"[extract] 提取简介失败: {safe_e}")
     return result
 
 

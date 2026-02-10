@@ -1,5 +1,4 @@
 """飞书多维表格写入 — 友望数据达人"""
-import re
 import time
 from datetime import datetime
 import requests
@@ -54,8 +53,7 @@ FIELD_MAP = {
     "avg_sales": "场均销售额",
     "avg_viewers": "场均观看人次",
     "fans": "粉丝数",
-    "wechat": "商务微信号",
-    "phone": "手机号",
+    "bio": "达人简介",
     "collect_time": "采集时间",
     "source": "来源平台",
     "bd_status": "BD状态",
@@ -88,8 +86,8 @@ def _to_timestamp_ms(val: str) -> int | str:
         return val
 
 
-# 数字类型字段（飞书 type=2）
-_NUMBER_FIELDS = {"排名", "直播场次"}
+# 数字类型字段（飞书 type=2）— 用户已改为文本，暂不转换
+_NUMBER_FIELDS = set()
 # 日期类型字段（飞书 type=5）
 _DATE_FIELDS = {"采集时间"}
 
