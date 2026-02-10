@@ -15,9 +15,13 @@ TALENT_SQUARE_URL = f"{WX_STORE_BASE}/shop/findersquare/find"
 # === 浏览器 ===
 HEADLESS = False
 VIEWPORT = {"width": 1440, "height": 900}
-LOGIN_TIMEOUT_SEC = 180
+CDP_PORT = 9222  # Chrome 调试端口，用于复用浏览器实例
+LOGIN_TIMEOUT_SEC = 360
 PAGE_LOAD_TIMEOUT_MS = 30000
 ACTION_DELAY_SEC = 2  # 操作间隔，避免反爬
+# 反风控：随机延迟范围（秒）
+DELAY_MIN = 1.5
+DELAY_MAX = 4.0
 
 # === 采集参数 ===
 DEFAULT_PAGES = 5

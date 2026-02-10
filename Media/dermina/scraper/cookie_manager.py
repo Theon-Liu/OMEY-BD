@@ -75,8 +75,26 @@ async def ensure_login(page: Page, context: BrowserContext) -> None:
             url = page.url
             print(f"  [{i*2}s] 等待中... URL: {url[:80]}")
     else:
+        # 第一轮超时，再等一轮（不关浏览器）
         await page.screenshot(path=str(DATA_DIR / "debug_login_fail.png"))
-        raise TimeoutError("登录超时，请检查 debug_login_fail.png")
+        print("[login] 首轮等待超时，再等 180 秒...")
+        for i in range(90):
+            await asyncio.sleep(2)
+            try:
+                text = await page.inner_text("body")
+            except Exception:
+                continue
+            if any(kw in text for kw in [
+                "商品管理", "优选联盟", "营销中心"
+            ]):
+                print("[login] 已进入后台（第二轮）")
+                break
+            if i % 10 == 0:
+                print(f"  [+{i*2}s] 继续等待...")
+        else:
+            raise TimeoutError(
+                "登录超时(360s)，请检查 debug_login_fail.png"
+            )
 
     await asyncio.sleep(3)
     await save_cookies(context)

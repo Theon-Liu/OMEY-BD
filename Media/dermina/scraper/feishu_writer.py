@@ -45,6 +45,7 @@ def _headers() -> dict:
 FIELD_MAP = {
     "name": "达人名称",
     "contact": "微信号",
+    "phone": "手机号",
     "sales": "带货销售额",
     "fans": "粉丝数",
     "category": "类目",

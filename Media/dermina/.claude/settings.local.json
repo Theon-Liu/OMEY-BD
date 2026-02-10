@@ -33,7 +33,15 @@
       "Bash(cd:*)",
       "Bash(timeout:*)",
       "Bash(ping:*)",
-      "Bash(if not exist \"C:\\\\Users\\\\24234\\\\.claude\\\\evolution\\\\knowledge\\\\ecommerce\" mkdir \"C:\\\\Users\\\\24234\\\\.claude\\\\evolution\\\\knowledge\\\\ecommerce\")"
+      "Bash(if not exist \"C:\\\\Users\\\\24234\\\\.claude\\\\evolution\\\\knowledge\\\\ecommerce\" mkdir \"C:\\\\Users\\\\24234\\\\.claude\\\\evolution\\\\knowledge\\\\ecommerce\")",
+      "Bash(tasklist:*)",
+      "Bash(findstr:*)",
+      "Bash(wmic process where \"name=''chromium.exe''\" get processid)",
+      "Bash(netstat:*)",
+      "Bash(Get-Process)",
+      "Bash(Where-Object {$_ProcessName -like \"*chrome*\"})",
+      "Bash(Select-Object ProcessName, Id, StartTime)",
+      "Bash(wmic process:*)"
     ]
   },
   "statusLine": {

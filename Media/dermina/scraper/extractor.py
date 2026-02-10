@@ -1,8 +1,17 @@
 """达人信息提取：列表页 + 详情页 + 翻页"""
 import asyncio
+import random
+import re
 from datetime import datetime
 from playwright.async_api import Page
-from .config import ACTION_DELAY_SEC, DATA_DIR
+from .config import ACTION_DELAY_SEC, DATA_DIR, DELAY_MIN, DELAY_MAX
+
+
+async def _human_delay(multiplier=1.0):
+    """模拟人工操作的随机延迟"""
+    await asyncio.sleep(
+        random.uniform(DELAY_MIN, DELAY_MAX) * multiplier
+    )
 
 
 async def extract_talent_list(page: Page) -> list[dict]:
@@ -14,9 +23,12 @@ async def extract_talent_list(page: Page) -> list[dict]:
     # 向下滚动加载更多达人
     await page.evaluate("window.scrollBy(0, 500)")
     await asyncio.sleep(2)
-    await page.screenshot(
-        path=str(DATA_DIR / "debug_list.png"), full_page=True
-    )
+    try:
+        await page.screenshot(
+            path=str(DATA_DIR / "debug_list.png"),
+            full_page=False, timeout=10000)
+    except Exception:
+        pass
 
     # 始终导出 DOM 结构用于调试
     await _dump_page_structure(page)
@@ -126,6 +138,7 @@ async def _parse_card(card, index: int) -> dict | None:
             "category": "",
             "score": "",
             "contact": "",
+            "phone": "",
             "collect_time": datetime.now().strftime("%Y-%m-%d %H:%M"),
             "source": "微信小店优选联盟",
         }
@@ -203,50 +216,164 @@ async def _dump_page_structure(page: Page) -> None:
     print(f"[extract] 达人卡片 HTML 样本已保存到 {out2}")
 
 
-async def get_contact_info(page: Page, card) -> str:
-    """点击达人卡片进入详情页，提取联系方式后返回"""
+async def get_contact_info(page: Page, card) -> dict:
+    """BD 流程步骤 6-9：点详情→联系→确认→提取微信号和手机号
+
+    点击"详情"会打开新 tab，在新 tab 上操作后关闭。
+    如果"联系"按钮灰色/禁用，跳过该达人。
+    """
+    result = {"contact": "", "phone": ""}
+    detail_page = None
     try:
-        await card.click()
-        await asyncio.sleep(ACTION_DELAY_SEC)
-
-        # 截图详情页（仅首次）
-        debug_path = DATA_DIR / "debug_contact.png"
-        if not debug_path.exists():
-            await page.screenshot(path=str(debug_path))
-
-        # 尝试查找联系方式相关元素
-        contact_selectors = [
-            "text=微信号",
-            "text=联系方式",
-            "text=微信",
-            "[class*='contact']",
-            "[class*='wechat']",
-        ]
-        contact = ""
-        for sel in contact_selectors:
-            loc = page.locator(sel)
-            if await loc.count() > 0:
-                text = await loc.first.inner_text()
-                contact = text.strip()
-                break
-
-        # 返回列表页（点击返回或浏览器后退）
-        back_btn = page.get_by_text("返回", exact=False)
-        if await back_btn.count() > 0:
-            await back_btn.first.click()
-        else:
-            await page.go_back()
-        await asyncio.sleep(ACTION_DELAY_SEC)
-
-        return contact
-    except Exception as e:
-        print(f"[extract] 获取联系方式失败: {e}")
+        # 先滚动到该行使其可见
         try:
-            await page.go_back()
-            await asyncio.sleep(ACTION_DELAY_SEC)
+            await card.scroll_into_view_if_needed(timeout=5000)
+            await asyncio.sleep(0.5)
         except Exception:
             pass
-        return ""
+
+        # 步骤6：点击"详情"，捕获新 tab
+        detail_btn = card.get_by_text("详情", exact=True)
+        async with page.context.expect_page(timeout=15000) as new_page:
+            if await detail_btn.count() > 0:
+                await detail_btn.first.click(force=True, timeout=10000)
+            else:
+                await card.click(timeout=10000)
+        detail_page = await new_page.value
+        await detail_page.wait_for_load_state("domcontentloaded")
+        # 模拟人工浏览详情页，避免频率限制
+        await _human_delay(multiplier=2.0)
+
+        # 在详情页上操作
+        result = await _extract_from_detail(detail_page)
+    except Exception as e:
+        print(f"[extract] 获取联系方式失败: {e}")
+    finally:
+        # 关闭详情页 tab，回到列表页
+        if detail_page and not detail_page.is_closed():
+            await detail_page.close()
+        # 关闭后等待，避免频率限制
+        await asyncio.sleep(random.uniform(1.0, 2.0))
+    return result
+
+
+async def _extract_from_detail(detail_page: Page) -> dict:
+    """在详情页 tab 上：点击联系按钮 → 等待 popover → 提取微信号/手机号"""
+    result = {"contact": "", "phone": ""}
+
+    # 截图详情页（仅首次）
+    debug_path = DATA_DIR / "debug_contact.png"
+    if not debug_path.exists():
+        try:
+            await detail_page.screenshot(
+                path=str(debug_path), timeout=10000)
+        except Exception:
+            pass
+
+    # 找"联系"按钮
+    contact_btn = detail_page.get_by_text("联系", exact=True)
+    if await contact_btn.count() == 0:
+        print("[extract] 未找到联系按钮，跳过")
+        return result
+
+    btn_el = contact_btn.first
+    is_disabled = await btn_el.is_disabled()
+    cls = await btn_el.get_attribute("class") or ""
+    if is_disabled or "disabled" in cls or "grey" in cls:
+        print("[extract] 联系按钮禁用，跳过")
+        return result
+
+    # 不用 force=True，让 Playwright 真正模拟点击以触发 popover
+    # 先滚动到按钮位置
+    try:
+        await btn_el.scroll_into_view_if_needed(timeout=5000)
+        await asyncio.sleep(0.5)
+    except Exception:
+        pass
+    try:
+        await btn_el.click(timeout=10000)
+    except Exception:
+        # 回退：如果普通点击被遮挡，用 force
+        await btn_el.click(force=True)
+    await _human_delay(multiplier=1.5)
+
+    # 等待 popover 出现（含"可通过"关键文本）
+    result = await _extract_from_popover(detail_page)
+    return result
+
+
+async def _extract_from_popover(page: Page) -> dict:
+    """从联系按钮弹出的 popover 中提取微信号和手机号
+
+    popover 结构（来自用户截图）：
+      "可通过微信或电话联系带货者"
+      微信图标 + 微信号 + 复制按钮
+      电话图标 + 手机号 + 复制按钮
+    """
+    result = {"contact": "", "phone": ""}
+
+    # 等待 popover 出现
+    try:
+        popover_marker = page.get_by_text("可通过", exact=False)
+        await popover_marker.first.wait_for(
+            state="visible", timeout=8000)
+    except Exception:
+        print("[extract] popover 未弹出")
+        return result
+
+    # 找到包含联系方式的 popover 容器
+    # 策略1：从 [class*='contact']:visible 获取文本
+    contact_el = page.locator("[class*='contact']:visible")
+    popover_text = ""
+    if await contact_el.count() > 0:
+        popover_text = await contact_el.first.inner_text()
+
+    # 策略2：从 popover 可见元素获取
+    if not popover_text:
+        popover_el = page.locator(
+            "[class*='popover']:visible:has-text('可通过')")
+        if await popover_el.count() > 0:
+            popover_text = await popover_el.first.inner_text()
+
+    # 策略3：从 popover_marker 的父级获取
+    if not popover_text:
+        popover_text = await popover_marker.first.inner_text()
+
+    if not popover_text:
+        print("[extract] popover 文本为空")
+        return result
+
+    lines = [l.strip() for l in popover_text.split("\n")
+             if l.strip()]
+
+    # 提取手机号（11位）
+    for line in lines:
+        phone_m = re.search(r"1[3-9]\d{9}", line)
+        if phone_m:
+            result["phone"] = phone_m.group()
+            break
+
+    # 提取微信号：排除已知非微信号的文本
+    skip_words = {"联系", "复制", "可通过", "带货者", "微信",
+                  "电话", "或", "手机"}
+    for line in lines:
+        if line in skip_words or len(line) < 4:
+            continue
+        if re.fullmatch(r"1[3-9]\d{9}", line):
+            continue  # 这是手机号，不是微信号
+        # 微信号通常是字母数字下划线组合，4-20位
+        if re.fullmatch(r"[a-zA-Z0-9_-]{4,20}", line):
+            result["contact"] = line
+            break
+
+    if result["contact"] or result["phone"]:
+        print(f"[extract] 微信={result['contact']}"
+              f" 手机={result['phone']}")
+    else:
+        print(f"[extract] 未提取到联系方式, "
+              f"popover文本: {popover_text[:150]}")
+    return result
+
 
 
 async def go_next_page(page: Page) -> bool:

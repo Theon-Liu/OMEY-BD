@@ -1,5 +1,6 @@
 """SPA 导航：优选联盟 → 达人广场 → 筛选排序"""
 import asyncio
+import random
 from playwright.async_api import Page
 from .config import (
     TALENT_SQUARE_URL,
@@ -7,7 +8,14 @@ from .config import (
     PAGE_LOAD_TIMEOUT_MS,
     ACTION_DELAY_SEC,
     DATA_DIR,
+    DELAY_MIN,
+    DELAY_MAX,
 )
+
+
+async def _human_delay():
+    """模拟人工操作的随机延迟"""
+    await asyncio.sleep(random.uniform(DELAY_MIN, DELAY_MAX))
 
 
 async def dismiss_all_dialogs(page: Page) -> None:
@@ -126,8 +134,12 @@ async def navigate_to_talent_square(page: Page) -> bool:
         print(f"[nav] 导航完成, URL: {page.url}")
         # 再清一次弹窗（可能导航后又弹出新的）
         await dismiss_all_dialogs(page)
-        await page.screenshot(
-            path=str(DATA_DIR / "debug_nav.png"))
+        try:
+            await page.screenshot(
+                path=str(DATA_DIR / "debug_nav.png"),
+                timeout=10000)
+        except Exception:
+            pass  # 截图失败不影响流程
         return True
     except Exception as e:
         print(f"[nav] URL 直达失败: {e}")
@@ -135,24 +147,73 @@ async def navigate_to_talent_square(page: Page) -> bool:
 
 
 async def apply_filters(page: Page) -> None:
-    """选择"美妆护肤"带货类目"""
+    """选择"美妆护肤"类目 + 按"带货销售额"降序排序"""
     print("[nav] 应用筛选条件...")
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    await page.screenshot(path=str(DATA_DIR / "debug_before_filter.png"))
-
-    # 再次关闭可能新出现的弹窗
     await dismiss_all_dialogs(page)
 
+    # 1. 选择类目（定位筛选面板中的复选框，而非卡片中的标签）
     try:
-        beauty = page.get_by_text("美妆护肤", exact=True)
+        beauty = page.locator(
+            ".weui-desktop-form__check-content",
+        ).get_by_text("美妆护肤", exact=True)
         if await beauty.count() > 0:
             await beauty.first.click(force=True, timeout=10000)
-            await asyncio.sleep(ACTION_DELAY_SEC * 2)
+            await _human_delay()
+            # 等待筛选结果刷新
+            await asyncio.sleep(3)
             print("[nav] 已选择类目: 美妆护肤")
         else:
-            print("[nav] 未找到'美妆护肤'标签")
+            print("[nav] 未找到筛选面板中的'美妆护肤'")
     except Exception as e:
         print(f"[nav] 类目筛选失败: {e}")
 
-    await page.screenshot(path=str(DATA_DIR / "debug_after_filter.png"))
-    print("[nav] 筛选完成，截图已保存")
+    await _human_delay()
+
+    # 2. 勾选"有联系方式"（其他筛选行）
+    try:
+        has_contact = page.locator(
+            ".weui-desktop-form__check-content",
+        ).get_by_text("有联系方式", exact=True)
+        if await has_contact.count() > 0:
+            await has_contact.first.click(force=True, timeout=10000)
+            await _human_delay()
+            await asyncio.sleep(3)
+            print("[nav] 已勾选: 有联系方式")
+        else:
+            print("[nav] 未找到'有联系方式'筛选项")
+    except Exception as e:
+        print(f"[nav] '有联系方式'筛选失败: {e}")
+
+    await _human_delay()
+
+    # 3. 按"带货销售额"排序（点击表头 th）
+    try:
+        sales_th = page.locator("th").get_by_text(
+            "带货销售额", exact=False)
+        if await sales_th.count() > 0:
+            await sales_th.first.click(force=True)
+            print("[nav] 点击'带货销售额'表头排序（第1次）")
+            await asyncio.sleep(3)
+            await _human_delay()
+            # 重新获取再点第2次确保降序
+            sales_th2 = page.locator("th").get_by_text(
+                "带货销售额", exact=False)
+            if await sales_th2.count() > 0:
+                await sales_th2.first.click(force=True)
+                print("[nav] 点击'带货销售额'表头排序（第2次）")
+                await asyncio.sleep(3)
+        else:
+            print("[nav] 未找到'带货销售额'表头")
+    except Exception as e:
+        print(f"[nav] 排序失败: {e}")
+
+    # 等待排序后数据刷新
+    await asyncio.sleep(3)
+    try:
+        await page.screenshot(
+            path=str(DATA_DIR / "debug_after_filter.png"),
+            timeout=10000)
+    except Exception:
+        pass
+    print("[nav] 筛选+排序完成")
