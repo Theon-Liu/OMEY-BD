@@ -1,6 +1,6 @@
 ---
-last_updated: 2026-02-09
-version: 5
+last_updated: 2026-02-10
+version: 6
 ---
 
 # 个人档案
@@ -47,7 +47,7 @@ version: 5
 ## 技能与工具
 
 - **核心技能**：推荐算法、营销算法（3年经验，市场价值高）
-- **逆向工程**：能通过 Playwright 抓包、分析网络请求/WebSocket，发现并利用未公开的内部 API（如钉钉 alidocs 内部 API）
+- **逆向工程**：能通过 Playwright 抓包、分析网络请求/WebSocket，发现并利用未公开的内部 API（如钉钉 alidocs 内部 API）；能分析微前端架构（micro-app Shadow DOM）并找到穿透方案
 - **开发环境**：Windows + Docker Desktop
 - **技术栈**：Python、Node.js
 - **知识管理**：Obsidian（管理 evolution 目录）
@@ -81,6 +81,7 @@ version: 5
 | Crawling/medicine        | [[people/xinyewang\|XinYeWang]]（女朋友） | 医药数据爬虫     |
 | Media/live-ai-assistant  | [[people/xiaoming\|XiaoMing]]（朋友）   | 直播 AI 问答助手 |
 | ShopingAgent/LiangSanShi | [[people/rongsun\|RongSun]]（合伙人）   | 电商 AI 工作流  |
+| Media/dermina            | [[people/xiaoxiaohu\|XiaoXiaoHu]]     | 欧美药妆 BD 达人采集 |
 
 ### 创业/探索方向
 

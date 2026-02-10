@@ -23,7 +23,7 @@ last_updated: 2026-02-10
 | Medicine/competition | XinYeWang | MVP完成 | 高 | 实际使用验证 |
 | Crawling/medicine | XinYeWang | 待开发 | 中 | 确定爬取目标 |
 | Media/live-ai-assistant | XiaoMing | MVP完成 | 中 | 部署测试 |
-| Media/dermina | XiaoXiaoHu | 评估中 | 中 | 确认需求细节，选定技术方案 |
+| Media/dermina | XiaoXiaoHu | 开发中(MVP) | 中 | scraper 全流程跑通，待完善多页采集和联系方式提取 |
 | ShopingAgent/LiangSanShi | RongSun | 方案设计中 | 高 | 完成工作流搭建 |
 
 ### 创业相关
@@ -57,6 +57,7 @@ last_updated: 2026-02-10
 
 ## 更新日志
 
+- **2026-02-10**：dermina scraper MVP 完成（登录+弹窗+Shadow DOM穿透+数据提取+飞书写入）
 - **2026-02-10**：新增 Media/dermina（帮 XiaoXiaoHu 评估 BD 自动化方案）
 - **2026-02-09**：Evolution 知识库向量搜索完成；me-update 与 knowledge 统一入口
 - **2026-01-31**：初始化项目全景

@@ -2,12 +2,24 @@
 
 ## 飞书开放平台
 
+### 应用1：文档读取
 用于读取飞书文档、妙记转录等内容。
 
 ```yaml
 app_id: cli_a9b8f7f2bdf81bc4
 app_secret: hy38Hz9RGgTmJpNIEqdSde1mxXxz2aY7
 ```
+
+### 应用2：多维表格读写
+用于读写飞书多维表格（bitable）。2026-02-10 验证可用。
+
+```yaml
+app_id: cli_a903d3c1d0719bc2
+app_secret: TnVYLyEhHrPwp6l1uK5YHhwjj5dcYGMS
+```
+
+**已验证可访问的多维表格**：
+- 鸥美达人采集表：`Q5Uhbc3HWaM2WRsnHofcYJ2Pnlb`（table_id: `tblghRO1MA0zatgz`）
 
 **获取 Token**：
 ```bash
