@@ -1,7 +1,7 @@
 {
   "env": {
-    "ANTHROPIC_AUTH_TOKEN": "sk-Pw7UlptMR6rUkSL1QcggG3jOczVTEG2h0GWqYXt2B0zOxA7y",
-    "ANTHROPIC_BASE_URL": "https://api.lvis.lol",
+    "ANTHROPIC_AUTH_TOKEN": "sk-f4U5vjrVeuHmfTJB9IS6uFNkA5rVdSUcTu4m7olMSK1USgvU",
+    "ANTHROPIC_BASE_URL": "https://www.fucheers.top",
     "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
     "DISABLE_TELEMETRY": "1",
     "HTTPS_PROXY": "http://127.0.0.1:10808",
