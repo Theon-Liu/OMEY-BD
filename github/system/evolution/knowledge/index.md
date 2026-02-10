@@ -21,6 +21,7 @@ last_updated: 2026-02-10
 | 医药/AI+CRO | medicine/ai-cro.md | 1 | AI Agent 在 CRO 各环节的真实作用评估 |
 | 医药/公司分析 | medicine/dip-analysis.md | 1 | 深度智耀（DIP）公司尽调与风险分析 |
 | 技术/API逆向 | tech/dingtalk-internal-api.md | 1 | 钉钉文档内部 API 逆向方案（绕过 orgAuthLevelNotEnough） |
+| 技术/扫描PDF OCR | tech/scan-pdf-ocr.md | 1 | 扫描版PDF转Markdown全链路：PyMuPDF+OCR API踩坑、模型选择、超时优化、图片压缩 |
 | AI职业/算法定位 | ai-career/algorithm-positioning.md | 1 | 算法工程师在 AI 时代的职业定位（来自 fangwang） |
 | AI职业/工业制造 | ai-career/industrial-manufacturing.md | 1 | 工业制造 AI 落地方向（大小模型结合） |
 | AI职业/垂直模型趋势 | ai-career/vertical-model-training-trend.md | 1 | SFT 场景为什么在减少（基模变强的影响） |
