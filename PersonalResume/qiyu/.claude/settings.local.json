@@ -17,7 +17,9 @@
       "WebFetch(domain:github.com)",
       "Bash(move \"D:\\\\CladueProject\\\\Recording\\\\archives\\\\2026-02-10_negotiation-prep-round2.md\" \"D:\\\\CladueProject\\\\PersonalResume\\\\qiyu\\\\2026-02-10_negotiation-prep-round2.md\")",
       "Bash(python -c:*)",
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(dir /b \"D:\\\\CladueProject\\\\Medicine\\\\competition_langgraph\"\")",
+      "Bash(cmd /c \"dir /b D:\\\\CladueProject\\\\Medicine\\\\competition_langgraph\")"
     ]
   },
   "statusLine": {
