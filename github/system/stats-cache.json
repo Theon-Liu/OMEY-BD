@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "lastComputedDate": "2026-02-08",
+  "lastComputedDate": "2026-02-09",
   "dailyActivity": [
     {
       "date": "2026-01-31",
@@ -43,6 +43,12 @@
       "messageCount": 1985,
       "sessionCount": 8,
       "toolCallCount": 397
+    },
+    {
+      "date": "2026-02-09",
+      "messageCount": 692,
+      "sessionCount": 5,
+      "toolCallCount": 162
     }
   ],
   "dailyModelTokens": [
@@ -88,6 +94,13 @@
       "tokensByModel": {
         "claude-opus-4-6": 54224621
       }
+    },
+    {
+      "date": "2026-02-09",
+      "tokensByModel": {
+        "claude-opus-4-6": 11602248,
+        "claude-opus-4-6-20260206": 1209642
+      }
     }
   ],
   "modelUsage": {
@@ -102,8 +115,18 @@
       "maxOutputTokens": 0
     },
     "claude-opus-4-6": {
-      "inputTokens": 110886263,
-      "outputTokens": 136923,
+      "inputTokens": 122467394,
+      "outputTokens": 158040,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
+    },
+    "claude-opus-4-6-20260206": {
+      "inputTokens": 1207347,
+      "outputTokens": 2295,
       "cacheReadInputTokens": 0,
       "cacheCreationInputTokens": 0,
       "webSearchRequests": 0,
@@ -112,8 +135,8 @@
       "maxOutputTokens": 0
     }
   },
-  "totalSessions": 31,
-  "totalMessages": 10588,
+  "totalSessions": 36,
+  "totalMessages": 11280,
   "longestSession": {
     "sessionId": "c60f8606-889f-4cf3-bead-32d6bccd9065",
     "duration": 110930200,
@@ -122,15 +145,16 @@
   },
   "firstSessionDate": "2026-01-31T01:42:24.607Z",
   "hourCounts": {
+    "7": 1,
     "9": 1,
     "10": 2,
-    "11": 3,
+    "11": 4,
     "12": 2,
     "13": 1,
-    "14": 1,
+    "14": 2,
     "15": 1,
     "16": 1,
-    "19": 2,
+    "19": 4,
     "21": 3,
     "22": 10,
     "23": 4
