@@ -15,7 +15,9 @@
       "Bash(powershell -Command:*)",
       "WebSearch",
       "WebFetch(domain:github.com)",
-      "Bash(move \"D:\\\\CladueProject\\\\Recording\\\\archives\\\\2026-02-10_negotiation-prep-round2.md\" \"D:\\\\CladueProject\\\\PersonalResume\\\\qiyu\\\\2026-02-10_negotiation-prep-round2.md\")"
+      "Bash(move \"D:\\\\CladueProject\\\\Recording\\\\archives\\\\2026-02-10_negotiation-prep-round2.md\" \"D:\\\\CladueProject\\\\PersonalResume\\\\qiyu\\\\2026-02-10_negotiation-prep-round2.md\")",
+      "Bash(python -c:*)",
+      "Bash(find:*)"
     ]
   },
   "statusLine": {
