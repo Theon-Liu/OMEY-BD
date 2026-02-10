@@ -113,7 +113,17 @@
       "WebFetch(domain:docs.openclaw.ai)",
       "WebFetch(domain:haimaker.ai)",
       "WebFetch(domain:langchain-ai.github.io)",
-      "WebFetch(domain:docs.langchain.com)"
+      "WebFetch(domain:docs.langchain.com)",
+      "Bash(conda env list:*)",
+      "Bash(\"D:\\\\program\\\\Miniconda\\\\python.exe\" --version)",
+      "Bash(\"D:\\\\program\\\\Miniconda\\\\envs\\\\gen\\\\python.exe\" --version)",
+      "Bash(\"D:\\\\program\\\\Miniconda\\\\envs\\\\gen\\\\python.exe\" -c \"import langgraph; print\\(langgraph.__version__\\)\")",
+      "Bash(\"D:/CladueProject/Medicine/competition/.venv/Scripts/python.exe\" --version)",
+      "Bash(\"C:\\\\Program Files\\\\Python314\\\\python.exe\" -c \"import langgraph; print\\(langgraph.__version__\\)\")",
+      "Bash(\"C:\\\\Program Files\\\\Python314\\\\python.exe\" -m pip show langgraph)",
+      "Bash(\"D:\\\\program\\\\Miniconda\\\\envs\\\\gen\\\\Scripts\\\\pip.exe\" install:*)",
+      "Bash(\"D:\\\\program\\\\Miniconda\\\\envs\\\\gen\\\\python.exe\" -m pytest competition_langgraph/tests/test_graph.py -v)",
+      "Bash(\"D:\\\\program\\\\Miniconda\\\\envs\\\\gen\\\\python.exe\" -c \"from competition_langgraph.graph import build_graph; g = build_graph\\(\\); print\\(f''Graph nodes: {len\\(g.nodes\\)}''\\); print\\(list\\(g.nodes.keys\\(\\)\\)\\)\")"
     ]
   },
   "statusLine": {

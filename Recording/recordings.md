@@ -18,8 +18,52 @@ tags:
 | xiaoming  | `people/xiaoming.md`  | 朋友          | 视频号情感博主         |
 
 | fangwang  | `people/fangwang.md`  | 前主管        | 阿里/饿了么算法主管，现创业 |
+| eula      | `people/eula.md`      | 前妻          | 自媒体公司创业者        |
 
 *新人物需先在 `~/.claude/evolution/people/` 创建档案*
+
+---
+
+## 2025-11
+
+### 1. 算法行业分享与 AI 创业探讨
+
+```yaml
+id: 2025-11-14_algo-industry-ai-startup
+date: 2025-11-14
+duration: ~1h21m
+status: processed
+links:
+  main: https://my.feishu.cn/docx/RUxXdLzWNoOga1xsnrhcb6inn2e
+  transcript: https://my.feishu.cn/docx/KfXBdQMLhofBj7xp4FEch7I1neb
+  raw: raw_recording/2025-11-14_algo-industry-ai-startup/
+  detail: archives/2025-11-14_algo-industry-ai-startup.md
+speaker_map:
+  说话人 1: me
+  说话人 2: rongsun
+  说话人 3: binhou
+extracted:
+  knowledge: 2
+  people: 2
+  timeline: 1
+  actions: 3
+```
+
+**背景**：与 rongsun、binhou 线下交流（杭州余杭），分享算法行业经验，探讨 AI 创业方向
+
+**关键结论**：
+- 算法高阶能力是发现和定义问题，而非执行（7升8的关键）
+- 业务模式决定算法高度（拼多多 > 淘宝/饿了么）
+- rongsun 的创业路径：AI 培训切入 → 了解业务 → 深入行业 → 卖"军火库"
+- 通用铲子易被迭代，真正有价值的是深入行业 + AI 提效
+- 算法从业者优势：懂底层原理，学东西快（从道出发 vs 从术出发）
+
+**行动项**：
+- [ ] 后续与 rongsun 深入交流合作可能性
+- [ ] 继续补 AI 相关知识（AIGC、工作流、agent 等）
+- [ ] 探索跨境业务 + AI 的结合点
+
+👉 **详细分析**：[[2025-11-14_algo-industry-ai-startup]]
 
 ---
 

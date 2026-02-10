@@ -98,3 +98,47 @@ Recording/
 3. 提取结构化信息并展示
 4. 用户确认说话人身份和要写入的内容
 5. 写入 Evolution 系统对应档案
+6. **逐项核对下方检查清单，确保无遗漏**
+
+## 处理完成检查清单
+
+每条录音处理完毕后，必须逐项核对。打勾表示已完成或确认不需要。
+
+### 本项目文件（Recording/）
+
+- [ ] `raw_recording/YYYY-MM-DD_slug/` — 保存原始文档（转录全文、纪要等）
+- [ ] `archives/YYYY-MM-DD_slug.md` — 创建详细档案（背景、逻辑分析、金句等）
+- [ ] `recordings.md` — 添加索引条目（YAML 元数据 + 摘要 + 行动项）
+
+### Evolution 人物相关
+
+- [ ] `people/*.md` — 录音中提到的人物信息更新（新信息补充、新人物创建）
+- [ ] `relationships.md` — 如有新人物，添加关系条目
+
+### Evolution 用户档案（me/）
+
+- [ ] `me/PROFILE.md` — 用户透露的新背景/技能/经历写入对应章节
+- [ ] `me/observations.md` — 不确定的观察写入待确认区，确定的直接写入 PROFILE
+- [ ] `me/patterns.md` — 如发现新的思维/行为模式
+- [ ] `me/growth.md` — 如有新的局限性/进步/洞察
+
+### Evolution 时间线
+
+- [ ] `me/timeline/YYYY-MM.md` — 创建或更新对应月份文件，添加事件
+- [ ] `me/timeline/index.md` — 月度索引中添加新月份条目（如首次出现该月）
+
+### Evolution 录音索引
+
+- [ ] `me/recordings/index.md` — 录音列表中添加新条目，更新统计数字
+
+### Evolution 知识库
+
+- [ ] `knowledge/领域/xxx.md` — 从录音中提取的行业知识、专业经验写入对应领域文件
+- [ ] `knowledge/index.md` — 知识索引中添加新条目
+- [ ] 运行 `python ~/.claude/scripts/knowledge/knowledge_db.py index` 更新向量索引
+
+### 最终确认
+
+- [ ] `recordings.md` 的 `extracted` 计数与实际写入一致（knowledge/people/timeline/actions）
+- [ ] 所有修改文件的 `last_updated` 时间戳已更新
+- [ ] 待确认的 observations 已提示用户通过 `/me-update` 确认
