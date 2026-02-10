@@ -49,7 +49,16 @@
       "Bash(powershell -ExecutionPolicy Bypass -File:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push)"
+      "Bash(git push)",
+      "WebFetch(domain:immersivetranslate.com)",
+      "WebFetch(domain:chromewebstore.google.com)",
+      "WebFetch(domain:www.deepl.com)",
+      "WebFetch(domain:www.trancy.org)",
+      "Bash(npx:*)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npm view:*)",
+      "WebFetch(domain:www.npmjs.com)",
+      "Bash(npm install:*)"
     ]
   },
   "statusLine": {

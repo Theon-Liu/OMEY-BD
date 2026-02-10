@@ -18,7 +18,10 @@
       "Bash(dir:*)",
       "Bash(findstr:*)",
       "Bash(xxd:*)",
-      "Bash(pip install:*)"
+      "Bash(pip install:*)",
+      "Bash(gh search:*)",
+      "Bash(gh repo view:*)",
+      "WebFetch(domain:openclaw.ai)"
     ]
   },
   "statusLine": {
