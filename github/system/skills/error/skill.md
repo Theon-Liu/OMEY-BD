@@ -3,7 +3,6 @@ name: error
 description: 当用户说"/error"时使用此技能
 allowed-tools: WebSearch, WebFetch(*)
 argument-hint: <error-message>
-disable-model-invocation: true
 ---
 
 ## 参数

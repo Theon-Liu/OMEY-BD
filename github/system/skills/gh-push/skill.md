@@ -3,7 +3,6 @@ name: gh-push
 description: 当用户说"/gh-push"时使用此技能
 allowed-tools: Bash(git:*), Bash(gh:*), Bash(*gh.exe*), Bash(powershell*)
 argument-hint: <commit message>
-disable-model-invocation: true
 ---
 
 ## 参数
@@ -12,13 +11,11 @@ disable-model-invocation: true
 
 ## 任务
 
-快速提交所有更改并推送到 GitHub。
+按项目拆分提交所有更改并推送到 GitHub。
 
 ## 执行步骤
 
 ### 0. 同步全局配置
-
-每次推送前，先同步全局配置到备份仓库：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "D:\CladueProject\github\system\sync-global-config.ps1"
@@ -31,20 +28,29 @@ git status -sb
 git diff --stat
 ```
 
-### 2. 暂存更改
+### 2. 按项目分组提交
 
-```bash
-git add -A
-```
+**核心逻辑**：不要 `git add -A` 一次性暂存。而是：
 
-### 3. 提交
+1. 用 `git status --porcelain` 获取所有变更文件列表
+2. 按**顶层目录**分组（如 `Recording/`、`AIParadigm/`、`api_switch/`）
+   - 根目录下的文件（如 `.obsidian/`）归为 "misc" 组
+3. 对每个分组：
+   a. `git add` 该组的所有文件
+   b. 分析该组的变更内容，生成针对性的 commit message
+   c. `git commit` 该组
+4. commit message 格式：`[项目名] 变更摘要`
+   - 例：`[Recording] 添加录音归档和 MCP 配置`
+   - 例：`[api_switch] 优化项目配置显示，区分子项目路径`
+   - misc 组：`[misc] 更新 workspace 配置`
 
-使用用户提供的消息，如果没有则根据更改生成：
-```bash
-git commit -m "$ARGUMENTS"
-```
+**注意事项**：
+- 如果用户提供了 $ARGUMENTS，仅在只有一个分组时使用它作为 message
+- 多个分组时必须自动生成各自的 message，忽略用户参数
+- 每个 commit message 末尾加 `Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>`
+- 文件路径含中文/空格时用双引号包裹
 
-### 4. 推送
+### 3. 推送
 
 ```bash
 git push
@@ -52,4 +58,4 @@ git push
 
 ## 输出
 
-显示提交的文件和推送结果。
+按组显示每个 commit 的项目名、文件数和 message，最后显示推送结果。

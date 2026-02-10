@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-01-31
+last_updated: 2026-02-10
 ---
 
 # 关系网络
@@ -40,6 +40,13 @@ last_updated: 2026-01-31
 - **价值**：职业建议、行业资源（工业智造/医疗方向招聘）
 - **互动**：2026-02-02 见面聊职业规划
 
+### [[people/xiaoxiaohu|XiaoXiaoHu]]
+
+- **关系**：朋友
+- **背景**：欧美药妆 CEO
+- **需求**：用 AI/RPA 替代助理处理 BD 达播业务流程
+- **相关项目**：Media/dermina
+
 ## 关系索引
 
 | 人物 | 关系 | 领域 | 相关项目 |
@@ -48,3 +55,4 @@ last_updated: 2026-01-31
 | [[people/rongsun\|RongSun]] | 合伙人 | 电商 AI | ShopingAgent/LiangSanShi |
 | [[people/xiaoming\|XiaoMing]] | 朋友 | 直播/网红 | Media/live-ai-assistant |
 | [[people/fangwang\|FangWang]] | 前主管 | 算法/AI创业 | 职业建议 |
+| [[people/xiaoxiaohu\|XiaoXiaoHu]] | 朋友 | 欧美药妆 CEO | Media/dermina |

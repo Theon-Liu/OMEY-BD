@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-02-07
+last_updated: 2026-02-09
 ---
 
 # 个人知识库
@@ -23,6 +23,11 @@ last_updated: 2026-02-07
 | 技术/API逆向 | tech/dingtalk-internal-api.md | 1 | 钉钉文档内部 API 逆向方案（绕过 orgAuthLevelNotEnough） |
 | AI职业/算法定位 | ai-career/algorithm-positioning.md | 1 | 算法工程师在 AI 时代的职业定位（来自 fangwang） |
 | AI职业/工业制造 | ai-career/industrial-manufacturing.md | 1 | 工业制造 AI 落地方向（大小模型结合） |
+| AI职业/垂直模型趋势 | ai-career/vertical-model-training-trend.md | 1 | SFT 场景为什么在减少（基模变强的影响） |
+| AI职业/推荐vs大模型 | ai-career/llm-vs-recsys.md | 1 | 大模型对推荐系统提升有限的原因 |
+| AI职业/电商AI分析 | ai-career/ecommerce-ai-analysis.md | 1 | 电商 AI 算法需求分析（平台vs商家） |
+| AI职业/Agent技术栈 | ai-career/agent-tech-stack.md | 1 | Agent 调度/评测技术栈详解 |
+| AI职业/创业模式 | ai-career/startup-business-model.md | 1 | 创业商业模式判断框架（规模化、闭环） |
 
 <!--
 示例：

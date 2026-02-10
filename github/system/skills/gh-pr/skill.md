@@ -3,7 +3,6 @@ name: gh-pr
 description: 当用户说"/gh-pr"时使用此技能
 allowed-tools: Bash(git:*), Bash(gh:*), Bash(*gh.exe*)
 argument-hint: [title]
-disable-model-invocation: true
 ---
 
 ## 参数

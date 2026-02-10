@@ -83,11 +83,12 @@ disable-model-invocation: true   # true=仅手动触发，false=允许自动调�
 | n8n-update | 更新 n8n 版本 |
 | n8n-workflow | 导出/导入工作流 |
 
-## 开发工具 (8)
+## 开发工具 (9)
 
 | Skill | 说明 |
 |-------|------|
 | clean | 清理临时文件和缓存 |
+| ecosystem-scan | 扫描 AI 工具生态动态，对比现有能力，给出升级建议 |
 | deps | 检查项目依赖更新 |
 | download | 下载文件或资源 |
 | env | 显示当前环境配置 |

@@ -2,7 +2,6 @@
 name: gh-status
 description: 当用户说"/gh-status"时使用此技能
 allowed-tools: Bash(git:*), Bash(gh:*), Bash(*gh.exe*)
-disable-model-invocation: true
 ---
 
 ## 任务

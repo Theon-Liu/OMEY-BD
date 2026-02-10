@@ -3,7 +3,6 @@ name: web
 description: 当用户说"/web"时使用此技能
 allowed-tools: WebSearch, WebFetch(*)
 argument-hint: <keywords>
-disable-model-invocation: true
 ---
 
 ## 参数

@@ -49,3 +49,9 @@
 |------|------|------|
 | read_doc.py | `python ~/.claude/scripts/dingtalk/read_doc.py <URL或UUID> [--raw] [--save out.txt]` | 读取钉钉文档内容（内部API+cookie认证） |
 | refresh_cookie.js | `node ~/.claude/scripts/dingtalk/refresh_cookie.js` | 刷新钉钉 alidocs cookie |
+
+## Hooks（自动触发）
+| 脚本 | 触发事件 | 说明 |
+|------|---------|------|
+| session_start.py | SessionStart | 记录会话开始时间戳 |
+| notify_hook.py | Stop / PostToolUseFailure | 长任务完成或 API 错误时推送微信通知 |

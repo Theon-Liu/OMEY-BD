@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Claude Code 通知 hook
+
+根据事件类型决定是否推送 Server酱通知：
+- Stop: 任务完成，耗时超过 2 分钟才推送
+- PostToolUseFailure: Bash 命令失败，包含关键错误时推送
+"""
+
+import json
+import sys
+import os
+import time
+
+SCRIPTS_DIR = os.path.expanduser("~/.claude/scripts/utils")
+sys.path.insert(0, SCRIPTS_DIR)
+from notify import send  # noqa: E402
+
+THRESHOLD_SECONDS = 120  # 2 分钟阈值
+
+
+def get_session_start_time(session_id: str) -> float:
+    """读取会话开始时间"""
+    ts_file = os.path.join(
+        os.environ.get("TEMP", "/tmp"),
+        f"claude_session_{session_id}.ts",
+    )
+    try:
+        with open(ts_file, "r") as f:
+            return float(f.read().strip())
+    except Exception:
+        return 0.0
+
+
+def format_duration(seconds: float) -> str:
+    """格式化耗时"""
+    m, s = divmod(int(seconds), 60)
+    if m > 0:
+        return f"{m}分{s}秒"
+    return f"{s}秒"
+
+
+def is_api_error(error_text: str) -> bool:
+    """检测是否为付费 API 余额/认证错误"""
+    keywords = ["401", "403", "429", "quota", "rate limit",
+                "insufficient", "balance", "expired"]
+    lower = error_text.lower()
+    return any(k in lower for k in keywords)
+
+
+def handle_stop(data: dict):
+    """Stop 事件：任务完成，超过阈值才推送"""
+    session_id = data.get("session_id", "unknown")
+    start_time = get_session_start_time(session_id)
+    if start_time == 0.0:
+        return
+
+    elapsed = time.time() - start_time
+    if elapsed < THRESHOLD_SECONDS:
+        return
+
+    duration = format_duration(elapsed)
+    cwd = data.get("cwd", "")
+    project = os.path.basename(cwd) if cwd else "未知项目"
+    send("Claude 任务完成", f"**项目**: {project}\n**耗时**: {duration}")
+
+
+def handle_failure(data: dict):
+    """PostToolUseFailure 事件：命令失败时推送"""
+    tool_input = data.get("tool_input", {})
+    tool_result = data.get("tool_result", {})
+
+    command = ""
+    if isinstance(tool_input, dict):
+        command = tool_input.get("command", "")
+
+    error = ""
+    if isinstance(tool_result, dict):
+        error = tool_result.get("stderr", "") or tool_result.get("error", "")
+    elif isinstance(tool_result, str):
+        error = tool_result
+
+    # 只在检测到 API 错误时推送，普通命令失败不推送
+    if is_api_error(error):
+        send("API 错误告警", f"**命令**: `{command[:80]}`\n**错误**: {error[:200]}")
+
+
+def main():
+    try:
+        data = json.loads(sys.stdin.read())
+    except Exception:
+        return
+
+    event = data.get("hook_event_name", "")
+
+    if event == "Stop":
+        handle_stop(data)
+    elif event == "PostToolUseFailure":
+        handle_failure(data)
+
+
+if __name__ == "__main__":
+    main()

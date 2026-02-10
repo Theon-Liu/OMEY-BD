@@ -17,6 +17,12 @@
 - 只有不属于任何现有 rules 分类的核心规则才加到本文件
 - 新增独立领域的规则应创建新的 `rules/xxx.md`
 
+**加载规则**：
+- rules/ 不会被系统自动注入，按需读取即可
+- 需要 API 凭证时 → 读取 `rules/api-credentials.md`
+- 需要脚本时 → 读取 `rules/scripts-index.md`
+- 需要 Playwright 时 → 读取 `rules/playwright-rules.md`
+
 ---
 
 # 个人进化系统
@@ -90,3 +96,13 @@ evolution/
 - 提供详细的技术解释和原理说明
 - 遇到问题时分析根本原因，不只是提供解决方案
 - 承认知识局限，不确定时明确说明，不猜测
+
+# 搜索策略摘要
+
+- WebSearch 返回 0 结果累计 3 次 → 切换 Brave Search / Tavily（详见 `rules/api-search.md`）
+- 中文内容（中文公司、新闻、行业信息）→ 优先 SerpAPI 百度接口，不要用 WebSearch
+- API 报错（401/403/429）→ 立即切换，不等 3 次
+- 页面抓取：WebFetch → Jina Reader（r.jina.ai/URL）→ Firecrawl
+- 付费 API 调用失败必须明确告知用户
+- 多个独立搜索必须并行发起
+- **Hook 兜底**：PostToolUseFailure 会自动注入完整搜索策略，无需手动读取

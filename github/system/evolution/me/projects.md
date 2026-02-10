@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-01-31
+last_updated: 2026-02-10
 ---
 
 # 项目进展总览
@@ -12,7 +12,7 @@ last_updated: 2026-01-31
 
 | 项目 | 状态 | 优先级 | 下一步 |
 |------|------|--------|--------|
-| Evolution | 开发中 | 高 | 完善 me-update 流程 |
+| Evolution | 开发中 | 高 | 知识库向量搜索已完成（LanceDB），继续完善 |
 | Recording | 开发中 | 中 | 钉钉文档读取已完成，待处理更多录音 |
 | github | 维护中 | 中 | 持续同步配置 |
 
@@ -23,6 +23,7 @@ last_updated: 2026-01-31
 | Medicine/competition | XinYeWang | MVP完成 | 高 | 实际使用验证 |
 | Crawling/medicine | XinYeWang | 待开发 | 中 | 确定爬取目标 |
 | Media/live-ai-assistant | XiaoMing | MVP完成 | 中 | 部署测试 |
+| Media/dermina | XiaoXiaoHu | 评估中 | 中 | 确认需求细节，选定技术方案 |
 | ShopingAgent/LiangSanShi | RongSun | 方案设计中 | 高 | 完成工作流搭建 |
 
 ### 创业相关
@@ -56,4 +57,6 @@ last_updated: 2026-01-31
 
 ## 更新日志
 
+- **2026-02-10**：新增 Media/dermina（帮 XiaoXiaoHu 评估 BD 自动化方案）
+- **2026-02-09**：Evolution 知识库向量搜索完成；me-update 与 knowledge 统一入口
 - **2026-01-31**：初始化项目全景

@@ -2,7 +2,6 @@
 name: api
 description: 当用户说"/api"时使用此技能
 allowed-tools: WebSearch, WebFetch(*)
-disable-model-invocation: true
 ---
 
 ## 参数
