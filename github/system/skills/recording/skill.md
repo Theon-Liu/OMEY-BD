@@ -5,132 +5,185 @@ description: 当用户说"处理录音"、"提取这个录音"、"分析会议�
 
 # 处理录音转录
 
-从录音转录文本中提取有价值的信息，写入个人进化系统。
+从录音链接或转录文本中提取信息，写入 Recording 项目和个人进化系统。
 
-## 能力边界
+## 项目位置
 
-**我能做的**：
-- 从飞书/钉钉链接自动获取转录文本
-- 处理转录后的文本文件
-- 识别标注的说话人（如 "说话人 1"、"张三：..."）
-- 提取知识点、决策、行动项
-- 归类到对应的档案文件
+- 录音项目：`D:\CladueProject\Recording\`
+- 进化系统：`~/.claude/evolution/`
+- API 凭证：`~/.claude/rules/api-credentials.md`
 
-**我不能做的**：
-- 直接处理音频文件
-- 区分不同人的声音
-- 自动转录
+## 输入方式
 
-## 录音文件位置
+用户可能提供：
+1. **飞书链接**（`my.feishu.cn/docx/{id}`）→ 自动获取
+2. **本地文件路径** → 直接读取
+3. **直接粘贴文本** → 直接处理
 
-`D:\CladueProject\Recording\`
+用户通常会同时提供**说话人映射**（如"说话人1是me，说话人2是RongSun"）。
+如果没提供，先读取转录内容，根据对话内容推测后向用户确认。
 
-## 支持的链接类型
+## 执行流程
 
-| 平台 | 链接格式 | 获取方式 |
-|------|----------|----------|
-| 飞书文档 | `my.feishu.cn/docx/{id}` | 飞书 API |
-| 飞书智能纪要 | `my.feishu.cn/docx/{id}` | 飞书 API |
-| 飞书文字记录 | `my.feishu.cn/docx/{id}` | 飞书 API |
-| 钉钉 | 待配置 | - |
+### Step 1：获取转录内容
 
-## 执行步骤
+**飞书链接处理**：
 
-### 0. 获取转录内容（如果是链接）
+```python
+import requests, json, os
 
-如果用户提供飞书链接：
-1. 从 URL 提取 doc_id
-2. 获取 tenant_access_token（参考全局 CLAUDE.md 中的 API 配置）
-3. 调用 API 获取文档内容
-4. 如果文档中有"文字记录"链接，继续获取完整转录
+# 1. 获取 token（凭证见 rules/api-credentials.md）
+resp = requests.post('https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal',
+    json={'app_id': APP_ID, 'app_secret': APP_SECRET})
+token = resp.json()['tenant_access_token']
 
-### 1. 确认输入
+# 2. 从 URL 提取 doc_id（my.feishu.cn/docx/{doc_id}?...）
+# 3. 读取文档内容
+resp = requests.get(f'https://open.feishu.cn/open-apis/docx/v1/documents/{doc_id}/raw_content',
+    headers={'Authorization': f'Bearer {token}'})
+content = resp.json()['data']['content']
 
-询问用户：
-- 转录文本文件路径 / 链接 / 直接粘贴内容
-- 录音基本信息：日期、主题
-- **说话人身份映射**：录音中的"说话人 1/2/3"分别是谁
-
-### 2. 分析转录文本
-
-从文本中识别：
-
-| 类型 | 说明 | 目标位置 |
-|------|------|----------|
-| 知识点 | AI 不知道的行业 know-how | `knowledge/[domain]/` |
-| 人物信息 | 新认识的人、他人背景更新 | `people/[name].md` |
-| 项目信息 | 项目状态、决策、进展 | `me/projects.md` |
-| 用户相关 | 用户的想法、决定、状态 | `me/PROFILE.md` 等 |
-| 时间线事件 | 重要事件、里程碑 | `me/timeline/` |
-| 行动项 | 待办事项、承诺 | 提示用户记录 |
-
-### 3. 展示提取结果
-
-```
-从录音中提取到以下信息：
-
-## 知识点（3条）
-1. [医药] 管线评估时，Phase 2 的成功率通常看... | 来源：XinYeWang
-2. [电商] 供应商谈判的行业惯例是... | 来源：RongSun
-3. ...
-
-## 人物信息（1条）
-- 新认识：LiSi，某公司 CEO，专注于...
-
-## 时间线事件（1条）
-- 决定启动 XX 项目
-
-确认要写入的条目（输入序号，如 1,2,3 或 all）：
+# 4. 获取文档块（查找内嵌的"文字记录"链接）
+resp = requests.get(f'https://open.feishu.cn/open-apis/docx/v1/documents/{doc_id}/blocks',
+    headers={'Authorization': f'Bearer {token}'}, params={'page_size': 500})
+# 在 blocks 中搜索 type=text 且包含 feishu.cn/docx/ 的链接
 ```
 
-### 4. 写入档案
+**Windows 编码注意**：API 返回的中文内容必须保存为 UTF-8 文件再用 Read 工具读取，不能直接在 Bash 输出中显示（GBK 编码问题）。
 
-根据用户确认，写入对应文件：
-- 知识点 → `knowledge/[domain]/[topic].md`
-- 人物 → `people/[name].md`
-- 时间线 → `me/timeline/YYYY-MM.md`
-- 其他 → 对应档案文件
+**文档结构**：飞书智能纪要通常包含 AI 摘要 + "文字记录"链接。摘要是 summary，文字记录是完整 transcript。两者都要获取。
 
-### 5. 记录录音元信息
+### Step 2：保存原始文档
 
-在 `me/recordings/index.md` 添加记录：
+保存到 `raw_recording/YYYY-MM-DD_slug/`：
+- `summary.md` — AI 摘要/纪要
+- `transcript.md` — 完整转录文本
+
+slug 命名规则：英文小写，用连字符，概括录音主题（如 `personal-career-sharing`、`ai-course-business-collab`）。
+
+### Step 3：创建详细档案
+
+创建 `archives/YYYY-MM-DD_slug.md`，包含：
 
 ```markdown
-| 日期 | 主题 | 参与者 | 提取条目 |
-|------|------|--------|----------|
-| 2026-01-31 | XX会议 | A, B, C | 知识3, 人物1 |
+---
+id: YYYY-MM-DD_slug
+date: YYYY-MM-DD
+duration: ~Xm
+participants: [person1, person2]
+type: 闲聊/业务讨论/咨询
+tags: [tag1, tag2]
+last_updated: YYYY-MM-DD
+---
+
+# 标题
+
+## 背景
+一段话说明录音背景
+
+## 对话结构
+按时间/主题分阶段分析，每阶段包含：
+- 阶段标题和时间范围
+- 关键内容摘要
+- 重要发言归属（谁说的什么）
+
+## 关键信息提取
+表格形式列出对用户有价值的信息
+
+## 金句
+原文摘录有价值的发言（标注说话人）
 ```
 
-## 知识归类规则
+### Step 4：更新录音索引（recordings.md）
 
-| 领域关键词 | 目标目录 |
-|------------|----------|
-| 医药、管线、临床、投资 | `knowledge/medicine/` |
-| 电商、供应链、运营 | `knowledge/ecommerce/` |
-| AI、模型、prompt | `knowledge/ai/` |
-| 其他 | 根据内容创建新领域 |
+在 `D:\CladueProject\Recording\recordings.md` 对应月份下添加条目：
+
+```yaml
+id: YYYY-MM-DD_slug
+date: YYYY-MM-DD
+duration: ~Xm
+status: processed
+links:
+  main: 原始链接
+  transcript: 转录文档链接（如有）
+  raw: raw_recording/YYYY-MM-DD_slug/
+  detail: archives/YYYY-MM-DD_slug.md
+speaker_map:
+  说话人 1: person_id
+  说话人 2: person_id
+extracted:
+  knowledge: N
+  people: N
+  timeline: N
+  actions: N
+```
+
+后面跟：**背景**（一句话）、**关键结论**（3-5条）、**行动项**、详细档案链接。
+
+### Step 5：更新 Evolution 人物档案
+
+对录音中提到的每个人物（`~/.claude/evolution/people/`）：
+- 补充新信息（职业经历、观点、背景）
+- 更新时间线表格
+- 新人物需先创建档案，再更新 `relationships.md`
+
+### Step 6：更新用户档案
+
+- `me/PROFILE.md` — 近期经历中添加事件
+- `me/observations.md` — 不确定的信息写入待确认区
+- `me/patterns.md` — 如发现新的思维/行为模式
+- `me/growth.md` — 如有新的局限性/进步/洞察
+
+### Step 7：更新时间线
+
+- `me/timeline/YYYY-MM.md` — 添加事件（不存在则创建）
+- `me/timeline/index.md` — 如首次出现该月份，添加索引
+
+### Step 8：更新录音索引
+
+- `me/recordings/index.md` — 添加条目，更新总数
+
+### Step 9：提取知识条目
+
+从录音中提取 AI 不知道的行业 know-how，写入 `knowledge/[domain]/`：
+- 每个知识点一个文件，遵循知识条目模板
+- 更新 `knowledge/index.md`
+- 运行向量索引：`python ~/.claude/scripts/knowledge/knowledge_db.py index`
+
+### Step 10：核对检查清单
+
+完整检查清单见 `D:\CladueProject\Recording\CLAUDE.md` 的"处理完成检查清单"。
+逐项核对，向用户展示完成状态。
 
 ## 质量标准
 
 **应该提取**：
-- AI 训练数据中可能没有的行业经验
-- 具体的操作方法、判断标准
-- 人际关系、背景信息
-- 重要决策和原因
-- 他人对用户的反馈和建议（写入用户成长档案）
-- 他人的观点、经验（写入对应人物档案）
+- AI 训练数据中没有的行业经验、操作方法、判断标准
+- 人物背景、职业经历、观点（写入对应 people 档案）
+- 用户的决策、状态变化、重要事件
+- 他人对用户的反馈和建议（写入 growth.md）
+- 行动项和承诺
 
 **不应该提取**：
 - 通用知识（AI 已经知道的）
-- 临时性的闲聊内容
-- 敏感的个人隐私（除非用户要求）
+- 纯闲聊无信息量的内容
+- 用户明确说是假的/不准确的信息
 
-## 说话人处理
+**不确定的信息**：写入 `observations.md` 待确认区，不直接写入正式档案。
 
-录音转录通常标记为"说话人 1"、"说话人 2"等，需要用户确认身份：
+## 常见问题
 
-1. 首次处理时询问每个说话人的真实身份
-2. 根据身份将信息归档到正确位置：
-   - 用户本人的发言 → 分析用户的想法、决策
-   - 他人的发言 → 提取知识点、建议，写入对应人物档案
-3. 记录说话人映射，方便后续同一录音系列的处理
+| 问题 | 解决 |
+|------|------|
+| Bash 输出中文乱码 | 保存为 UTF-8 文件，用 Read 工具读取 |
+| 飞书妙记链接（`*.feishu.cn/minutes/`） | 需额外权限，目前不可用，提示用户用 docx 链接 |
+| 文档中找不到转录链接 | 用 blocks API 搜索内嵌链接 |
+| 向量索引超时 | 不阻塞流程，提示用户手动运行 |
+| 新人物不在 recordings.md 常用说话人中 | 先创建 people 档案，再添加到常用说话人表 |
+
+## 说话人映射
+
+`recordings.md` 顶部维护常用说话人表。新人物处理流程：
+1. 在 `~/.claude/evolution/people/` 创建档案
+2. 在 `relationships.md` 添加关系条目
+3. 在 `recordings.md` 常用说话人表添加（如果会反复出现）

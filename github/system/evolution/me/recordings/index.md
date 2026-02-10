@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-02-10
+last_updated: 2026-02-11
 ---
 
 # 录音档案索引
@@ -58,11 +58,13 @@ tags: [标签]
 | 日期 | 标题 | 参与者 | 关联项目 |
 |------|------|--------|----------|
 | 2025-11-14 | 算法行业分享与 AI 创业探讨 | me, rongsun, binhou | Recording |
+| 2025-12-10 | 个人生活与职业发展经历分享 | me, rongsun, binhou | Recording |
+| 2025-12-17 | AI课程业务与合作方案详谈 | me, binhou, rongsun | Recording |
 | 2026-01-30 | 合伙人谈判 | me, rongsun, binhou | Recording |
 | 2026-02-02 | 职业规划咨询 | me, fangwang | Recording |
 
 ## 统计
 
-- 总数：3
+- 总数：5
 - 最早：2025-11-14
 - 最近：2026-02-02

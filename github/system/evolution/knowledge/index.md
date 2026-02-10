@@ -31,8 +31,11 @@ last_updated: 2026-02-11
 | AI职业/创业模式 | ai-career/startup-business-model.md | 1 | 创业商业模式判断框架（规模化、闭环） |
 | AI职业/高阶能力 | ai-career/algo-senior-capability.md | 1 | 算法7→8的关键：发现和定义问题（来自自身经验） |
 | AI职业/业务决定天花板 | ai-career/business-determines-algo-ceiling.md | 1 | 业务模式决定算法高度（拼多多vs淘宝/饿了么对比） |
+| AI职业/课程商业模式 | ai-career/ai-course-business-model.md | 1 | AI 课程工厂商业模式（产品矩阵、竞品、关键逻辑） |
+| AI职业/创业利益分配 | ai-career/startup-equity-structure.md | 1 | 创业公司利益分配层级结构（薪酬→提成→股权） |
 | 电商/微信小店Scraper | ecommerce/wechat-store-scraper.md | 15 | 完整技术链路、Shadow DOM穿透、弹窗关闭、Cookie管理、popover提取、频率限制、方法论 |
 | 电商/友望数据Scraper | ecommerce/youwang-scraper.md | 7 | 双页面系统、登录检测、Element UI选择器、联系方式提取、Tab累积、BD流程、跨平台对比 |
+| 新媒体/RongSun创业经验 | new-media/rongsun-experience.md | 1 | 微博网红经济早期、生鲜电商教训、IP变现、小红书种草鼻祖经验 |
 
 <!--
 示例：
