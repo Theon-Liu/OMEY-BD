@@ -1,4 +1,5 @@
 """LLM and proxy configuration - loads from .env"""
+from __future__ import annotations
 
 import os
 from pathlib import Path

@@ -1,4 +1,5 @@
 """PipelineState definition - based on TLL-018 normalized JSON schema"""
+from __future__ import annotations
 
 from typing import TypedDict, Annotated
 from operator import add

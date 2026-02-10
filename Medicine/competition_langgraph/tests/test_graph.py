@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch, MagicMock
 
 # Paths
-BASE = Path(__file__).parent.parent.parent
+BASE = Path(__file__).parent.parent.parent / "competition"
 STATE3_PATH = BASE / "outputs" / "TLL-018" / "TLL-018_state3_normalized.json"
 
 # Sample seller material for TLL-018
@@ -51,7 +51,7 @@ class TestParseInput:
     """Test parse_input node with mocked LLM."""
 
     def test_parse_extracts_fields(self):
-        from pipeline.nodes.parse_input import parse_input
+        from competition_langgraph.nodes.parse_input import parse_input
 
         fake_response = json.dumps({
             "asset_name": "TLL-018",
@@ -77,7 +77,7 @@ class TestParseInput:
         mock_llm = MagicMock()
         mock_llm.invoke.return_value = _mock_llm_response(fake_response)
 
-        with patch("pipeline.nodes.parse_input.get_llm", return_value=mock_llm):
+        with patch("competition_langgraph.nodes.parse_input.get_llm", return_value=mock_llm):
             state = {"raw_input": TLL018_SELLER_INPUT}
             result = parse_input(state)
 
@@ -91,13 +91,13 @@ class TestQualityCheck:
     """Test quality_check routing logic."""
 
     def test_forces_report_at_max_retry(self):
-        from pipeline.nodes.quality_check import quality_check
+        from competition_langgraph.nodes.quality_check import quality_check
 
         fake_resp = json.dumps({"decision": "retry", "reason": "test"})
         mock_llm = MagicMock()
         mock_llm.invoke.return_value = _mock_llm_response(fake_resp)
 
-        with patch("pipeline.nodes.quality_check.get_llm", return_value=mock_llm):
+        with patch("competition_langgraph.nodes.quality_check.get_llm", return_value=mock_llm):
             state = {"retry_count": 3, "missing_info": ["ACR70"]}
             result = quality_check(state)
 
@@ -108,7 +108,7 @@ class TestAdapters:
     """Test tool adapters with mocked HTTP."""
 
     def test_pubmed_xml_parsing(self):
-        from pipeline.tools.adapters import _parse_pubmed_xml
+        from competition_langgraph.tools.adapters import _parse_pubmed_xml
 
         xml = """<?xml version="1.0"?>
         <PubmedArticleSet>
@@ -151,7 +151,7 @@ class TestStateSchema:
             ref = json.load(f)
 
         # Verify our state covers the key fields from reference
-        from pipeline.state import PipelineState
+        from competition_langgraph.state import PipelineState
         annotations = PipelineState.__annotations__
 
         assert "asset_name" in annotations

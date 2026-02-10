@@ -1,4 +1,5 @@
 """Graph construction - assemble nodes with conditional edges and parallel search"""
+from __future__ import annotations
 
 from langgraph.graph import StateGraph, END
 from langgraph.types import Send

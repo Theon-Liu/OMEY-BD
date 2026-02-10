@@ -1,4 +1,4 @@
-"""CLI entry point: python -m pipeline <input_file>"""
+"""CLI entry point: python -m competition_langgraph <input_file>"""
 
 import sys
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python -m pipeline <input_file>")
+        print("Usage: python -m competition_langgraph <input_file>")
         print("  input_file: path to seller materials (txt/md)")
         sys.exit(1)
 

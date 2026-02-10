@@ -1,4 +1,5 @@
 """Adapters for existing mcp_server/tools - adds proxy support and PubMed XML parsing"""
+from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 import requests
