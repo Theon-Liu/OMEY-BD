@@ -16,7 +16,24 @@
       "WebSearch",
       "WebFetch(domain:github.com)",
       "Bash(python:*)",
-      "Bash(cmd /c \"chcp 65001 >nul && python -X utf8 -c \"\"import sys; sys.stdout.reconfigure\\(encoding=''utf-8''\\); from docx import Document; doc = Document\\(r''D:\\\\CladueProject\\\\Media\\\\dermina\\\\鸥美达播BD业务流程.docx''\\); [print\\(f''{i}: {p.text}''\\) for i, p in enumerate\\(doc.paragraphs\\) if p.text.strip\\(\\)]\"\"\")"
+      "Bash(cmd /c \"chcp 65001 >nul && python -X utf8 -c \"\"import sys; sys.stdout.reconfigure\\(encoding=''utf-8''\\); from docx import Document; doc = Document\\(r''D:\\\\CladueProject\\\\Media\\\\dermina\\\\鸥美达播BD业务流程.docx''\\); [print\\(f''{i}: {p.text}''\\) for i, p in enumerate\\(doc.paragraphs\\) if p.text.strip\\(\\)]\"\"\")",
+      "WebFetch(domain:www.yingdao.com)",
+      "WebFetch(domain:blog.csdn.net)",
+      "WebFetch(domain:r.jina.ai)",
+      "Bash(dir:*)",
+      "Bash(find:*)",
+      "WebFetch(domain:store.weixin.qq.com)",
+      "WebFetch(domain:open.feishu.cn)",
+      "Bash(pip show:*)",
+      "Bash(pip install:*)",
+      "Bash(playwright install:*)",
+      "Bash(wc:*)",
+      "Bash(ls:*)",
+      "Bash(more:*)",
+      "Bash(cd:*)",
+      "Bash(timeout:*)",
+      "Bash(ping:*)",
+      "Bash(if not exist \"C:\\\\Users\\\\24234\\\\.claude\\\\evolution\\\\knowledge\\\\ecommerce\" mkdir \"C:\\\\Users\\\\24234\\\\.claude\\\\evolution\\\\knowledge\\\\ecommerce\")"
     ]
   },
   "statusLine": {

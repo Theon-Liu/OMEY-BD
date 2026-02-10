@@ -1,0 +1,9 @@
+data/cookies.json
+data/*.png
+data/*.txt
+data/*.json
+data/__pycache__/
+data/check_dom.py
+data/localstorage.json
+__pycache__/
+*.pyc
