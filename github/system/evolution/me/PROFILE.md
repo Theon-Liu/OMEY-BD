@@ -1,6 +1,6 @@
 ---
-last_updated: 2026-02-10
-version: 6
+last_updated: 2026-02-11
+version: 7
 ---
 
 # 个人档案
@@ -18,8 +18,10 @@ version: 6
 
 - **专业背景**：推荐算法、营销算法工程师出身，毕业工作三年，算法是核心技能
 - **工作经历**：饿了么推荐 → 跟徐龙转营销 → 2025年7月底辞职
+- **本科经历**：运营过户外俱乐部，原本不打算纯做技术，被迫多面发展（数据、开发、算法都做）
+- **自我定位**：在同事中算"懂业务"的技术人
 - **家在上海**：来杭州约一个月（截至2026-02）
-- **个人经历**：之前结过婚又离婚，受影响后想出来创业
+- **个人经历**：前妻 [[people/eula|Eula]]（自媒体公司创业者），离婚后受刺激决心辞职创业
 - **当前状态**：与 rongsun 试合作中，诉求是成为合伙人而非员工
 - **核心顾虑**：一直做 n8n/AI 培训等浅层技能会导致算法能力退化贬值（算法工程师市场价值远高于普通开发者）
 - **业务顾虑**：对医药管线项目的商业化路径不确定（卖给谁、怎么定价）
@@ -31,6 +33,8 @@ version: 6
 
 - 2025-07：从饿了么辞职
 - 2025-10~12：处理家庭事务
+- 2025-10~11：帮朋友做跨境选品/爬数据，补 AI 相关知识
+- 2025-11-14：与 rongsun、binhou 线下交流算法行业和 AI 创业方向（杭州余杭）
 - 2026-01：与 rongsun 试合作一个月，无薪交付两家电商 n8n 工作流
 - 2026-01-30：合伙人谈判不顺利，未拿到合伙人协议
 - **业务模式**：一周一家公司5万，合伙人（淘宝大学讲师）抽走50%
@@ -47,6 +51,7 @@ version: 6
 ## 技能与工具
 
 - **核心技能**：推荐算法、营销算法（3年经验，市场价值高）
+- **AIGC 工具**：早期接触过 stable diffusion / ComfyUI，中间一段时间没关注
 - **逆向工程**：能通过 Playwright 抓包、分析网络请求/WebSocket，发现并利用未公开的内部 API（如钉钉 alidocs 内部 API）；能分析微前端架构（micro-app Shadow DOM）并找到穿透方案
 - **开发环境**：Windows + Docker Desktop
 - **技术栈**：Python、Node.js
@@ -78,6 +83,7 @@ version: 6
 | 项目                       | 帮谁             | 目的         |
 | ------------------------ | -------------- | ---------- |
 | Medicine/competition     | [[people/xinyewang\|XinYeWang]]（女朋友） | 医药管线评估系统   |
+| Medicine/general         | [[people/xinyewang\|XinYeWang]]（女朋友） | 医药合同/协议文档处理（OCR转文字） |
 | Crawling/medicine        | [[people/xinyewang\|XinYeWang]]（女朋友） | 医药数据爬虫     |
 | Media/live-ai-assistant  | [[people/xiaoming\|XiaoMing]]（朋友）   | 直播 AI 问答助手 |
 | ShopingAgent/LiangSanShi | [[people/rongsun\|RongSun]]（合伙人）   | 电商 AI 工作流  |

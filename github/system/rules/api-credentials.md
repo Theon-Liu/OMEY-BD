@@ -19,7 +19,8 @@ app_secret: TnVYLyEhHrPwp6l1uK5YHhwjj5dcYGMS
 ```
 
 **已验证可访问的多维表格**：
-- 鸥美达人采集表：`Q5Uhbc3HWaM2WRsnHofcYJ2Pnlb`（table_id: `tblghRO1MA0zatgz`）
+- 鸥美达人采集表（scraper）：`Q5Uhbc3HWaM2WRsnHofcYJ2Pnlb`（table_id: `tblghRO1MA0zatgz`）
+- 友望达人采集表（youwang）：`VgFVbKTQ1aIxsHsZTLNclydAnGg`（table_id: `tbly6TXUAJWaNQhN`）
 
 **获取 Token**：
 ```bash
@@ -74,6 +75,16 @@ requests.get('https://api.dingtalk.com/v1.0/doc/workspaces',
 ```
 
 **待开通权限**：需在开发者后台 → 应用 → 权限管理中搜索"知识库"/"文档"确认实际 scope 名称
+
+## 友望数据（youwant.cn）
+
+直播带货榜达人数据平台，用于 dermina 项目达人采集。
+
+```yaml
+phone: "13764558487"
+password: "yzj123456"
+网址: https://www.youwant.cn
+```
 
 > 搜索类 API（Brave、Tavily、SerpAPI）见 `rules/api-search.md`
 > 工具类 API（Firecrawl、Server酱）见 `rules/api-tools.md`

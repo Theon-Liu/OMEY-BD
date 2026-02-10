@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-02-10
+last_updated: 2026-02-11
 ---
 
 # 个人知识库
@@ -29,6 +29,8 @@ last_updated: 2026-02-10
 | AI职业/电商AI分析 | ai-career/ecommerce-ai-analysis.md | 1 | 电商 AI 算法需求分析（平台vs商家） |
 | AI职业/Agent技术栈 | ai-career/agent-tech-stack.md | 1 | Agent 调度/评测技术栈详解 |
 | AI职业/创业模式 | ai-career/startup-business-model.md | 1 | 创业商业模式判断框架（规模化、闭环） |
+| AI职业/高阶能力 | ai-career/algo-senior-capability.md | 1 | 算法7→8的关键：发现和定义问题（来自自身经验） |
+| AI职业/业务决定天花板 | ai-career/business-determines-algo-ceiling.md | 1 | 业务模式决定算法高度（拼多多vs淘宝/饿了么对比） |
 | 电商/微信小店Scraper | ecommerce/wechat-store-scraper.md | 15 | 完整技术链路、Shadow DOM穿透、弹窗关闭、Cookie管理、popover提取、频率限制、方法论 |
 | 电商/友望数据Scraper | ecommerce/youwang-scraper.md | 7 | 双页面系统、登录检测、Element UI选择器、联系方式提取、Tab累积、BD流程、跨平台对比 |
 

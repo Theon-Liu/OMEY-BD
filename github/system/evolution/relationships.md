@@ -47,6 +47,12 @@ last_updated: 2026-02-10
 - **需求**：用 AI/RPA 替代助理处理 BD 达播业务流程
 - **相关项目**：Media/dermina
 
+### [[people/eula|Eula]]
+
+- **关系**：前妻（已离婚）
+- **背景**：自媒体公司创业者，孵化内容，对业务非常了解
+- **影响**：离婚是用户辞职创业的重要催化剂，认为用户在舒适圈无成长
+
 ## 关系索引
 
 | 人物 | 关系 | 领域 | 相关项目 |
@@ -56,3 +62,4 @@ last_updated: 2026-02-10
 | [[people/xiaoming\|XiaoMing]] | 朋友 | 直播/网红 | Media/live-ai-assistant |
 | [[people/fangwang\|FangWang]] | 前主管 | 算法/AI创业 | 职业建议 |
 | [[people/xiaoxiaohu\|XiaoXiaoHu]] | 朋友 | 欧美药妆 CEO | Media/dermina |
+| [[people/eula\|Eula]] | 前妻 | 自媒体创业 | - |
