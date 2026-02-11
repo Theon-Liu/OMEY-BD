@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-02-10
+last_updated: 2026-02-11
 ---
 
 # 项目进展总览
@@ -24,7 +24,7 @@ last_updated: 2026-02-10
 | Medicine/general | XinYeWang | 进行中 | 中 | 逸达-金赛合作协议已OCR转Markdown（115页） |
 | Crawling/medicine | XinYeWang | 待开发 | 中 | 确定爬取目标 |
 | Media/live-ai-assistant | XiaoMing | MVP完成 | 中 | 部署测试 |
-| Media/dermina | XiaoXiaoHu | 开发中 | 中 | 友望 scraper 已完成（登录+月榜+提取+联系方式），待测试飞书写入和多页采集 |
+| Media/dermina | XiaoXiaoHu | 交付中 | 中 | scraper_wxstore 已打包 exe（全字段采集+飞书去重+自动翻页），待用户实际使用验证 |
 | ShopingAgent/LiangSanShi | RongSun | 方案设计中 | 高 | 完成工作流搭建 |
 
 ### 创业相关
@@ -58,6 +58,7 @@ last_updated: 2026-02-10
 
 ## 更新日志
 
+- **2026-02-11**：dermina scraper 打包 exe 交付（全字段采集18字段、飞书去重翻页、PyInstaller 打包）
 - **2026-02-10**：Medicine/general 新增，逸达-金赛合作协议扫描版PDF（115页）OCR转Markdown完成
 - **2026-02-10**：dermina 友望 scraper 完成（登录检测+月榜切换+列表提取+联系方式正则提取），知识库新增 7 条踩坑经验
 - **2026-02-10**：dermina scraper MVP 完成（登录+弹窗+Shadow DOM穿透+数据提取+飞书写入）

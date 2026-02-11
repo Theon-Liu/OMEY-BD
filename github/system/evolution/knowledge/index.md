@@ -33,8 +33,8 @@ last_updated: 2026-02-11
 | AI职业/业务决定天花板 | ai-career/business-determines-algo-ceiling.md | 1 | 业务模式决定算法高度（拼多多vs淘宝/饿了么对比） |
 | AI职业/课程商业模式 | ai-career/ai-course-business-model.md | 1 | AI 课程工厂商业模式（产品矩阵、竞品、关键逻辑） |
 | AI职业/创业利益分配 | ai-career/startup-equity-structure.md | 1 | 创业公司利益分配层级结构（薪酬→提成→股权） |
-| 电商/微信小店Scraper | ecommerce/wechat-store-scraper.md | 15 | 完整技术链路、Shadow DOM穿透、弹窗关闭、Cookie管理、popover提取、频率限制、方法论 |
-| 电商/友望数据Scraper | ecommerce/youwang-scraper.md | 7 | 双页面系统、登录检测、Element UI选择器、联系方式提取、Tab累积、BD流程、跨平台对比 |
+| 电商/微信小店Scraper | ecommerce/wechat-store-scraper.md | 15 | 完整技术链路、Shadow DOM穿透、弹窗关闭、Cookie管理、popover提取、频率限制、方法论（模块: scraper_wxstore） |
+| 电商/友望数据Scraper | ecommerce/youwang-scraper.md | 7 | 双页面系统、登录检测、Element UI选择器、联系方式提取、Tab累积、BD流程、跨平台对比（模块: scraper_youwang） |
 | 新媒体/RongSun创业经验 | new-media/rongsun-experience.md | 1 | 微博网红经济早期、生鲜电商教训、IP变现、小红书种草鼻祖经验 |
 | AI职业/RongSun创业路径 | ai-career/rongsun-startup-path.md | 1 | "铲子论"创业模式（培训切入→了解业务→卖军火库），与 FangWang 框架对比 |
 | 谈判/创业谈判策略 | negotiation/startup-negotiation-tactics.md | 1 | 5种操控策略识别与防御（打压、道德绑架、模糊承诺、转移焦点、框架设定） |
