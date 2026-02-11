@@ -4,7 +4,7 @@ import random
 from playwright.async_api import Page
 from .config import (
     YW_RANK_URL, PAGE_LOAD_TIMEOUT_MS,
-    DATA_DIR, DELAY_MIN, DELAY_MAX,
+    DELAY_MIN, DELAY_MAX,
 )
 
 
@@ -88,10 +88,6 @@ async def navigate_to_rank(page: Page) -> bool:
         # 切换到月榜（BD流程要求查看月榜数据）
         await _switch_to_monthly(page)
 
-        DATA_DIR.mkdir(parents=True, exist_ok=True)
-        await page.screenshot(
-            path=str(DATA_DIR / "yw_debug_rank.png"),
-            timeout=10000)
         print(f"[nav] 导航完成, URL: {page.url}")
         return True
     except Exception as e:

@@ -15,14 +15,17 @@ feishu:
 
 # 采集参数
 scrape:
-  pages: 5            # 采集页数
-  batch_size: 50      # 飞书写入批次大小
+  target: 20            # 每次采集新达人数量
+  pages: 5              # 最多翻几页
+  use_feishu: true      # true=写入飞书，false=仅终端打印
+  extract_contact: true # true=提取详情页简介（含联系方式）
+  batch_size: 50        # 飞书写入批次大小
 
 # 浏览器
 browser:
-  headless: false
-  cdp_port: 9222      # Chrome 远程调试端口
-  chrome_path: ""     # Chrome 路径（留空自动查找，打包 exe 后建议填写）
+  show_browser: true    # true=显示浏览器窗口
+  cdp_port: 9222        # Chrome 远程调试端口
+  chrome_path: ""       # Chrome 路径（留空自动查找，打包 exe 后建议填写）
   viewport_width: 1440
   viewport_height: 900
   login_timeout_sec: 120
@@ -32,4 +35,4 @@ browser:
 delay:
   min: 1.5
   max: 4.0
-  action: 2           # 操作间隔
+  action: 2             # 操作间隔

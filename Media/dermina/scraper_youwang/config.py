@@ -38,7 +38,7 @@ YW_PHONE = _yw.get("phone", "")
 YW_PASSWORD = _yw.get("password", "")
 
 # === 浏览器 ===
-HEADLESS = _browser.get("headless", False)
+HEADLESS = not _browser.get("show_browser", True)  # show_browser=True → headless=False
 VIEWPORT = {
     "width": _browser.get("viewport_width", 1440),
     "height": _browser.get("viewport_height", 900),
@@ -52,8 +52,11 @@ DELAY_MIN = _delay.get("min", 1.5)
 DELAY_MAX = _delay.get("max", 4.0)
 
 # === 采集参数 ===
-DEFAULT_PAGES = _scrape.get("pages", 5)
-BATCH_SIZE = _scrape.get("batch_size", 50)
+TARGET = _scrape.get("target", 20)             # 每次运行要采集的新达人数量
+DEFAULT_PAGES = _scrape.get("pages", 5)        # 翻页上限
+BATCH_SIZE = _scrape.get("batch_size", 50)     # 飞书 API 单次写入的记录条数
+USE_FEISHU = _scrape.get("use_feishu", True)   # True=写入飞书表格
+EXTRACT_CONTACT = _scrape.get("extract_contact", True)  # True=提取详情页简介
 
 # === 飞书多维表格 ===
 FEISHU_APP_ID = _feishu.get("app_id", "")

@@ -42,16 +42,18 @@ def _headers() -> dict:
     }
 
 
-# 字段映射：代码 key → 飞书字段名（14 个字段）
+# 字段映射：代码 key → 飞书字段名
 FIELD_MAP = {
     "name": "达人名称",
     "video_id": "视频号",
     "rank": "排名",
+    "desc": "描述",
     "live_count": "直播场次",
     "est_sales_amount": "预估销售额",
     "est_sales_volume": "预估销量",
     "avg_sales": "场均销售额",
     "avg_viewers": "场均观看人次",
+    "total_viewers": "观众总数",
     "fans": "粉丝数",
     "bio": "达人简介",
     "collect_time": "采集时间",
@@ -104,6 +106,36 @@ def _build_record(talent: dict) -> dict:
                 value = _to_timestamp_ms(value)
             fields[field_name] = value
     return {"fields": fields}
+
+
+def get_existing_names() -> set[str]:
+    """读取飞书表格中已有的达人名称集合"""
+    base_url = (
+        f"https://open.feishu.cn/open-apis/bitable/v1"
+        f"/apps/{FEISHU_APP_TOKEN}/tables/{FEISHU_TABLE_ID}/records"
+    )
+    names = set()
+    page_token = None
+    while True:
+        params = {"page_size": 500, "field_names": '["达人名称"]'}
+        if page_token:
+            params["page_token"] = page_token
+        resp = requests.get(base_url, params=params,
+                            headers=_headers(), timeout=15)
+        data = resp.json()
+        if data.get("code") != 0:
+            print(f"[feishu] 读取已有记录失败: {data}")
+            break
+        items = data.get("data", {}).get("items", [])
+        for item in items:
+            name = item.get("fields", {}).get("达人名称", "")
+            if name:
+                names.add(name)
+        if not data.get("data", {}).get("has_more"):
+            break
+        page_token = data["data"].get("page_token")
+    print(f"[feishu] 已有 {len(names)} 个达人")
+    return names
 
 
 def write_talents(talents: list[dict]) -> int:

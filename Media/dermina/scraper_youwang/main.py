@@ -16,9 +16,13 @@ from .config import (
     VIEWPORT,
     PAGE_LOAD_TIMEOUT_MS,
     DATA_DIR,
-    DEFAULT_PAGES,
     CDP_PORT,
     CHROME_PATH,
+    # 采集参数（来自 config.yaml，CLI 参数可覆盖）
+    TARGET,
+    DEFAULT_PAGES,
+    USE_FEISHU,
+    EXTRACT_CONTACT,
 )
 from .cookie_manager import load_cookies, ensure_login
 from .navigator import navigate_to_rank
@@ -28,18 +32,27 @@ from .extractor import (
 
 
 def parse_args():
+    """解析命令行参数，未指定时使用 config.yaml 中的默认值"""
     parser = argparse.ArgumentParser(
         description="友望数据达人采集"
     )
-    parser.add_argument("--headless", action="store_true")
-    parser.add_argument("--skip-feishu", action="store_true")
-    parser.add_argument("--pages", type=int, default=DEFAULT_PAGES)
-    parser.add_argument("--no-contact", action="store_true")
+    parser.add_argument("--target", type=int, default=TARGET,
+                        help=f"目标采集新达人数量（默认 {TARGET}）")
+    parser.add_argument("--pages", type=int, default=DEFAULT_PAGES,
+                        help=f"最大翻页数（默认 {DEFAULT_PAGES}）")
+    parser.add_argument("--no-feishu", action="store_true",
+                        help="不写飞书，仅终端打印结果（覆盖配置文件）")
+    parser.add_argument("--no-contact", action="store_true",
+                        help="不提取详情页简介（覆盖配置文件）")
     parser.add_argument(
         "--max-contact", type=int, default=0,
         help="每页最多提取联系方式数量，0=全部",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    # CLI 的 --no-xxx 标志只能关闭功能，不能开启（开启靠 config.yaml）
+    args.use_feishu = USE_FEISHU and not args.no_feishu
+    args.extract_contact = EXTRACT_CONTACT and not args.no_contact
+    return args
 
 
 def _find_chrome(p, shutil):
@@ -160,43 +173,90 @@ async def run(args):
             print("[error] 导航失败，浏览器保持打开")
             return
 
-        # 3. 逐页采集
+        # 读取飞书已有达人（用于去重）
+        existing_names = set()
+        if args.use_feishu:
+            from .feishu_writer import get_existing_names
+            existing_names = get_existing_names()
+
+        # 3. 逐页采集（自动翻页直到凑够目标数量）
+        target = args.target
+        max_pages = args.pages
+        extract_contact = args.extract_contact
         print("=" * 40)
-        print(f"步骤 3/4: 采集达人信息（{args.pages} 页）")
+        print(f"步骤 3/4: 采集新达人（目标 {target} 条，最多翻 {max_pages} 页）")
         print("=" * 40)
-        for pg in range(args.pages):
-            print(f"\n--- 第 {pg + 1}/{args.pages} 页 ---")
+        skipped_total = 0
+        pg = 0
+        while len(all_talents) < target and pg < max_pages:
+            pg += 1
+            print(f"\n--- 第 {pg}/{max_pages} 页 ---")
             talents = await extract_talent_list(page)
 
-            # 获取联系方式
-            if not args.no_contact and talents:
+            # 过滤已存在的达人
+            new_talents = []
+            page_skipped = 0
+            for t in talents:
+                if t.get("name") in existing_names:
+                    page_skipped += 1
+                else:
+                    new_talents.append(t)
+            skipped_total += page_skipped
+            if page_skipped:
+                print(f"[info] 本页跳过 {page_skipped} 个已存在，"
+                      f"新达人 {len(new_talents)} 个")
+
+            # 只提取还需要的数量
+            need = target - len(all_talents)
+            to_process = new_talents[:need]
+
+            # 获取联系方式（详情页简介）
+            if extract_contact and to_process:
                 rows = page.locator(".list-row")
                 row_count = await rows.count()
-                limit = args.max_contact or len(talents)
-                for j, t in enumerate(talents):
-                    if j >= limit or j >= row_count:
+                limit = args.max_contact or len(to_process)
+                for j, t in enumerate(to_process):
+                    if j >= limit:
                         break
                     name = t.get("name", "?")
-                    print(f"  [{j+1}/{limit}] {name}")
+                    # 找到对应行
+                    row_idx = None
+                    for ri in range(row_count):
+                        text = await rows.nth(ri).inner_text()
+                        if name in text:
+                            row_idx = ri
+                            break
+                    if row_idx is None:
+                        continue
+                    cur = len(all_talents) + j + 1
+                    print(f"  [{cur}/{target}] {name}")
                     contact = await get_contact_info(
-                        page, rows.nth(j))
+                        page, rows.nth(row_idx))
                     t.update(contact)
 
-            all_talents.extend(talents)
-            if pg < args.pages - 1:
-                has_next = await go_next_page(page, pg)
-                if not has_next:
-                    print("[info] 没有更多页了")
-                    break
+            all_talents.extend(to_process)
+            # 已采集的也加入去重集合
+            for t in to_process:
+                existing_names.add(t.get("name", ""))
 
-        # 5. 写入飞书
-        if not args.skip_feishu and all_talents:
+            print(f"[info] 已采集 {len(all_talents)}/{target} 条"
+                  f"（跳过 {skipped_total} 个重复）")
+            if len(all_talents) >= target:
+                break
+            # 自动翻页
+            has_next = await go_next_page(page, pg - 1)
+            if not has_next:
+                print("[info] 没有更多页了")
+                break
+
+        # 4. 写入飞书
+        if args.use_feishu and all_talents:
             print("=" * 40)
             print("步骤 4/4: 写入飞书多维表格")
             print("=" * 40)
             from .feishu_writer import write_talents
             write_talents(all_talents)
-        elif args.skip_feishu:
+        elif not args.use_feishu:
             print("[info] 已跳过飞书写入")
             for i, t in enumerate(all_talents[:5]):
                 print(f"  {i+1}. {t.get('name','?')}"
@@ -212,7 +272,12 @@ async def run(args):
 
 def main():
     args = parse_args()
-    asyncio.run(run(args))
+    try:
+        asyncio.run(run(args))
+    except Exception as e:
+        print(f"\n[错误] {e}")
+    finally:
+        input("\n按回车键退出...")
 
 
 if __name__ == "__main__":

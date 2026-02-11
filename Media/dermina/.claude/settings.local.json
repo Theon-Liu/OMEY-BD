@@ -58,7 +58,10 @@
       "Bash(\"D:/CladueProject/Media/dermina/scraper/exe/scraper.exe\" --help)",
       "Bash(xcopy:*)",
       "Bash(cmd /c 'xcopy \"\"D:\\\\CladueProject\\\\Media\\\\dermina\\\\dist\\\\youwang\"\" \"\"D:\\\\CladueProject\\\\Media\\\\dermina\\\\youwang\\\\exe\\\\\"\" /E /I /Y /Q')",
-      "Bash(cmd /c 'rmdir /s /q \"\"D:\\\\CladueProject\\\\Media\\\\dermina\\\\dist\"\"')"
+      "Bash(cmd /c 'rmdir /s /q \"\"D:\\\\CladueProject\\\\Media\\\\dermina\\\\dist\"\"')",
+      "Bash(cmd /c:*)",
+      "Bash(git rm:*)",
+      "Bash(git status:*)"
     ]
   },
   "statusLine": {

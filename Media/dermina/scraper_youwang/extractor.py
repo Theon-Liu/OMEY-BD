@@ -12,7 +12,7 @@ import asyncio
 import random
 from datetime import datetime
 from playwright.async_api import Page
-from .config import DATA_DIR, DELAY_MIN, DELAY_MAX
+from .config import DELAY_MIN, DELAY_MAX
 
 
 async def _human_delay(multiplier=1.0):
@@ -22,7 +22,6 @@ async def _human_delay(multiplier=1.0):
 
 async def extract_talent_list(page: Page) -> list[dict]:
     """提取当前页榜单中所有达人基本信息"""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
     await asyncio.sleep(2)
 
     rows = page.locator(".list-row")
@@ -30,9 +29,6 @@ async def extract_talent_list(page: Page) -> list[dict]:
     print(f"[extract] 找到 {count} 行数据")
 
     if count == 0:
-        await page.screenshot(
-            path=str(DATA_DIR / "yw_debug_empty.png"),
-            timeout=10000)
         return []
 
     talents = []
