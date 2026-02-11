@@ -1,12 +1,29 @@
-"""配置常量 — 从 config.yaml 加载，缺失时使用默认值"""
+"""配置常量 — 从 config.yaml 加载，缺失时使用默认值
+
+路径策略：
+  - 开发模式：基于 scraper/ 的上级目录（项目根目录）
+  - 打包模式（exe）：基于 exe 所在目录
+  config.yaml 和 data/ 都在 exe 同级，用户可直接编辑
+"""
+import sys
 import yaml
 from pathlib import Path
 
-# === 路径 ===
-PROJECT_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_DIR / "data"
+# === 路径（自动适配 exe 打包环境） ===
+if getattr(sys, "frozen", False):
+    # PyInstaller 打包后，sys.executable 指向 exe 文件
+    BASE_DIR = Path(sys.executable).resolve().parent
+else:
+    # 开发模式，scraper/ 的上级就是项目根目录
+    BASE_DIR = Path(__file__).resolve().parent.parent
+
+DATA_DIR = BASE_DIR / "data"
 COOKIE_FILE = DATA_DIR / "cookies.json"
-_CONFIG_FILE = Path(__file__).resolve().parent / "config.yaml"
+
+# config.yaml 查找顺序：exe 同级 → scraper/ 目录内
+_CONFIG_FILE = BASE_DIR / "config.yaml"
+if not _CONFIG_FILE.exists():
+    _CONFIG_FILE = Path(__file__).resolve().parent / "config.yaml"
 
 # === 加载 YAML ===
 _cfg = {}
@@ -40,8 +57,12 @@ DELAY_MIN = _delay.get("min", 1.5)
 DELAY_MAX = _delay.get("max", 4.0)
 
 # === 采集参数 ===
-DEFAULT_PAGES = _scrape.get("pages", 5)
-BATCH_SIZE = _scrape.get("batch_size", 50)
+TARGET = _scrape.get("target", 20)             # 每次运行要采集的新达人数量
+MAX_PAGES = _scrape.get("max_pages", 5)        # 翻页上限，防止无限翻页
+BATCH_SIZE = _scrape.get("batch_size", 50)     # 飞书 API 单次写入的记录条数
+SKIP_FEISHU = _scrape.get("skip_feishu", False) # True=不写飞书，调试时用
+NO_CONTACT = _scrape.get("no_contact", False)  # True=不提取联系方式（省配额）
+EXTRACT_DETAIL = _scrape.get("extract_detail", True)  # True=打开详情页提取客单价等
 
 # === 飞书多维表格 ===
 FEISHU_APP_ID = _feishu.get("app_id", "")

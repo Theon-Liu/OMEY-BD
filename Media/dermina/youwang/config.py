@@ -7,13 +7,14 @@ from pathlib import Path
 if getattr(sys, "frozen", False):
     # PyInstaller 打包后：exe 所在目录
     BASE_DIR = Path(sys.executable).resolve().parent
+    _CONFIG_FILE = BASE_DIR / "config.yaml"
 else:
     # 开发环境：项目根目录（youwang/ 的上级）
     BASE_DIR = Path(__file__).resolve().parent.parent
+    _CONFIG_FILE = Path(__file__).resolve().parent / "config.yaml"
 
 DATA_DIR = BASE_DIR / "data"
 COOKIE_FILE = DATA_DIR / "yw_cookies.json"
-_CONFIG_FILE = BASE_DIR / "config.yaml"
 
 # === 加载 YAML ===
 _cfg = {}

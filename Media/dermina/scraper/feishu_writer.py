@@ -46,12 +46,52 @@ FIELD_MAP = {
     "name": "达人名称",
     "contact": "微信号",
     "phone": "手机号",
-    "sales": "带货销售额",
     "fans": "粉丝数",
+    "sales": "带货销售额",
+    "live_sales": "直播销售额",
+    "video_sales": "短视频销售额",
+    "gzh_sales": "公众号销售额",
+    "unit_price": "客单价",
+    "avg_sales": "场均成交额",
+    "avg_views": "场均观看人数",
+    "fan_gender": "粉丝性别",
+    "fan_age": "粉丝年龄",
+    "fan_city": "粉丝城市",
     "category": "类目",
+    "score": "评分",
     "collect_time": "采集时间",
     "source": "来源",
 }
+
+
+def get_existing_names() -> set[str]:
+    """读取飞书表格中已有的达人名称集合"""
+    base_url = (
+        f"https://open.feishu.cn/open-apis/bitable/v1"
+        f"/apps/{FEISHU_APP_TOKEN}/tables/{FEISHU_TABLE_ID}/records"
+    )
+    names = set()
+    page_token = None
+    while True:
+        params = {"page_size": 500, "field_names": '["达人名称"]'}
+        if page_token:
+            params["page_token"] = page_token
+        resp = requests.get(base_url, params=params,
+                            headers=_headers(), timeout=15)
+        data = resp.json()
+        if data.get("code") != 0:
+            print(f"[feishu] 读取已有记录失败: {data}")
+            break
+        items = data.get("data", {}).get("items", [])
+        for item in items:
+            name = item.get("fields", {}).get("达人名称", "")
+            if name:
+                names.add(name)
+        if not data.get("data", {}).get("has_more"):
+            break
+        page_token = data["data"].get("page_token")
+    print(f"[feishu] 已有 {len(names)} 个达人")
+    return names
 
 
 def _build_record(talent: dict) -> dict:

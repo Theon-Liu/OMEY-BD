@@ -17,38 +17,89 @@ from .config import (
     VIEWPORT,
     PAGE_LOAD_TIMEOUT_MS,
     DATA_DIR,
-    DEFAULT_PAGES,
     CDP_PORT,
+    # 采集参数（来自 config.yaml，CLI 参数可覆盖）
+    TARGET,
+    MAX_PAGES,
+    SKIP_FEISHU,
+    NO_CONTACT,
+    EXTRACT_DETAIL,
 )
 from .cookie_manager import load_cookies, ensure_login
 from .navigator import navigate_to_talent_square, apply_filters
-from .extractor import extract_talent_list, get_contact_info, go_next_page
+from .extractor import extract_talent_list, get_detail_info, go_next_page
 
 
 def parse_args():
+    """解析命令行参数，未指定时使用 config.yaml 中的默认值"""
     parser = argparse.ArgumentParser(description="微信小店达人采集")
-    parser.add_argument("--headless", action="store_true")
-    parser.add_argument("--skip-feishu", action="store_true")
-    parser.add_argument("--pages", type=int, default=DEFAULT_PAGES)
-    parser.add_argument("--no-contact", action="store_true")
-    parser.add_argument("--max-contact", type=int, default=0,
-                        help="每页最多提取联系方式数量，0=全部")
+    parser.add_argument("--headless", action="store_true",
+                        help="无头模式运行浏览器")
+    parser.add_argument("--target", type=int, default=TARGET,
+                        help=f"目标采集新达人数量（默认 {TARGET}）")
+    parser.add_argument("--pages", type=int, default=MAX_PAGES,
+                        help=f"最大翻页数（默认 {MAX_PAGES}）")
+    parser.add_argument("--skip-feishu", action="store_true",
+                        default=SKIP_FEISHU,
+                        help="跳过飞书写入，仅在终端打印结果")
+    parser.add_argument("--no-contact", action="store_true",
+                        default=NO_CONTACT,
+                        help="跳过联系方式提取（节省每日配额）")
     return parser.parse_args()
 
 
+def _find_chrome() -> str:
+    """查找系统 Chrome/Chromium 路径（打包后不能用 Playwright 自带的）
+
+    查找顺序：
+    1. config.yaml 中 browser.chrome_path（用户手动指定）
+    2. 系统 PATH 中的 chrome
+    3. Windows 常见安装路径
+    """
+    import shutil
+    from .config import _browser as _browser_cfg
+
+    # 1. 用户在 config.yaml 中指定的路径
+    custom = _browser_cfg.get("chrome_path", "")
+    if custom and Path(custom).exists():
+        return custom
+
+    # 2. 系统 PATH
+    for name in ("chrome", "chromium", "google-chrome"):
+        found = shutil.which(name)
+        if found:
+            return found
+
+    # 3. Windows 常见安装路径
+    candidates = [
+        Path.home() / "AppData/Local/Google/Chrome/Application/chrome.exe",
+        Path("C:/Program Files/Google/Chrome/Application/chrome.exe"),
+        Path("C:/Program Files (x86)/Google/Chrome/Application/chrome.exe"),
+    ]
+    for p in candidates:
+        if p.exists():
+            return str(p)
+
+    raise FileNotFoundError(
+        "未找到 Chrome 浏览器，请在 config.yaml 的 browser.chrome_path 中指定路径"
+    )
+
+
 async def get_browser(p):
-    """优先 CDP 连接已有浏览器，连不上则用 subprocess 启动独立进程"""
+    """优先 CDP 连接已有浏览器，连不上则启动独立 Chrome 进程"""
     import subprocess, time, socket
     cdp_url = f"http://127.0.0.1:{CDP_PORT}"
 
-    # 检测端口是否已有浏览器在监听
     def _port_open():
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
             return s.connect_ex(("127.0.0.1", CDP_PORT)) == 0
 
     if not _port_open():
-        # 用 subprocess 启动独立 chromium（脚本退出后浏览器不关）
-        chrome_path = p.chromium.executable_path
+        # 优先用系统 Chrome，回退到 Playwright 自带的
+        try:
+            chrome_path = _find_chrome()
+        except FileNotFoundError:
+            chrome_path = p.chromium.executable_path
         user_data = str(DATA_DIR / "chrome_profile")
         cmd = [
             chrome_path,
@@ -59,14 +110,14 @@ async def get_browser(p):
             f"--window-size={VIEWPORT['width']},{VIEWPORT['height']}",
         ]
         subprocess.Popen(cmd)
-        print(f"[browser] 启动独立 chromium (CDP:{CDP_PORT})")
-        # 等待端口就绪
+        print(f"[browser] 启动 Chrome (CDP:{CDP_PORT})")
+        print(f"[browser] 路径: {chrome_path}")
         for _ in range(30):
             if _port_open():
                 break
             time.sleep(0.5)
         else:
-            raise RuntimeError("chromium 启动超时")
+            raise RuntimeError("Chrome 启动超时")
 
     browser = await p.chromium.connect_over_cdp(cdp_url)
     print(f"[browser] 已连接 (CDP:{CDP_PORT})")
@@ -110,36 +161,80 @@ async def run(args):
         # 3. 筛选排序
         await apply_filters(page)
 
-        # 4. 逐页采集
+        # 读取飞书已有达人（用于去重）
+        existing_names = set()
+        if not args.skip_feishu:
+            from .feishu_writer import get_existing_names
+            existing_names = get_existing_names()
+
+        # 4. 逐页采集（自动翻页直到凑够目标数量）
+        target = args.target
+        max_pages = args.pages
         print("=" * 40)
-        print(f"步骤 3/4: 采集达人信息（{args.pages} 页）")
+        print(f"步骤 3/4: 采集新达人（目标 {target} 条，最多翻 {max_pages} 页）")
         print("=" * 40)
-        for pg in range(args.pages):
-            print(f"\n--- 第 {pg + 1}/{args.pages} 页 ---")
+        skipped_total = 0
+        extract_contact = not args.no_contact
+        pg = 0
+        while len(all_talents) < target and pg < max_pages:
+            pg += 1
+            print(f"\n--- 第 {pg}/{max_pages} 页 ---")
             talents = await extract_talent_list(page)
 
-            # 逐个获取联系方式（步骤6-9）
-            # 详情会在新 tab 打开，列表页 tab 不变
-            if not args.no_contact and talents:
+            # 过滤已存在的达人
+            new_talents = []
+            page_skipped = 0
+            for t in talents:
+                if t.get("name") in existing_names:
+                    page_skipped += 1
+                else:
+                    new_talents.append(t)
+            skipped_total += page_skipped
+            if page_skipped:
+                print(f"[info] 本页跳过 {page_skipped} 个已存在，"
+                      f"新达人 {len(new_talents)} 个")
+
+            # 只提取还需要的数量
+            need = target - len(all_talents)
+            to_process = new_talents[:need]
+
+            if to_process:
                 rows = page.locator("table tbody tr")
                 row_count = await rows.count()
-                limit = args.max_contact or len(talents)
-                for j, t in enumerate(talents):
-                    if j >= limit or j >= row_count:
-                        break
-                    name = t.get("name", "?")
-                    print(f"  [{j+1}/{limit}] {name}")
-                    contact = await get_contact_info(
-                        page, rows.nth(j)
-                    )
-                    t.update(contact)
+                # 建立 name→row_index 映射
+                name_to_idx = {}
+                for j in range(row_count):
+                    card = rows.nth(j)
+                    text = await card.inner_text()
+                    first_line = text.split("\n")[0].strip()
+                    name_to_idx[first_line] = j
 
-            all_talents.extend(talents)
-            if pg < args.pages - 1:
-                has_next = await go_next_page(page)
-                if not has_next:
-                    print("[info] 没有更多页了")
-                    break
+                for i, t in enumerate(to_process):
+                    name = t.get("name", "?")
+                    idx = name_to_idx.get(name)
+                    if idx is None:
+                        continue
+                    cur = len(all_talents) + i + 1
+                    print(f"  [{cur}/{target}] {name}")
+                    detail = await get_detail_info(
+                        page, rows.nth(idx),
+                        extract_contact=extract_contact,
+                    )
+                    t.update(detail)
+
+                all_talents.extend(to_process)
+                # 已采集的也加入去重集合
+                for t in to_process:
+                    existing_names.add(t.get("name", ""))
+
+            print(f"[info] 已采集 {len(all_talents)}/{target} 条")
+            if len(all_talents) >= target:
+                break
+            # 自动翻页
+            has_next = await go_next_page(page)
+            if not has_next:
+                print("[info] 没有更多页了")
+                break
 
         # 5. 写入飞书
         if not args.skip_feishu and all_talents:
@@ -152,8 +247,10 @@ async def run(args):
             print("[info] 已跳过飞书写入")
             for i, t in enumerate(all_talents[:5]):
                 print(f"  {i+1}. {t.get('name','?')}"
-                      f" | {t.get('fans','')}"
-                      f" | {t.get('sales','')}")
+                      f" | 粉丝:{t.get('fans','')}"
+                      f" | 带货:{t.get('sales','')}"
+                      f" | 直播:{t.get('live_sales','')}"
+                      f" | 短视频:{t.get('video_sales','')}")
             if len(all_talents) > 5:
                 print(f"  ... 共 {len(all_talents)} 条")
 

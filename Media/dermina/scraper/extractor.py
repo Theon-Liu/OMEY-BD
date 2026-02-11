@@ -121,39 +121,56 @@ async def _find_rows_by_js(page: Page):
 async def _parse_card(card, index: int) -> dict | None:
     """解析单个达人卡片的基本信息
 
-    已知行结构（每行 \n 分隔）：
-    名称 | 类目 | 评分: X.XX | 粉丝数 | 销售额1 | 销售额2 | 销售额3 | 数字 | 详情
+    表头：达人昵称 | 粉丝数 | 带货销售额 | 直播销售额 | 短视频销售额 | 公众号销售额 | 操作
+    行文本（\n 分隔，从后往前解析更可靠）：
+      [-1] "详情"
+      [-2] 公众号销售额（数字或￥金额）
+      [-3] 短视频销售额
+      [-4] 直播销售额
+      [-5] 带货销售额
+      [-6] 粉丝数
+      [0]  名称
+      [1]  类目
+      [2]  评分: X.XX
+      [3?] 可选标签（回复率高等）
     """
     try:
         text = await card.inner_text()
         lines = [l.strip() for l in text.split("\n") if l.strip()]
-        if not lines:
+        if len(lines) < 7:
             return None
 
         info = {
-            "name": lines[0] if lines else "",
-            "raw_text": text[:300],
-            "fans": "",
-            "sales": "",
+            "name": lines[0],
             "category": "",
             "score": "",
+            "fans": "",
+            "sales": "",
+            "live_sales": "",
+            "video_sales": "",
+            "gzh_sales": "",
             "contact": "",
             "phone": "",
             "collect_time": datetime.now().strftime("%Y-%m-%d %H:%M"),
             "source": "微信小店优选联盟",
         }
 
-        for line in lines[1:]:
+        # 从后往前取固定位置字段
+        # [-1] = "详情", [-2]=公众号, [-3]=短视频, [-4]=直播, [-5]=带货, [-6]=粉丝
+        info["gzh_sales"] = lines[-2] if lines[-1] == "详情" else ""
+        info["video_sales"] = lines[-3] if lines[-1] == "详情" else ""
+        info["live_sales"] = lines[-4] if lines[-1] == "详情" else ""
+        info["sales"] = lines[-5] if lines[-1] == "详情" else ""
+        info["fans"] = lines[-6] if lines[-1] == "详情" else ""
+
+        # 前面的字段：类目和评分
+        for line in lines[1:-6]:
             if "评分" in line:
                 info["score"] = line.replace("评分:", "").replace("评分：", "").strip()
-            elif line.startswith("￥") or "万" in line:
-                if not info["fans"]:
-                    info["fans"] = line
-                elif not info["sales"]:
-                    info["sales"] = line
             elif any(kw in line for kw in [
                 "护肤", "美容", "美妆", "服饰", "食品",
                 "运动", "图书", "家居", "数码", "母婴",
+                "珠宝", "家纺", "清洁", "护理", "家电",
             ]):
                 info["category"] = line
 
@@ -216,23 +233,24 @@ async def _dump_page_structure(page: Page) -> None:
     print(f"[extract] 达人卡片 HTML 样本已保存到 {out2}")
 
 
-async def get_contact_info(page: Page, card) -> dict:
-    """BD 流程步骤 6-9：点详情→联系→确认→提取微信号和手机号
+async def get_detail_info(page: Page, card, extract_contact=True) -> dict:
+    """打开详情页，提取数据字段和联系方式。
 
     点击"详情"会打开新 tab，在新 tab 上操作后关闭。
-    如果"联系"按钮灰色/禁用，跳过该达人。
     """
-    result = {"contact": "", "phone": ""}
+    result = {
+        "contact": "", "phone": "",
+        "unit_price": "", "avg_sales": "", "avg_views": "",
+        "fan_gender": "", "fan_age": "", "fan_city": "",
+    }
     detail_page = None
     try:
-        # 先滚动到该行使其可见
         try:
             await card.scroll_into_view_if_needed(timeout=5000)
             await asyncio.sleep(0.5)
         except Exception:
             pass
 
-        # 步骤6：点击"详情"，捕获新 tab
         detail_btn = card.get_by_text("详情", exact=True)
         async with page.context.expect_page(timeout=15000) as new_page:
             if await detail_btn.count() > 0:
@@ -241,19 +259,90 @@ async def get_contact_info(page: Page, card) -> dict:
                 await card.click(timeout=10000)
         detail_page = await new_page.value
         await detail_page.wait_for_load_state("domcontentloaded")
-        # 模拟人工浏览详情页，避免频率限制
         await _human_delay(multiplier=2.0)
 
-        # 在详情页上操作
-        result = await _extract_from_detail(detail_page)
+        # 提取详情页数据字段
+        result.update(await _extract_detail_fields(detail_page))
+
+        # 提取联系方式
+        if extract_contact:
+            contact = await _extract_from_detail(detail_page)
+            result.update(contact)
     except Exception as e:
-        print(f"[extract] 获取联系方式失败: {e}")
+        print(f"[extract] 详情页提取失败: {e}")
     finally:
-        # 关闭详情页 tab，回到列表页
         if detail_page and not detail_page.is_closed():
             await detail_page.close()
-        # 关闭后等待，避免频率限制
         await asyncio.sleep(random.uniform(1.0, 2.0))
+    return result
+
+
+async def _extract_detail_fields(page: Page) -> dict:
+    """从详情页提取客单价、场均数据、粉丝画像。
+
+    页面结构：标签和值在同一个父元素内，用换行分隔。
+    数据字段：  "客单价\n￥1000以上"
+    粉丝画像：  "性别\n女\n占81.3%"
+    """
+    result = {
+        "unit_price": "", "avg_sales": "", "avg_views": "",
+        "fan_gender": "", "fan_age": "", "fan_city": "",
+    }
+
+    # 数据字段
+    data_fields = {
+        "客单价": "unit_price",
+        "场均成交额": "avg_sales",
+        "场均观看人数": "avg_views",
+    }
+    for label, key in data_fields.items():
+        try:
+            loc = page.get_by_text(label, exact=True)
+            if await loc.count() > 0:
+                parent_text = await loc.first.locator("..").inner_text()
+                lines = [l.strip() for l in parent_text.split("\n") if l.strip()]
+                idx = next((i for i, l in enumerate(lines) if l == label), -1)
+                if idx >= 0 and idx + 1 < len(lines):
+                    result[key] = lines[idx + 1]
+        except Exception:
+            pass
+
+    # 粉丝画像（需要滚动到底部才能加载）
+    try:
+        await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        await asyncio.sleep(1.5)
+    except Exception:
+        pass
+
+    # 格式："性别\n女\n占81.3%" → 取 "女 占81.3%"
+    fan_fields = {
+        "性别": "fan_gender",
+        "年龄": "fan_age",
+        "地域": "fan_city",
+    }
+    for label, key in fan_fields.items():
+        try:
+            loc = page.get_by_text(label, exact=True)
+            if await loc.count() > 0:
+                parent_text = await loc.first.locator("..").inner_text()
+                lines = [l.strip() for l in parent_text.split("\n") if l.strip()]
+                idx = next((i for i, l in enumerate(lines) if l == label), -1)
+                if idx >= 0 and idx + 1 < len(lines):
+                    val = lines[idx + 1]
+                    pct = lines[idx + 2] if idx + 2 < len(lines) else ""
+                    result[key] = f"{val} {pct}".strip()
+        except Exception:
+            pass
+
+    parts = []
+    if result["unit_price"]:
+        parts.append(f"客单价={result['unit_price']}")
+    if result["avg_sales"]:
+        parts.append(f"场均成交={result['avg_sales']}")
+    if result["fan_gender"]:
+        parts.append(f"性别={result['fan_gender']}")
+    if parts:
+        print(f"[extract] {' '.join(parts)}")
     return result
 
 

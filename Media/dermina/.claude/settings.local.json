@@ -51,7 +51,11 @@
       "Bash(.yml$ \")",
       "Bash(build.bat)",
       "Bash(cmd /c build.bat:*)",
-      "Bash(echo:*)"
+      "Bash(echo:*)",
+      "Bash(pyinstaller:*)",
+      "Bash(\"D:\\\\CladueProject\\\\Media\\\\dermina\\\\dist\\\\youwang\\\\youwang.exe\" --help)",
+      "Bash(test:*)",
+      "Bash(\"D:/CladueProject/Media/dermina/scraper/exe/scraper.exe\" --help)"
     ]
   },
   "statusLine": {
