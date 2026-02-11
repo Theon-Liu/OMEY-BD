@@ -1,7 +1,7 @@
 """配置常量 — 从 config.yaml 加载，缺失时使用默认值
 
 路径策略：
-  - 开发模式：基于 scraper/ 的上级目录（项目根目录）
+  - 开发模式：基于 scraper_wxstore/ 的上级目录（项目根目录）
   - 打包模式（exe）：基于 exe 所在目录
   config.yaml 和 data/ 都在 exe 同级，用户可直接编辑
 """
@@ -14,7 +14,7 @@ if getattr(sys, "frozen", False):
     # PyInstaller 打包后，sys.executable 指向 exe 文件
     BASE_DIR = Path(sys.executable).resolve().parent
 else:
-    # 开发模式，scraper/ 的上级就是项目根目录
+    # 开发模式，scraper_wxstore/ 的上级就是项目根目录
     BASE_DIR = Path(__file__).resolve().parent.parent
 
 DATA_DIR = BASE_DIR / "data"
@@ -44,7 +44,7 @@ WX_STORE_LOGIN = f"{WX_STORE_BASE}/shop/goods/list"
 TALENT_SQUARE_URL = f"{WX_STORE_BASE}/shop/findersquare/find"
 
 # === 浏览器 ===
-HEADLESS = _browser.get("headless", False)
+HEADLESS = not _browser.get("show_browser", True)  # show_browser=True → headless=False
 VIEWPORT = {
     "width": _browser.get("viewport_width", 1440),
     "height": _browser.get("viewport_height", 900),
@@ -60,9 +60,9 @@ DELAY_MAX = _delay.get("max", 4.0)
 TARGET = _scrape.get("target", 20)             # 每次运行要采集的新达人数量
 MAX_PAGES = _scrape.get("max_pages", 5)        # 翻页上限，防止无限翻页
 BATCH_SIZE = _scrape.get("batch_size", 50)     # 飞书 API 单次写入的记录条数
-SKIP_FEISHU = _scrape.get("skip_feishu", False) # True=不写飞书，调试时用
-NO_CONTACT = _scrape.get("no_contact", False)  # True=不提取联系方式（省配额）
-EXTRACT_DETAIL = _scrape.get("extract_detail", True)  # True=打开详情页提取客单价等
+USE_FEISHU = _scrape.get("use_feishu", True)   # True=写入飞书表格
+EXTRACT_CONTACT = _scrape.get("extract_contact", True)  # True=提取联系方式
+EXTRACT_DETAIL = _scrape.get("extract_detail", True)    # True=打开详情页提取客单价等
 
 # === 飞书多维表格 ===
 FEISHU_APP_ID = _feishu.get("app_id", "")

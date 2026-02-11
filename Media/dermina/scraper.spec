@@ -6,7 +6,7 @@
     onefile 每次启动都要解压，太慢
   - 收集完整 playwright driver（node.exe + JS 运行时）
   - 排除不需要的大包（tkinter/numpy/scipy 等）
-  - 输出到 scraper/exe/ 目录
+  - 输出到 scraper_wxstore/exe/ 目录
 """
 import os
 from PyInstaller.utils.hooks import collect_all
@@ -20,13 +20,13 @@ a = Analysis(
     binaries=pw_binaries,
     datas=pw_datas,
     hiddenimports=[
-        'scraper',
-        'scraper.config',
-        'scraper.cookie_manager',
-        'scraper.navigator',
-        'scraper.extractor',
-        'scraper.feishu_writer',
-        'scraper.main',
+        'scraper_wxstore',
+        'scraper_wxstore.config',
+        'scraper_wxstore.cookie_manager',
+        'scraper_wxstore.navigator',
+        'scraper_wxstore.extractor',
+        'scraper_wxstore.feishu_writer',
+        'scraper_wxstore.main',
         'yaml',
         'requests',
         'asyncio',
@@ -49,7 +49,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='scraper',
+    name='scraper_wxstore',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -64,5 +64,5 @@ coll = COLLECT(
     a.datas,
     strip=False,
     upx=False,
-    name='scraper',
+    name='scraper_wxstore',
 )

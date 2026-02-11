@@ -20,24 +20,24 @@ if errorlevel 1 (
 )
 
 echo [3/4] 复制配置文件和目录...
-copy /y "scraper\config.yaml" "dist\scraper\config.yaml"
-if not exist "dist\scraper\data" mkdir "dist\scraper\data"
+copy /y "scraper_wxstore\config.yaml" "dist\scraper_wxstore\config.yaml"
+if not exist "dist\scraper_wxstore\data" mkdir "dist\scraper_wxstore\data"
 
-echo [4/4] 移动到 scraper\exe\ ...
-if exist "scraper\exe" rd /s /q "scraper\exe"
-mkdir "scraper\exe"
-xcopy /e /i /y "dist\scraper" "scraper\exe"
+echo [4/4] 移动到 scraper_wxstore\exe\ ...
+if exist "scraper_wxstore\exe" rd /s /q "scraper_wxstore\exe"
+mkdir "scraper_wxstore\exe"
+xcopy /e /i /y "dist\scraper_wxstore" "scraper_wxstore\exe"
 
 echo.
 echo ========================================
 echo   打包完成！
-echo   输出目录: scraper\exe\
-echo   运行方式: scraper\exe\scraper.exe
+echo   输出目录: scraper_wxstore\exe\
+echo   运行方式: scraper_wxstore\exe\scraper_wxstore.exe
 echo ========================================
 echo.
 echo 使用说明:
-echo   1. 编辑 scraper\exe\config.yaml 填写飞书凭证
+echo   1. 编辑 scraper_wxstore\exe\config.yaml 填写飞书凭证
 echo   2. 确保电脑已安装 Chrome 浏览器
-echo   3. 双击 scraper.exe 运行
+echo   3. 双击 scraper_wxstore.exe 运行
 echo.
 pause

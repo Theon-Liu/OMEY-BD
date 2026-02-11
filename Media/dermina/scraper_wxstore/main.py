@@ -6,6 +6,7 @@
 import sys
 import asyncio
 import argparse
+from pathlib import Path
 
 # 强制 stdout 不缓冲，后台运行时也能实时看到日志
 sys.stdout.reconfigure(line_buffering=True)
@@ -21,8 +22,8 @@ from .config import (
     # 采集参数（来自 config.yaml，CLI 参数可覆盖）
     TARGET,
     MAX_PAGES,
-    SKIP_FEISHU,
-    NO_CONTACT,
+    USE_FEISHU,
+    EXTRACT_CONTACT,
     EXTRACT_DETAIL,
 )
 from .cookie_manager import load_cookies, ensure_login
@@ -33,19 +34,19 @@ from .extractor import extract_talent_list, get_detail_info, go_next_page
 def parse_args():
     """解析命令行参数，未指定时使用 config.yaml 中的默认值"""
     parser = argparse.ArgumentParser(description="微信小店达人采集")
-    parser.add_argument("--headless", action="store_true",
-                        help="无头模式运行浏览器")
     parser.add_argument("--target", type=int, default=TARGET,
                         help=f"目标采集新达人数量（默认 {TARGET}）")
     parser.add_argument("--pages", type=int, default=MAX_PAGES,
                         help=f"最大翻页数（默认 {MAX_PAGES}）")
-    parser.add_argument("--skip-feishu", action="store_true",
-                        default=SKIP_FEISHU,
-                        help="跳过飞书写入，仅在终端打印结果")
+    parser.add_argument("--no-feishu", action="store_true",
+                        help="不写飞书，仅终端打印结果（覆盖配置文件）")
     parser.add_argument("--no-contact", action="store_true",
-                        default=NO_CONTACT,
-                        help="跳过联系方式提取（节省每日配额）")
-    return parser.parse_args()
+                        help="不提取联系方式（覆盖配置文件）")
+    args = parser.parse_args()
+    # CLI 的 --no-xxx 标志只能关闭功能，不能开启（开启靠 config.yaml）
+    args.use_feishu = USE_FEISHU and not args.no_feishu
+    args.extract_contact = EXTRACT_CONTACT and not args.no_contact
+    return args
 
 
 def _find_chrome() -> str:
@@ -163,7 +164,7 @@ async def run(args):
 
         # 读取飞书已有达人（用于去重）
         existing_names = set()
-        if not args.skip_feishu:
+        if args.use_feishu:
             from .feishu_writer import get_existing_names
             existing_names = get_existing_names()
 
@@ -174,7 +175,7 @@ async def run(args):
         print(f"步骤 3/4: 采集新达人（目标 {target} 条，最多翻 {max_pages} 页）")
         print("=" * 40)
         skipped_total = 0
-        extract_contact = not args.no_contact
+        extract_contact = args.extract_contact
         pg = 0
         while len(all_talents) < target and pg < max_pages:
             pg += 1
@@ -237,13 +238,13 @@ async def run(args):
                 break
 
         # 5. 写入飞书
-        if not args.skip_feishu and all_talents:
+        if args.use_feishu and all_talents:
             print("=" * 40)
             print("步骤 4/4: 写入飞书多维表格")
             print("=" * 40)
             from .feishu_writer import write_talents
             write_talents(all_talents)
-        elif args.skip_feishu:
+        elif not args.use_feishu:
             print("[info] 已跳过飞书写入")
             for i, t in enumerate(all_talents[:5]):
                 print(f"  {i+1}. {t.get('name','?')}"
@@ -260,7 +261,12 @@ async def run(args):
 
 def main():
     args = parse_args()
-    asyncio.run(run(args))
+    try:
+        asyncio.run(run(args))
+    except Exception as e:
+        print(f"\n[错误] {e}")
+    finally:
+        input("\n按回车键退出...")
 
 
 if __name__ == "__main__":

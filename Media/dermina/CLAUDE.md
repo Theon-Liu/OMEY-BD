@@ -33,13 +33,17 @@
 ## 代码结构
 
 ```
-scraper/
-├── config.py           # CDP端口、飞书凭证、延迟参数
+scraper_wxstore/
+├── config.py           # 从 config.yaml 加载配置（frozen-aware 路径）
+├── config.yaml         # 用户可编辑的配置文件（飞书凭证、采集参数、浏览器设置）
 ├── cookie_manager.py   # Cookie 保存/加载/登录检测
 ├── navigator.py        # SPA导航 + 弹窗关闭 + 筛选排序
-├── extractor.py        # 列表提取 + 详情页联系方式(popover)
-├── feishu_writer.py    # 飞书多维表格写入
-└── main.py             # 主入口，串联全流程
+├── extractor.py        # 列表提取 + 详情页 + 联系方式(popover) + 翻页
+├── feishu_writer.py    # 飞书多维表格写入（18字段，含去重）
+└── main.py             # 主入口，Chrome查找 + CDP连接 + 采集流程
+build_scraper.py        # PyInstaller 打包入口
+scraper.spec            # PyInstaller 配置（collect_all playwright）
+build_scraper.bat       # 一键构建脚本
 ```
 
 ## 飞书多维表格
@@ -48,26 +52,62 @@ scraper/
 - table_id: `tblghRO1MA0zatgz`
 - 飞书应用: `cli_a903d3c1d0719bc2`（凭证在全局 rules/api-credentials.md）
 
+## 配置方式
+
+所有配置通过 `config.yaml` 管理（开发时在 scraper_wxstore/ 下，exe 打包后在 exe 同级）：
+- `scrape.use_feishu: true` — 写入飞书（true=启用）
+- `scrape.extract_contact: true` — 提取联系方式（true=启用）
+- `scrape.extract_detail: true` — 打开详情页提取客单价等
+- `browser.show_browser: true` — 显示浏览器窗口（true=显示）
+- `browser.chrome_path: ""` — Chrome 路径，留空自动查找
+
 ## 运行命令
 
 ```bash
-python -m scraper --skip-feishu --pages=1 --no-contact  # 调试
-python -m scraper --pages=1 --max-contact=5             # 小批量测试
-python -m scraper --pages=5                             # 正式采集
+# 开发模式
+python -m scraper_wxstore --no-feishu --pages=1 --no-contact  # 调试
+python -m scraper_wxstore --target=10 --pages=2                # 小批量
+python -m scraper_wxstore --pages=5                            # 正式采集
+
+# exe 模式（双击运行，配置通过 config.yaml）
+scraper_wxstore\exe\scraper_wxstore.exe
 ```
+
+## exe 打包
+
+PyInstaller onedir 模式（Playwright driver 含 node.exe ~86MB，onefile 每次启动要解压太慢）。
+
+```bash
+build_scraper.bat   # 一键构建，输出到 scraper_wxstore/exe/
+```
+
+交付物：
+```
+scraper_wxstore/exe/
+├── scraper_wxstore.exe  # 主程序（双击运行）
+├── config.yaml          # 用户编辑的配置
+├── data/                # 运行时数据（Cookie 等）
+└── _internal/           # PyInstaller 运行时（不用管）
+```
+
+## 已完成
+
+- [x] 全字段采集（18字段：评分、客单价、场均数据、粉丝画像等）
+- [x] 飞书去重（采集前读取已有达人，跳过重复）
+- [x] 多页自动翻页（凑够目标数量或翻完自动停止）
+- [x] exe 打包（PyInstaller onedir，含 Playwright driver）
+- [x] 配置正向语义化（use_feishu/extract_contact/show_browser，true=启用）
+- [x] 程序结束等待用户确认退出
 
 ## 待完成
 
-- [ ] 详情页额外字段采集（评分、客单价、场均数据、粉丝画像）
-- [ ] 飞书表格已创建对应字段，代码尚未实现提取逻辑
-- [ ] 多页采集翻页功能待验证
 - [ ] 清理 data/ 下的诊断脚本（diag_*.py）
 
-## 友望数据采集模块 (youwang/)
+## 友望数据采集模块 (scraper_youwang/)
 
 独立模块，采集友望数据平台（youwant.cn）直播带货榜达人信息。
 
-### 与 scraper 的差异
+### 与 scraper_wxstore 的差异
 - 登录方式：手机号+密码（可自动填写），非微信扫码
 - 数据来源：直播带货榜（非达人广场）
 - 联系方式：详情页 `.inner-intro` 简介原文（非标准格式，存原文后续在飞书提取）
@@ -84,13 +124,17 @@ python -m scraper --pages=5                             # 正式采集
 ### 代码结构
 
 ```
-youwang/
-├── config.py           # 友望 URL、账号、飞书凭证
+scraper_youwang/
+├── config.py           # 从 config.yaml 加载配置（frozen-aware 路径）
+├── config.yaml         # 用户可编辑的配置文件
 ├── cookie_manager.py   # Cookie 管理 + 手机号密码自动登录
 ├── navigator.py        # 导航到直播带货榜 + 美妆类目筛选
 ├── extractor.py        # 榜单列表提取 + 详情页简介原文提取
 ├── feishu_writer.py    # 飞书写入（15字段映射，含达人简介）
-└── main.py             # 主入口，串联全流程
+└── main.py             # 主入口，Chrome查找 + CDP连接 + 采集流程
+build_entry.py          # PyInstaller 打包入口（scraper_youwang/build/ 下）
+youwang.spec            # PyInstaller 配置
+build.bat               # 一键构建脚本
 ```
 
 ### 飞书多维表格
@@ -101,9 +145,9 @@ youwang/
 ### 运行命令
 
 ```bash
-python -m youwang --skip-feishu --pages=1 --no-contact  # 调试（不提取简介、不写飞书）
-python -m youwang --skip-feishu --pages=1               # 测试简介提取
-python -m youwang --pages=5                              # 正式采集（含简介+飞书写入）
+python -m scraper_youwang --skip-feishu --pages=1 --no-contact  # 调试（不提取简介、不写飞书）
+python -m scraper_youwang --skip-feishu --pages=1               # 测试简介提取
+python -m scraper_youwang --pages=5                              # 正式采集（含简介+飞书写入）
 ```
 
 ### 已完成

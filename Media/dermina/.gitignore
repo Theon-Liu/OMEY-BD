@@ -6,4 +6,5 @@ _feishu_*.txt
 dist/
 build/
 *.spec.bak
-scraper/exe/
+scraper_wxstore/exe/
+scraper_youwang/exe/

@@ -9,7 +9,7 @@ if getattr(sys, "frozen", False):
     BASE_DIR = Path(sys.executable).resolve().parent
     _CONFIG_FILE = BASE_DIR / "config.yaml"
 else:
-    # 开发环境：项目根目录（youwang/ 的上级）
+    # 开发环境：项目根目录（scraper_youwang/ 的上级）
     BASE_DIR = Path(__file__).resolve().parent.parent
     _CONFIG_FILE = Path(__file__).resolve().parent / "config.yaml"
 
