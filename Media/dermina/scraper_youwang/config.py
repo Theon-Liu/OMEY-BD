@@ -53,7 +53,7 @@ DELAY_MAX = _delay.get("max", 4.0)
 
 # === 采集参数 ===
 TARGET = _scrape.get("target", 20)             # 每次运行要采集的新达人数量
-DEFAULT_PAGES = _scrape.get("pages", 5)        # 翻页上限
+RANK_TYPE = _scrape.get("rank_type", "月榜")   # 榜单类型：日榜/周榜/月榜
 BATCH_SIZE = _scrape.get("batch_size", 50)     # 飞书 API 单次写入的记录条数
 USE_FEISHU = _scrape.get("use_feishu", True)   # True=写入飞书表格
 EXTRACT_CONTACT = _scrape.get("extract_contact", True)  # True=提取详情页简介

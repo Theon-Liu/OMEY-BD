@@ -47,7 +47,6 @@ FIELD_MAP = {
     "name": "达人名称",
     "video_id": "视频号",
     "rank": "排名",
-    "desc": "描述",
     "live_count": "直播场次",
     "est_sales_amount": "预估销售额",
     "est_sales_volume": "预估销量",

@@ -30,40 +30,45 @@ async def dismiss_dialogs(page: Page) -> None:
             pass
 
 
-async def _switch_to_monthly(page: Page) -> None:
-    """切换到月榜
+async def switch_rank_type(
+        page: Page, rank_type: str) -> int:
+    """切换榜单类型（月榜/周榜/日榜）
 
     按钮组结构：div.el-button-group 内有日榜/周榜/月榜/自定义
-    激活状态：el-button--primary，未激活：el-button--default
+    激活状态：el-button--primary
+    返回切换后的数据行数，失败返回 0。
     """
     try:
         btn = page.locator(
-            ".el-button-group button:has-text('月榜')"
+            f".el-button-group button:has-text('{rank_type}')"
         ).first
         if await btn.count() == 0:
-            print("[nav] 未找到月榜按钮，"
-                  "使用当前默认榜单")
-            return
+            print(f"[nav] 未找到{rank_type}按钮")
+            return 0
         cls = await btn.get_attribute("class") or ""
         if "el-button--primary" in cls:
-            print("[nav] 月榜已是当前选中，无需切换")
-            return
+            print(f"[nav] {rank_type}已是当前选中")
+            row_count = await page.locator(
+                ".list-row").count()
+            return row_count
         await btn.click(timeout=5000)
-        print("[nav] 已点击月榜按钮")
+        print(f"[nav] >>> 切换到【{rank_type}】<<<")
         await asyncio.sleep(3)
-        # 等待数据重新加载
         try:
             await page.locator(
                 ".list-row").first.wait_for(
                 state="attached", timeout=15000)
             row_count = await page.locator(
                 ".list-row").count()
-            print(f"[nav] 月榜数据已加载，"
+            print(f"[nav] {rank_type}数据已加载，"
                   f"{row_count} 行")
+            return row_count
         except Exception:
-            print("[nav] 月榜数据加载超时")
+            print(f"[nav] {rank_type}数据加载超时")
+            return 0
     except Exception as e:
-        print(f"[nav] 切换月榜失败: {e}")
+        print(f"[nav] 切换{rank_type}失败: {e}")
+        return 0
 
 
 async def navigate_to_rank(page: Page) -> bool:
@@ -84,9 +89,6 @@ async def navigate_to_rank(page: Page) -> bool:
             print(f"[nav] 榜单已加载，{row_count} 行数据")
         except Exception:
             print("[nav] 等待榜单加载超时，继续执行...")
-
-        # 切换到月榜（BD流程要求查看月榜数据）
-        await _switch_to_monthly(page)
 
         print(f"[nav] 导航完成, URL: {page.url}")
         return True

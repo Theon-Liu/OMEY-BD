@@ -24,7 +24,7 @@ scrape:
 # 浏览器
 browser:
   show_browser: true    # true=显示浏览器窗口
-  cdp_port: 9222        # Chrome 远程调试端口
+  cdp_port: 9223        # Chrome 远程调试端口（与 wxstore 的 9222 区分）
   chrome_path: ""       # Chrome 路径（留空自动查找，打包 exe 后建议填写）
   viewport_width: 1440
   viewport_height: 900

@@ -170,35 +170,50 @@ async def _extract_detail_bio(detail_page: Page) -> dict:
     return result
 
 
-async def go_next_page(
-        page: Page, current_page: int) -> bool:
-    """翻到下一页，成功返回 True
+async def scroll_for_more(page: Page, current_count: int) -> bool:
+    """滚动页面加载更多数据
 
-    内部页面使用 el-pagination 分页组件。
+    返回 True 表示加载了新数据，False 表示没有更多了。
+    友望的滚动容器是 .rank-info-wrapper
     """
     try:
-        # 策略1：el-pagination 下一页按钮
-        next_btn = page.locator(
-            ".el-pagination .btn-next:not(.disabled)")
-        if await next_btn.count() > 0:
-            await next_btn.click(timeout=5000)
-            await asyncio.sleep(3)
-            print(f"[extract] 已翻到第 {current_page + 2} 页")
+        # 使用 JS 直接滚动 .rank-info-wrapper 容器
+        scrolled = await page.evaluate("""() => {
+            const el = document.querySelector('.rank-info-wrapper');
+            if (!el) return { found: false };
+            const before = el.scrollTop;
+            const maxScroll = el.scrollHeight - el.clientHeight;
+            // 滚动到底部
+            el.scrollTop = el.scrollHeight;
+            return {
+                found: true,
+                before: before,
+                after: el.scrollTop,
+                maxScroll: maxScroll
+            };
+        }""")
+
+        if not scrolled.get("found"):
+            print("[scroll] 未找到滚动容器 .rank-info-wrapper")
+            return False
+
+        # 等待新数据加载
+        await asyncio.sleep(3)
+
+        # 检查是否有新数据
+        new_count = await page.locator(".list-row").count()
+        if new_count > current_count:
+            print(f"[scroll] 加载了 {new_count - current_count} 条新数据"
+                  f"（共 {new_count} 条）")
             return True
 
-        # 策略2：点击页码
-        next_num = current_page + 2
-        page_btn = page.locator(
-            f".el-pagination li.number"
-            f":has-text('{next_num}')")
-        if await page_btn.count() > 0:
-            await page_btn.click(timeout=5000)
-            await asyncio.sleep(3)
-            print(f"[extract] 已翻到第 {next_num} 页")
-            return True
+        # 检查是否已到底部
+        if scrolled["before"] >= scrolled["maxScroll"] - 10:
+            print("[scroll] 已滚动到底部")
 
-        print("[extract] 没有更多页了")
         return False
     except Exception as e:
-        print(f"[extract] 翻页失败: {e}")
+        safe_e = str(e).encode("gbk", errors="replace").decode(
+            "gbk", errors="replace")
+        print(f"[scroll] 滚动失败: {safe_e}")
         return False

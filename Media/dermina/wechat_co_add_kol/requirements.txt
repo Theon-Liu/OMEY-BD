@@ -1,0 +1,15 @@
+# 核心依赖
+pyautogui>=0.9.54
+pyperclip>=1.8.2
+Pillow>=10.0.0
+requests>=2.31.0
+PyYAML>=6.0
+
+# Windows 剪贴板（发送文件用）
+pywin32>=306
+
+# 图像匹配需要 OpenCV
+opencv-python>=4.8.0
+
+# 打包 exe
+pyinstaller>=6.0.0
