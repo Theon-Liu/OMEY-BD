@@ -1,0 +1,18 @@
+# 企业微信自动加好友配置（Step1: 模板匹配方案，无需大模型）
+# 复制此文件为 config.yaml 即可使用
+
+# 企业微信设置
+wecom:
+  window_title: "企业微信"
+  action_delay: 0.5
+  wait_timeout: 10
+
+# 反风控配置
+anti_detection:
+  click_delay: [0.3, 1.0]
+  type_delay: [0.05, 0.2]
+  think_delay: [1.0, 3.0]
+  mouse_move_duration: [0.2, 0.5]
+  mouse_offset: 3
+  min_screenshot_interval: 2.0
+  bezier_mouse: true
