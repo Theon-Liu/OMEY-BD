@@ -25,7 +25,15 @@
       "Bash(cmd /c \"chcp 65001 >nul && python -X utf8 -c \"\"import docx; doc = docx.Document\\(r''D:\\\\CladueProject\\\\Media\\\\dermina\\\\flowfile\\\\鸥美达播BD业务流程.docx''\\); [print\\(f''{i}: {p.text}''\\) for i, p in enumerate\\(doc.paragraphs\\) if p.text.strip\\(\\)]\"\"\")",
       "Bash(cmd /c \"chcp 65001 >nul & python -X utf8 -c \"^\"import docx; doc = docx.Document\\(r''D:\\\\CladueProject\\\\Media\\\\dermina\\\\flowfile\\\\鸥美达播BD业务流程.docx''\\);^\n[print\\(str\\(i\\) + '': '' + p.text\\) for i, p in enumerate\\(doc.paragraphs\\) if p.text.strip\\(\\)]\"^\"\")",
       "Bash(powershell -EncodedCommand RwBlAHQALQBDAGgAaQBsAGQASQB0AGUAbQAgAC0AUABhAHQAaAAgACcAQwA6AFwAVQBzAGUAcgBzAFwAMgA0ADIAMwA0AFwALgBjAGwAYQB1AGQAZQAnACAALQBSAGUAYwB1AHIAcwBlACAALQBGAGkAbABlACAAfAAgAFMAZQBsAGUAYwB0AC0AUwB0AHIAaQBuAGcAIAAtAFAAYQB0AHQAZQByAG4AIAAnAGMAbABhAHUAZABlAC4AKgBhAHAAaQAuACoAawBlAHkAJwA=)",
-      "Bash(cmd /c:*)"
+      "Bash(cmd /c:*)",
+      "Bash(gh api repos/zhayujie/chatgpt-on-wechat/contents/channel/wechatcom_app)",
+      "Bash(gh api:*)",
+      "Bash(Select-String -Pattern \"wechatcom\")",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(powershell -EncodedCommand RwBlAHQALQBDAGgAaQBsAGQASQB0AGUAbQAgAC0AUABhAHQAaAAgACcARAA6AFwAQwBsAGEAZAB1AGUAUAByAG8AagBlAGMAdABcAE0AZQBkAGkAYQBcAGQAZQByAG0AaQBuAGEAXAB3AGUAYwBoAGEAdABfAGMAbwBfAGEAZABkAF8AawBvAGwAJwAgAC0AUgBlAGMAdQByAHMAZQAgAC0ARgBpAGwAZQAgAHwAIABTAGUAbABlAGMAdAAtAFMAdAByAGkAbgBnACAALQBQAGEAdAB0AGUAcgBuACAAJwBjAG8AbgBmAGkAZwAuAHkAYQBtAGwAJwA=)",
+      "Bash(powershell -EncodedCommand RwBlAHQALQBDAGgAaQBsAGQASQB0AGUAbQAgAC0AUABhAHQAaAAgACcARAA6AFwAQwBsAGEAZAB1AGUAUAByAG8AagBlAGMAdABcAE0AZQBkAGkAYQBcAGQAZQByAG0AaQBuAGEAXAB3AGUAYwBoAGEAdABfAGMAbwBfAGEAZABkAF8AawBvAGwAJwAgAC0AUgBlAGMAdQByAHMAZQAgAC0ARgBpAGwAdABlAHIAIAAnAGMAbwBuAGYAaQBnAC4AeQBhAG0AbAAnACAAfAAgAFMAZQBsAGUAYwB0AC0ATwBiAGoAZQBjAHQAIAAtAEUAeABwAGEAbgBkAFAAcgBvAHAAZQByAHQAeQAgAEYAdQBsAGwATgBhAG0AZQA=)",
+      "Bash(powershell -EncodedCommand RwBlAHQALQBDAGgAaQBsAGQASQB0AGUAbQAgAC0AUABhAHQAaAAgACcARAA6AFwAQwBsAGEAZAB1AGUAUAByAG8AagBlAGMAdABcAE0AZQBkAGkAYQBcAGQAZQByAG0AaQBuAGEAXAB3AGUAYwBoAGEAdABfAGMAbwBfAGEAZABkAF8AawBvAGwAJwAgAC0ARgBvAHIAYwBlACAAfAAgAFMAZQBsAGUAYwB0AC0ATwBiAGoAZQBjAHQAIAAtAEUAeABwAGEAbgBkAFAAcgBvAHAAZQByAHQAeQAgAE4AYQBtAGUA)",
+      "Bash(pip show:*)"
     ]
   },
   "statusLine": {
