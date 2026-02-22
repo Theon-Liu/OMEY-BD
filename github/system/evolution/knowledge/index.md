@@ -38,6 +38,7 @@ last_updated: 2026-02-11
 | 新媒体/RongSun创业经验 | new-media/rongsun-experience.md | 1 | 微博网红经济早期、生鲜电商教训、IP变现、小红书种草鼻祖经验 |
 | AI职业/RongSun创业路径 | ai-career/rongsun-startup-path.md | 1 | "铲子论"创业模式（培训切入→了解业务→卖军火库），与 FangWang 框架对比 |
 | 谈判/创业谈判策略 | negotiation/startup-negotiation-tactics.md | 1 | 5种操控策略识别与防御（打压、道德绑架、模糊承诺、转移焦点、框架设定） |
+| 技术/企业微信自动化 | tech/wecom-automation.md | 5 | API+RPA混合方案（对标影刀）、个人微信vs企业微信风险、API能力边界、开通踩坑（IP白名单死循环/动态IP/权限）、好友检测方案演进 |
 
 <!--
 示例：

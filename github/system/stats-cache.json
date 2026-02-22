@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "lastComputedDate": "2026-02-11",
+  "lastComputedDate": "2026-02-12",
   "dailyActivity": [
     {
       "date": "2026-01-31",
@@ -61,6 +61,12 @@
       "messageCount": 5,
       "sessionCount": 1,
       "toolCallCount": 0
+    },
+    {
+      "date": "2026-02-12",
+      "messageCount": 4450,
+      "sessionCount": 3,
+      "toolCallCount": 692
     }
   ],
   "dailyModelTokens": [
@@ -125,6 +131,14 @@
       "tokensByModel": {
         "claude-opus-4-6": 28354
       }
+    },
+    {
+      "date": "2026-02-12",
+      "tokensByModel": {
+        "claude-opus-4-6-20260130": 27372422,
+        "claude-opus-4-6": 108182803,
+        "error": 66
+      }
     }
   ],
   "modelUsage": {
@@ -139,8 +153,8 @@
       "maxOutputTokens": 0
     },
     "claude-opus-4-6": {
-      "inputTokens": 412462951,
-      "outputTokens": 494039,
+      "inputTokens": 520512867,
+      "outputTokens": 626926,
       "cacheReadInputTokens": 0,
       "cacheCreationInputTokens": 0,
       "webSearchRequests": 0,
@@ -157,10 +171,30 @@
       "costUSD": 0,
       "contextWindow": 0,
       "maxOutputTokens": 0
+    },
+    "claude-opus-4-6-20260130": {
+      "inputTokens": 27276112,
+      "outputTokens": 96310,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
+    },
+    "error": {
+      "inputTokens": 0,
+      "outputTokens": 66,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
     }
   },
-  "totalSessions": 44,
-  "totalMessages": 25200,
+  "totalSessions": 47,
+  "totalMessages": 29650,
   "longestSession": {
     "sessionId": "c60f8606-889f-4cf3-bead-32d6bccd9065",
     "duration": 110930200,
@@ -175,9 +209,10 @@
     "11": 5,
     "12": 2,
     "13": 3,
-    "14": 2,
-    "15": 1,
+    "14": 3,
+    "15": 2,
     "16": 2,
+    "17": 1,
     "19": 4,
     "20": 1,
     "21": 3,

@@ -26,25 +26,6 @@
       "Read(~/.ssh/**)"
     ]
   },
-  "statusLine": {
-    "type": "command",
-    "command": "ccline",
-    "padding": 0
-  },
-  "mcpServers": {
-    "context7": {
-      "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp", "--api-key", "ctx7sk-77fdb49f-b43b-4156-99bf-0993b5a64ff6"]
-    },
-    "chrome": {
-      "command": "node",
-      "args": ["C:/Users/24234/AppData/Roaming/npm/node_modules/mcp-chrome-bridge/dist/mcp/mcp-server-stdio.js"]
-    }
-  },
-  "autoUpdatesChannel": "latest",
-  "MAX_THINKING_TOKENS": "10000",
-  "maxContextTokens": 200000,
-  "verbose": false,
   "model": "opus",
   "hooks": {
     "SessionStart": [
@@ -94,5 +75,31 @@
         ]
       }
     ]
-  }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "ccline",
+    "padding": 0
+  },
+  "autoUpdatesChannel": "latest",
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp",
+        "--api-key",
+        "ctx7sk-77fdb49f-b43b-4156-99bf-0993b5a64ff6"
+      ]
+    },
+    "chrome": {
+      "command": "node",
+      "args": [
+        "C:/Users/24234/AppData/Roaming/npm/node_modules/mcp-chrome-bridge/dist/mcp/mcp-server-stdio.js"
+      ]
+    }
+  },
+  "MAX_THINKING_TOKENS": "10000",
+  "maxContextTokens": 200000,
+  "verbose": false
 }
