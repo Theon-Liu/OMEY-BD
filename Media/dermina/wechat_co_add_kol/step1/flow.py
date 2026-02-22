@@ -23,6 +23,7 @@ class WeComFlow:
         # 反风控配置
         anti_cfg = config.get('anti_detection', {})
         self.think_delay = anti_cfg.get('think_delay', [1.0, 3.0])
+        self._scale_cache = None  # 首次多尺度匹配后缓存最佳缩放比例
 
     def _think(self, min_sec: float = None, max_sec: float = None):
         """模拟人类思考时间"""
@@ -35,7 +36,8 @@ class WeComFlow:
     def _find_template_screen(self, template_name: str, threshold: float = 0.8) -> tuple:
         """
         在屏幕截图中查找模板，返回屏幕坐标 (screen_x, screen_y)。
-        截取企业微信所在显示器，用 OpenCV 模板匹配定位。
+        首次调用：多尺度匹配探测最佳缩放比例并缓存。
+        后续调用：直接用缓存比例，只做一次匹配。
         """
         image_bytes, img_size, vscreen = self.window.capture_screen(max_width=9999)
         vx, vy, vw, vh = vscreen
@@ -45,22 +47,51 @@ class WeComFlow:
 
         tpl_path = str(TEMPLATE_DIR / template_name)
         template = cv2.imread(tpl_path, cv2.IMREAD_COLOR)
+        if template is None:
+            print(f"[模板匹配] 找不到模板文件: {tpl_path}")
+            return None
 
-        result = cv2.matchTemplate(screenshot, template, cv2.TM_CCOEFF_NORMED)
-        _, max_val, _, max_loc = cv2.minMaxLoc(result)
+        sh, sw = screenshot.shape[:2]
 
-        th, tw = template.shape[:2]
-        if max_val >= threshold:
-            img_cx = max_loc[0] + tw // 2
-            img_cy = max_loc[1] + th // 2
-            sh = screenshot.shape
-            screen_x = vx + int(img_cx / sh[1] * vw)
-            screen_y = vy + int(img_cy / sh[0] * vh)
-            print(f"[模板匹配] {template_name}: score={max_val:.3f}, "
-                  f"img=({img_cx},{img_cy}) -> screen=({screen_x},{screen_y})")
+        if self._scale_cache is not None:
+            scales = [self._scale_cache]
+        else:
+            scales = [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0]
+
+        best_val, best_loc, best_tw, best_th, best_scale = 0, None, 0, 0, 1.0
+
+        for s in scales:
+            tpl = cv2.resize(template, None, fx=s, fy=s)
+            th, tw = tpl.shape[:2]
+            if th > sh or tw > sw:
+                continue
+            result = cv2.matchTemplate(screenshot, tpl, cv2.TM_CCOEFF_NORMED)
+            _, max_val, _, max_loc = cv2.minMaxLoc(result)
+            if max_val > best_val:
+                best_val = max_val
+                best_loc = max_loc
+                best_tw, best_th = tw, th
+                best_scale = s
+
+        if best_val >= threshold:
+            if self._scale_cache is None:
+                self._scale_cache = best_scale
+                print(f"[模板匹配] 缩放比例已锁定: {best_scale}x")
+            img_cx = best_loc[0] + best_tw // 2
+            img_cy = best_loc[1] + best_th // 2
+            screen_x = vx + int(img_cx / sw * vw)
+            screen_y = vy + int(img_cy / sh * vh)
+            print(f"[模板匹配] {template_name}: score={best_val:.3f}, "
+                  f"screen=({screen_x},{screen_y})")
             return screen_x, screen_y
 
-        print(f"[模板匹配] {template_name}: 未找到 (best={max_val:.3f})")
+        # 缓存比例匹配失败，回退多尺度重新探测
+        if self._scale_cache is not None:
+            print(f"[模板匹配] 缓存比例 {self._scale_cache}x 失败，重新探测")
+            self._scale_cache = None
+            return self._find_template_screen(template_name, threshold)
+
+        print(f"[模板匹配] {template_name}: 未找到 (best={best_val:.3f})")
         return None
 
     def _click_template_screen(self, template_name: str, fail_msg: str = None,

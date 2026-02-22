@@ -1,0 +1,58 @@
+@echo off
+chcp 65001 >nul
+echo ========================================
+echo   WeChat BD Bot - Build exe
+echo ========================================
+echo.
+
+cd /d "%~dp0\.."
+set "ROOT=%cd%"
+set "EXE_OUT=%ROOT%\exe"
+
+python -m pip show pyinstaller >nul 2>&1
+if errorlevel 1 (
+    echo Installing PyInstaller...
+    python -m pip install pyinstaller
+)
+
+if exist "%ROOT%\build" rmdir /s /q "%ROOT%\build"
+if exist "%ROOT%\dist" rmdir /s /q "%ROOT%\dist"
+
+echo Building ...
+python -m PyInstaller --noconfirm --name wecom_bot --windowed ^
+    --paths "%ROOT%" ^
+    --paths "%ROOT%\step1" ^
+    --paths "%ROOT%\step3" ^
+    --add-data "%ROOT%\step1\templates;step1\templates" ^
+    --add-data "%ROOT%\step3\templates;step3\templates" ^
+    --hidden-import yaml --hidden-import requests ^
+    --hidden-import cv2 --hidden-import numpy ^
+    --hidden-import pyautogui --hidden-import pyperclip ^
+    --hidden-import mss --hidden-import PIL ^
+    --hidden-import win32gui --hidden-import win32con ^
+    --hidden-import feishu_client --hidden-import flow ^
+    --hidden-import actions --hidden-import window ^
+    --hidden-import step3.flow --hidden-import step3.feishu ^
+    "%ROOT%\main.py"
+
+if errorlevel 1 (
+    echo.
+    echo [error] Build failed!
+    pause
+    exit /b 1
+)
+
+if exist "%EXE_OUT%" rmdir /s /q "%EXE_OUT%"
+mkdir "%EXE_OUT%"
+xcopy /e /i /y "dist\wecom_bot" "%EXE_OUT%"
+copy "%ROOT%\config.yaml" "%EXE_OUT%\config.yaml" >nul
+
+rmdir /s /q "%ROOT%\dist"
+rmdir /s /q "%ROOT%\build"
+del /q "%ROOT%\wecom_bot.spec" 2>nul
+
+echo.
+echo ========================================
+echo   Done! Output: exe\wecom_bot.exe
+echo ========================================
+pause

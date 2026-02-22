@@ -1,0 +1,478 @@
+"""企业微信 BD 自动化工具 - 统一入口
+
+支持：单独执行每个 Step / 一键执行（Step1+Step2并行）/ 随时终止。
+"""
+import sys
+import json
+import yaml
+import ctypes
+import threading
+import time
+import tkinter as tk
+from tkinter import ttk, scrolledtext
+from pathlib import Path
+
+# Windows DPI 感知
+try:
+    ctypes.windll.shcore.SetProcessDpiAwareness(1)
+except Exception:
+    pass
+
+# frozen (PyInstaller) 兼容
+if getattr(sys, 'frozen', False):
+    ROOT = Path(sys.executable).parent
+else:
+    ROOT = Path(__file__).parent
+
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "step1"))
+
+import importlib.util
+
+def _import_from(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+_step1_flow = _import_from(
+    "step1_flow", ROOT / "step1" / "flow.py")
+WeComFlow = _step1_flow.WeComFlow
+
+from feishu_client import FeishuClient
+from step2.poll_contacts import PollService
+from step3.flow import GroupFlow
+from step3.feishu import fetch_message
+
+
+def load_config() -> dict:
+    cfg_path = ROOT / 'config.yaml'
+    with open(cfg_path, 'r', encoding='utf-8') as f:
+        return yaml.safe_load(f)
+
+
+class MainApp:
+    """统一 GUI 入口"""
+
+    def __init__(self):
+        self.config = load_config()
+        self.feishu = self._init_feishu()
+        self.wecom_flow = None
+        self.group_flow = None
+        self.poll_svc = None
+        self.running_poll = False
+        self.running_group = False
+        self.running_batch = False
+        self.stop_all_flag = False
+        self.added_today = 0
+        self.new_friends_count = 0
+        self.message_text = ''
+        self.send_file = ''
+        self.pending_records = []
+        self._build_ui()
+
+    def _init_feishu(self):
+        cfg = self.config.get('feishu', {})
+        aid, sec = cfg.get('app_id', ''), cfg.get('app_secret', '')
+        return FeishuClient(aid, sec) if aid and sec else None
+
+    @property
+    def daily_limit(self):
+        return self.config.get('add_friend', {}).get('daily_limit', 20)
+
+    # placeholder: _build_ui, _log, etc.
+    def _build_ui(self):
+        self.root = tk.Tk()
+        self.root.title("企业微信 BD 自动化工具")
+        self.root.geometry("800x650")
+        self.root.minsize(700, 550)
+
+        main = ttk.Frame(self.root, padding=12)
+        main.pack(fill=tk.BOTH, expand=True)
+
+        # === 全局控制 ===
+        ctrl = ttk.LabelFrame(main, text="全局控制", padding=10)
+        ctrl.pack(fill=tk.X, pady=4)
+        ttk.Button(ctrl, text="一键执行全部",
+                   command=self._run_all).pack(side=tk.LEFT, padx=6)
+        ttk.Button(ctrl, text="全部终止",
+                   command=self._stop_all).pack(side=tk.LEFT, padx=6)
+        self.global_status = tk.StringVar(value="")
+        ttk.Label(ctrl, textvariable=self.global_status,
+                  font=("", 10)).pack(side=tk.RIGHT, padx=6)
+
+        # === Step1 加好友（从飞书读取） ===
+        f1 = ttk.LabelFrame(main, text="Step1 加好友（飞书）", padding=10)
+        f1.pack(fill=tk.X, pady=4)
+        ttk.Button(f1, text="一键执行",
+                   command=self._run_step1).pack(side=tk.LEFT, padx=6)
+        ttk.Button(f1, text="读取飞书",
+                   command=self._fetch_phones).pack(side=tk.LEFT, padx=6)
+        ttk.Button(f1, text="批量添加",
+                   command=self._batch_add).pack(side=tk.LEFT, padx=6)
+        ttk.Button(f1, text="停止",
+                   command=self._stop_batch).pack(side=tk.LEFT, padx=6)
+        self.count_var = tk.StringVar(
+            value=f"已加 0/{self.daily_limit}")
+        ttk.Label(f1, textvariable=self.count_var,
+                  font=("", 10)).pack(side=tk.RIGHT, padx=6)
+        self.pending_var = tk.StringVar(value="待申请: 0")
+        ttk.Label(f1, textvariable=self.pending_var,
+                  font=("", 10)).pack(side=tk.RIGHT, padx=6)
+
+        # === Step2 检测好友通过 ===
+        f2 = ttk.LabelFrame(main, text="Step2 检测好友通过", padding=10)
+        f2.pack(fill=tk.X, pady=4)
+        ttk.Button(f2, text="开始轮询",
+                   command=self._start_poll).pack(side=tk.LEFT, padx=6)
+        ttk.Button(f2, text="停止轮询",
+                   command=self._stop_poll).pack(side=tk.LEFT, padx=6)
+        self.poll_status = tk.StringVar(value="未启动")
+        ttk.Label(f2, textvariable=self.poll_status,
+                  font=("", 10)).pack(side=tk.RIGHT, padx=6)
+        self.new_friends_var = tk.StringVar(value="新好友: 0")
+        ttk.Label(f2, textvariable=self.new_friends_var,
+                  font=("", 10)).pack(side=tk.RIGHT, padx=6)
+
+        # === Step3 拉群+话术 ===
+        f3 = ttk.LabelFrame(main, text="Step3 拉群+话术", padding=10)
+        f3.pack(fill=tk.X, pady=4)
+        ttk.Button(f3, text="一键执行",
+                   command=self._run_step3).pack(side=tk.LEFT, padx=6)
+        ttk.Button(f3, text="刷新话术",
+                   command=self._refresh_msg).pack(side=tk.LEFT, padx=6)
+        ttk.Button(f3, text="执行拉群",
+                   command=self._run_group).pack(side=tk.LEFT, padx=6)
+        ttk.Button(f3, text="停止",
+                   command=self._stop_group).pack(side=tk.LEFT, padx=6)
+
+        # === 日志区 ===
+        lf = ttk.LabelFrame(main, text="日志", padding=6)
+        lf.pack(fill=tk.BOTH, expand=True, pady=4)
+        self.log_text = scrolledtext.ScrolledText(
+            lf, height=16, state=tk.DISABLED, font=("Consolas", 9))
+        self.log_text.pack(fill=tk.BOTH, expand=True)
+
+        # 状态栏
+        self.status_var = tk.StringVar(value="就绪")
+        ttk.Label(main, textvariable=self.status_var,
+                  font=("", 9)).pack(anchor=tk.W)
+
+    def _log(self, msg):
+        self.log_text.config(state=tk.NORMAL)
+        self.log_text.insert(tk.END, msg + "\n")
+        self.log_text.see(tk.END)
+        self.log_text.config(state=tk.DISABLED)
+
+    def _update_count(self):
+        self.count_var.set(f"已加 {self.added_today}/{self.daily_limit}")
+        self.pending_var.set(f"待申请: {len(self.pending_records)}")
+
+    # ========== 全局控制 ==========
+
+    def _stop_all(self):
+        self.stop_all_flag = True
+        self.running_batch = False
+        self.running_poll = False
+        self.running_group = False
+        if self.poll_svc:
+            self.poll_svc.stop()
+        self._log("[全局] 已发送终止信号")
+        self.status_var.set("已终止")
+        self.global_status.set("已终止")
+        self.poll_status.set("已停止")
+
+    def _stop_batch(self):
+        self.running_batch = False
+        self._log("[Step1] 停止批量添加")
+
+    def _run_all(self):
+        """一键执行: Step1+Step2 并行 → Step3"""
+        if self.stop_all_flag:
+            self.stop_all_flag = False
+        self._log("=" * 40)
+        self._log("[一键执行] Step1+Step2 并行 → Step3")
+        self.global_status.set("执行中...")
+        self.status_var.set("一键执行中...")
+
+        def pipeline():
+            # Step1: 读取飞书 + 批量加好友（后台线程）
+            self._log("[一键] Step1 读取飞书...")
+            self._fetch_phones_sync()
+            if self.stop_all_flag:
+                self._log("[一键] 已终止"); return
+
+            # 并行启动 Step1 批量添加 + Step2 轮询
+            step1_done = threading.Event()
+            def step1_worker():
+                if self.pending_records:
+                    self._log("[一键] Step1 批量添加...")
+                    self._batch_add_sync()
+                step1_done.set()
+
+            # 启动 Step2 持续轮询
+            self._start_poll()
+
+            # 启动 Step1 批量添加
+            t1 = threading.Thread(target=step1_worker, daemon=True)
+            t1.start()
+
+            # 等 Step1 完成
+            step1_done.wait()
+            if self.stop_all_flag:
+                self._log("[一键] 已终止"); return
+            self._log("[一键] Step1 完成，Step2 继续轮询中")
+
+            # Step3: 刷新话术 + 执行拉群
+            self._log("[一键] Step3 刷新话术...")
+            self._refresh_msg_sync()
+            if self.stop_all_flag:
+                self._log("[一键] 已终止"); return
+            self._log("[一键] Step3 执行拉群...")
+            self._run_group_sync()
+
+            self._log("[一键执行] 完成（Step2 仍在轮询）")
+            self.global_status.set("完成")
+            self.status_var.set("就绪")
+
+        threading.Thread(target=pipeline, daemon=True).start()
+
+    # ========== Step1 加好友 ==========
+
+    def _ensure_wecom_flow(self):
+        if not self.wecom_flow:
+            self.wecom_flow = WeComFlow(self.config)
+
+    def _run_step1(self):
+        """一键执行 Step1: 读取飞书 → 批量添加"""
+        self._log("[Step1] 一键执行...")
+        def worker():
+            self._fetch_phones_sync()
+            if self.stop_all_flag:
+                return
+            if self.pending_records:
+                self._batch_add_sync()
+            self._log("[Step1] 一键执行完成")
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _fetch_phones_sync(self):
+        if not self.feishu:
+            self._log("[Step1] 未配置飞书凭证"); return
+        sources = self.config.get('add_friend', {}).get('sources', [])
+        self.pending_records = []
+        remaining = self.daily_limit - self.added_today
+        for src in sources:
+            if remaining <= 0 or self.stop_all_flag:
+                break
+            recs = self.feishu.get_pending_phones(
+                src['app_token'], src['table_id'], limit=remaining)
+            self._log(f"  {src.get('name', '?')}: {len(recs)} 条")
+            for r in recs:
+                self._log(f"    - {r.get('name', '?')} ({r['phone']})")
+            self.pending_records.extend(recs)
+            remaining -= len(recs)
+        self._log(f"[Step1] 共 {len(self.pending_records)} 条待申请")
+        self._update_count()
+
+    def _fetch_phones(self):
+        self._log("[Step1] 读取飞书待申请...")
+        threading.Thread(
+            target=self._fetch_phones_sync, daemon=True).start()
+
+    def _batch_add_sync(self):
+        if not self.pending_records:
+            return
+        self._ensure_wecom_flow()
+        self.running_batch = True
+        while (self.pending_records
+               and self.added_today < self.daily_limit
+               and self.running_batch
+               and not self.stop_all_flag):
+            rec = self.pending_records.pop(0)
+            phone, name = rec['phone'], rec.get('name', rec['phone'])
+            self._log(f"  添加: {name} ({phone})")
+            self._update_count()
+            try:
+                ok = self.wecom_flow.add_friend(phone)
+                if ok:
+                    self.added_today += 1
+                    self._update_count()
+                    self.feishu.mark_applied(rec)
+                    self._log(f"  成功+回写")
+                else:
+                    self._log(f"  失败: {name}")
+            except Exception as e:
+                self._log(f"  异常: {e}")
+        self.running_batch = False
+        self._log("[Step1] 批量完成")
+
+    def _batch_add(self):
+        if not self.pending_records:
+            self._log("[Step1] 无待申请，请先读取飞书"); return
+        self._log("[Step1] 开始批量添加...")
+        threading.Thread(
+            target=self._batch_add_sync, daemon=True).start()
+
+    # ========== Step2 轮询 ==========
+
+    def _init_poll_svc(self):
+        if not self.poll_svc:
+            self.poll_svc = PollService(self.config, data_dir=ROOT)
+
+    def _start_poll(self):
+        if self.running_poll:
+            self._log("[Step2] 已在轮询中"); return
+        self._init_poll_svc()
+        self.running_poll = True
+        self.poll_status.set("轮询中...")
+        self._log("[Step2] 开始轮询...")
+
+        def worker():
+            self.poll_svc._running = True
+            known = self.poll_svc._load_known()
+            if not known:
+                self._log("[Step2] 首次运行，初始化...")
+                for uid in self.poll_svc.watch_userids:
+                    known[uid] = self.poll_svc._get_contacts(uid)
+                self.poll_svc._save_known(known)
+            while self.running_poll and not self.stop_all_flag:
+                try:
+                    new = self.poll_svc.poll_once()
+                    if new:
+                        self.new_friends_count += len(new)
+                        self.new_friends_var.set(
+                            f"新好友: {self.new_friends_count}")
+                        self._log(
+                            f"[Step2] 检测到 {len(new)} 个新好友通过!")
+                    else:
+                        self._log("[Step2] 无新增")
+                except Exception as e:
+                    self._log(f"[Step2] 异常: {e}")
+                for _ in range(self.poll_svc.interval):
+                    if not self.running_poll or self.stop_all_flag:
+                        break
+                    time.sleep(1)
+            self.poll_status.set("已停止")
+            self._log("[Step2] 轮询已停止")
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _stop_poll(self):
+        self.running_poll = False
+        if self.poll_svc:
+            self.poll_svc.stop()
+        self.poll_status.set("已停止")
+        self._log("[Step2] 停止轮询")
+
+    # ========== Step3 拉群 ==========
+
+    def _run_step3(self):
+        """一键执行 Step3: 刷新话术 → 执行拉群"""
+        self._log("[Step3] 一键执行...")
+        self.running_group = True
+        def worker():
+            self._refresh_msg_sync()
+            if self.stop_all_flag:
+                self.running_group = False; return
+            self._run_group_sync()
+            self.running_group = False
+            self._log("[Step3] 一键执行完成")
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _refresh_msg_sync(self):
+        try:
+            text, fpath = fetch_message(
+                self.config, save_dir=ROOT / 'step3' / 'attachments')
+            if text:
+                self.message_text = text
+                self.send_file = fpath
+                self._log(f"[Step3] 话术内容:")
+                self._log(f"  {text}")
+                if fpath:
+                    fname = Path(fpath).name
+                    self._log(f"[Step3] 附件: {fname}")
+                else:
+                    self._log("[Step3] 无附件")
+            else:
+                self._log("[Step3] 无有效话术")
+        except Exception as e:
+            self._log(f"[Step3] 失败: {e}")
+
+    def _refresh_msg(self):
+        self._log("[Step3] 读取话术...")
+        threading.Thread(
+            target=self._refresh_msg_sync, daemon=True).start()
+
+    def _stop_group(self):
+        self.running_group = False
+        self._log("[Step3] 停止拉群")
+
+    def _run_group_sync(self):
+        if not self.group_flow:
+            self.group_flow = GroupFlow(self.config)
+        qpath = ROOT / self.config.get(
+            'data', {}).get('pending_tasks', 'step2/pending_tasks.json')
+        if not qpath.exists():
+            self._log("[Step3] 无待处理队列"); return
+        tasks = json.loads(qpath.read_text(encoding='utf-8'))
+        pending = [i for i, t in enumerate(tasks)
+                   if t.get('status') in ('pending', 'failed')]
+        self._log(f"[Step3] {len(pending)} 个待处理")
+        for idx in pending:
+            if self.stop_all_flag or not self.running_group:
+                break
+            t = tasks[idx]
+            name = t['data'].get('name', '未知')
+            self._log(f"  处理: {name}")
+            try:
+                ok = self.group_flow.create_group(
+                    name, self.message_text, self.send_file)
+                tasks[idx]['status'] = 'done' if ok else 'failed'
+                self._log(f"  {'成功' if ok else '失败'}")
+                if ok and self.feishu:
+                    self._mark_grouped(name)
+            except Exception as e:
+                tasks[idx]['status'] = 'failed'
+                self._log(f"  异常: {e}")
+            qpath.write_text(
+                json.dumps(tasks, ensure_ascii=False, indent=2),
+                encoding='utf-8')
+        self._log("[Step3] 拉群完成")
+
+    def _run_group(self):
+        if self.running_group:
+            return
+        self.running_group = True
+        self._log("[Step3] 开始拉群...")
+        def worker():
+            self._run_group_sync()
+            self.running_group = False
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _mark_grouped(self, name):
+        import requests as _req
+        sources = self.config.get('add_friend', {}).get('sources', [])
+        for src in sources:
+            url = (f"{self.feishu.BASE}/bitable/v1/apps/"
+                   f"{src['app_token']}/tables/"
+                   f"{src['table_id']}/records")
+            resp = _req.get(
+                url, headers=self.feishu._headers(),
+                params={"page_size": 100,
+                        "filter": f'CurrentValue.[达人名称] = "{name}"'},
+                timeout=10)
+            items = resp.json().get('data', {}).get('items', [])
+            if items:
+                self.feishu.mark_grouped(
+                    src['app_token'], src['table_id'],
+                    items[0]['record_id'])
+                self._log(f"  已回写飞书"); return
+
+    def run(self):
+        # Step2 启动时自动开始轮询
+        self.root.after(500, self._start_poll)
+        self.root.mainloop()
+
+
+if __name__ == '__main__':
+    app = MainApp()
+    app.run()

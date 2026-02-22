@@ -1,8 +1,10 @@
 """操作模块：pyautogui 封装，带反风控人性化模拟"""
 import random
 import time
+import struct
 import pyautogui
 import pyperclip
+import win32clipboard
 from pathlib import Path
 
 # 禁用 pyautogui 的暂停和故障保护
@@ -134,3 +136,33 @@ class Actions:
             time.sleep(random.uniform(0.1, 0.3))
         pyautogui.scroll(clicks)
         self._random_delay()
+
+    def paste_file(self, file_path: str):
+        """将文件路径写入剪贴板（CF_HDROP 格式），然后 Ctrl+V 粘贴"""
+        p = Path(file_path).resolve()
+        if not p.exists():
+            print(f"[操作] 文件不存在: {p}")
+            return False
+
+        # 构造 DROPFILES 结构 + 宽字符文件路径 + 双 null 结尾
+        path_str = str(p)
+        # DROPFILES: offset(4) + pt.x(4) + pt.y(4) + fNC(4) + fWide(4) = 20 bytes
+        fmt = 'IIIii'
+        offset = struct.calcsize(fmt)
+        data = struct.pack(fmt, offset, 0, 0, 0, 1)  # fWide=1 表示 Unicode
+        data += path_str.encode('utf-16-le')
+        data += b'\x00\x00'  # 路径结尾 null
+        data += b'\x00\x00'  # 列表结尾 null
+
+        win32clipboard.OpenClipboard()
+        try:
+            win32clipboard.EmptyClipboard()
+            win32clipboard.SetClipboardData(
+                win32clipboard.CF_HDROP, data)
+        finally:
+            win32clipboard.CloseClipboard()
+
+        time.sleep(random.uniform(0.1, 0.3))
+        pyautogui.hotkey('ctrl', 'v')
+        self._random_delay(0.5, 1.0)
+        return True
