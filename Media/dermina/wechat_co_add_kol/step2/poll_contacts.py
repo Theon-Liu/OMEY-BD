@@ -1,21 +1,24 @@
-"""Step2: 轮询企业微信 API 检测新增好友
+"""Step2: 轮询企业微信 API 检测好友通过
 
-每 N 分钟调用 externalcontact/list 获取好友列表，
-对比历史记录，新增好友写入 pending_tasks.json 供 Step3 拉群。
+从飞书读取"已申请非空 & 已拉群为空"的记录，
+调用企微 API 获取好友列表，按名称匹配，
+匹配成功则写"已通过"时间 + external_userid。
 """
-import json
 import time
+import logging
 import requests
 from pathlib import Path
+
+logger = logging.getLogger("wecom_bot.poll")
 
 BASE_URL = "https://qyapi.weixin.qq.com/cgi-bin"
 _HERE = Path(__file__).parent
 
 
 class PollService:
-    """好友轮询服务，支持外部传入 config dict"""
+    """好友轮询服务，飞书字段驱动"""
 
-    def __init__(self, config: dict, data_dir: Path = None):
+    def __init__(self, config: dict, feishu=None):
         wecom = config.get('wecom', {})
         self.corp_id = wecom.get('corp_id', '')
         self.secret = wecom.get('secret', '')
@@ -25,13 +28,9 @@ class PollService:
             'watch_userids', ['LiGang'])
         self.interval = poll_cfg.get('interval', 300)
 
-        # 数据文件路径
-        data_cfg = config.get('data', {})
-        base = data_dir or _HERE
-        self.queue_file = base / data_cfg.get(
-            'pending_tasks', 'pending_tasks.json')
-        self.known_file = base / data_cfg.get(
-            'known_contacts', 'known_contacts.json')
+        self.feishu = feishu
+        self.sources = config.get(
+            'add_friend', {}).get('sources', [])
 
         self._token_cache = {"token": "", "expires_at": 0}
         self._running = False
@@ -48,12 +47,12 @@ class PollService:
             timeout=10)
         data = resp.json()
         if data.get("errcode") != 0:
-            print(f"[错误] 获取 token 失败: {data}")
+            logger.error(f"获取 token 失败: {data}")
             return ""
         c["token"] = data["access_token"]
         c["expires_at"] = now + data.get(
             "expires_in", 7200)
-        print(f"[Token] 获取成功")
+        logger.debug("企微 token 获取成功")
         return c["token"]
 
     def _get_contacts(self, userid: str) -> list[str]:
@@ -67,11 +66,11 @@ class PollService:
             timeout=10)
         data = resp.json()
         if data.get("errcode") != 0:
-            print(f"[错误] 获取好友列表失败: {data}")
+            logger.error(f"获取好友列表失败: {data}")
             return []
         contacts = data.get("external_userid", [])
-        print(f"[轮询] {userid} 当前好友数: "
-              f"{len(contacts)}")
+        logger.debug(
+            f"{userid} 当前好友数: {len(contacts)}")
         return contacts
 
     def _get_detail(self, eid: str) -> dict:
@@ -85,6 +84,8 @@ class PollService:
             timeout=10)
         data = resp.json()
         if data.get("errcode") != 0:
+            logger.error(
+                f"获取联系人详情失败: {eid} {data}")
             return {}
         info = data.get("external_contact", {})
         return {
@@ -93,99 +94,78 @@ class PollService:
             "type": info.get("type", 0),
         }
 
-    # ========== 文件 IO ==========
-
-    def _load_known(self) -> dict:
-        if self.known_file.exists():
-            return json.loads(
-                self.known_file.read_text(encoding="utf-8"))
-        return {}
-
-    def _save_known(self, known: dict):
-        self.known_file.write_text(
-            json.dumps(known, ensure_ascii=False, indent=2),
-            encoding="utf-8")
-
-    def _load_queue(self) -> list:
-        if self.queue_file.exists():
-            return json.loads(
-                self.queue_file.read_text(encoding="utf-8"))
-        return []
-
-    def _save_queue(self, tasks: list):
-        self.queue_file.write_text(
-            json.dumps(tasks, ensure_ascii=False, indent=2),
-            encoding="utf-8")
-
-    def _add_task(self, uid: str, eid: str, name: str):
-        tasks = self._load_queue()
-        if any(t["data"].get("external_userid") == eid
-               and t["status"] == "pending"
-               for t in tasks):
-            print(f"[队列] 跳过重复: {name}")
-            return
-        tasks.append({
-            "type": "new_friend",
-            "data": {"user_id": uid,
-                     "external_userid": eid,
-                     "name": name},
-            "created_at": time.strftime(
-                "%Y-%m-%d %H:%M:%S"),
-            "status": "pending",
-        })
-        self._save_queue(tasks)
-        print(f"[队列] 新好友入队: {name} ({eid})")
-
-    # ========== 轮询 ==========
-
-    def poll_once(self) -> list[str]:
-        """执行一次轮询，返回新增好友 eid 列表"""
-        known = self._load_known()
-        new_friends = []
+    def _get_all_contact_names(self) -> dict[str, str]:
+        """获取所有好友的 {name: eid} 映射"""
+        name_map = {}
         for uid in self.watch_userids:
-            current = self._get_contacts(uid)
-            if not current:
+            eids = self._get_contacts(uid)
+            for eid in eids:
+                detail = self._get_detail(eid)
+                name = detail.get("name", "")
+                if name:
+                    name_map[name] = eid
+        logger.debug(f"企微好友映射: {len(name_map)} 人")
+        return name_map
+
+    def poll_once(self) -> list[dict]:
+        """执行一次轮询，返回新通过的记录列表"""
+        if not self.feishu:
+            logger.error("未注入 feishu 客户端")
+            return []
+
+        # 1. 从飞书读取待检测记录
+        pending = []
+        for src in self.sources:
+            recs = self.feishu.get_pending_check(
+                src['app_token'], src['table_id'])
+            pending.extend(recs)
+        if not pending:
+            logger.debug("无待检测记录")
+            return []
+        logger.info(f"待检测记录: {len(pending)} 条")
+
+        # 2. 获取企微好友名称映射
+        name_map = self._get_all_contact_names()
+        if not name_map:
+            logger.debug("企微好友列表为空")
+            return []
+
+        # 3. 名称匹配
+        passed = []
+        for rec in pending:
+            name = rec.get("name", "")
+            eid = name_map.get(name)
+            if not eid:
                 continue
-            prev = set(known.get(uid, []))
-            added = [e for e in current if e not in prev]
-            if added:
-                print(f"[发现] {uid} 新增 "
-                      f"{len(added)} 个好友")
-                for eid in added:
-                    detail = self._get_detail(eid)
-                    name = detail.get("name", eid)
-                    self._add_task(uid, eid, name)
-                    new_friends.append(eid)
-            known[uid] = current
-        self._save_known(known)
-        return new_friends
+            # 匹配成功 → 写已通过 + external_userid
+            logger.info(f"好友已通过: {name} ({eid})")
+            self.feishu.mark_passed(
+                rec['app_token'], rec['table_id'],
+                rec['record_id'])
+            self.feishu.write_external_userid(
+                rec['app_token'], rec['table_id'],
+                rec['record_id'], eid)
+            rec['external_userid'] = eid
+            passed.append(rec)
+        return passed
 
     def run_loop(self):
         """启动轮询循环"""
-        print(f"[启动] Step2 好友轮询")
-        print(f"[配置] 监听: {self.watch_userids}, "
+        logger.info("Step2 好友轮询启动")
+        logger.info(f"监听: {self.watch_userids}, "
               f"间隔: {self.interval}s")
-
-        known = self._load_known()
-        if not known:
-            print("[初始化] 首次运行，记录当前好友...")
-            for uid in self.watch_userids:
-                known[uid] = self._get_contacts(uid)
-            self._save_known(known)
-            n = sum(len(v) for v in known.values())
-            print(f"[初始化] 已记录 {n} 个联系人")
-
         self._running = True
         while self._running:
             try:
                 new = self.poll_once()
                 if new:
-                    print(f"[结果] 新增 {len(new)} 个")
+                    logger.info(
+                        f"轮询新增通过 {len(new)} 个")
                 else:
-                    print("[结果] 无新增好友")
+                    logger.debug("轮询无新增通过")
             except Exception as e:
-                print(f"[异常] 轮询出错: {e}")
-            # 可中断的等待
+                logger.error(
+                    f"轮询出错: {e}", exc_info=True)
             for _ in range(self.interval):
                 if not self._running:
                     break
@@ -199,12 +179,17 @@ class PollService:
 
 def run():
     import yaml
+    from feishu_client import FeishuClient
     cfg_path = _HERE.parent / 'config.yaml'
     if not cfg_path.exists():
         cfg_path = _HERE / 'config.yaml'
     with open(cfg_path, 'r', encoding='utf-8') as f:
         config = yaml.safe_load(f)
-    svc = PollService(config, data_dir=_HERE.parent)
+    fcfg = config.get('feishu', {})
+    feishu = FeishuClient(
+        fcfg.get('app_id', ''),
+        fcfg.get('app_secret', ''))
+    svc = PollService(config, feishu=feishu)
     svc.run_loop()
 
 

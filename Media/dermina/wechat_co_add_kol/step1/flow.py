@@ -23,7 +23,8 @@ class WeComFlow:
         # 反风控配置
         anti_cfg = config.get('anti_detection', {})
         self.think_delay = anti_cfg.get('think_delay', [1.0, 3.0])
-        self._scale_cache = None  # 首次多尺度匹配后缓存最佳缩放比例
+        self._scale_cache = None  # 缓存 (scale, gray) 元组
+        self.stopped = False  # 外部可设置，中断当前流程
 
     def _think(self, min_sec: float = None, max_sec: float = None):
         """模拟人类思考时间"""
@@ -33,13 +34,62 @@ class WeComFlow:
             max_sec = self.think_delay[1]
         time.sleep(random.uniform(min_sec, max_sec))
 
-    def _find_template_screen(self, template_name: str, threshold: float = 0.8) -> tuple:
+    def _match_at_scale(self, screenshot, template, scale,
+                        gray=False):
+        """在指定缩放比例下做模板匹配，返回 (score, loc, tw, th)
+        gray=True 时转灰度匹配，忽略颜色差异。
         """
-        在屏幕截图中查找模板，返回屏幕坐标 (screen_x, screen_y)。
-        首次调用：多尺度匹配探测最佳缩放比例并缓存。
-        后续调用：直接用缓存比例，只做一次匹配。
+        sh, sw = screenshot.shape[:2]
+        tpl = cv2.resize(template, None, fx=scale, fy=scale)
+        th, tw = tpl.shape[:2]
+        if th > sh or tw > sw:
+            return 0, None, 0, 0
+        if gray:
+            s_gray = cv2.cvtColor(screenshot, cv2.COLOR_BGR2GRAY)
+            t_gray = cv2.cvtColor(tpl, cv2.COLOR_BGR2GRAY)
+            result = cv2.matchTemplate(
+                s_gray, t_gray, cv2.TM_CCOEFF_NORMED)
+        else:
+            result = cv2.matchTemplate(
+                screenshot, tpl, cv2.TM_CCOEFF_NORMED)
+        _, max_val, _, max_loc = cv2.minMaxLoc(result)
+        return max_val, max_loc, tw, th
+
+    def _find_best_scale(self, screenshot, template, gray=False):
+        """两阶段自适应缩放：粗扫定范围 → 细搜精确比例"""
+        # 阶段1：粗扫，步长0.5，范围0.5~4.0
+        coarse = [s / 10 for s in range(5, 45, 5)]
+        best_val, best_s = 0, 1.0
+        for s in coarse:
+            val, _, _, _ = self._match_at_scale(
+                screenshot, template, s, gray)
+            if val > best_val:
+                best_val, best_s = val, s
+
+        # 阶段2：在最佳粗扫点 ±0.5 范围内细搜，步长0.1
+        lo = max(0.3, best_s - 0.5)
+        hi = best_s + 0.5
+        fine_best_val, fine_best_s = best_val, best_s
+        s = lo
+        while s <= hi + 0.01:
+            val, _, _, _ = self._match_at_scale(
+                screenshot, template, s, gray)
+            if val > fine_best_val:
+                fine_best_val, fine_best_s = val, s
+            s += 0.1
+
+        return fine_best_s, fine_best_val
+
+    def _find_template_screen(self, template_name: str,
+                              threshold: float = 0.8,
+                              gray: bool = False) -> tuple:
+        """在屏幕截图中查找模板，返回屏幕坐标。
+        首次：自适应搜索最佳缩放并缓存。
+        后续：用缓存比例直接匹配。
+        gray=True 时用灰度匹配（忽略选中/未选中颜色差异）。
         """
-        image_bytes, img_size, vscreen = self.window.capture_screen(max_width=9999)
+        image_bytes, img_size, vscreen = (
+            self.window.capture_screen(max_width=9999))
         vx, vy, vw, vh = vscreen
 
         img_arr = np.frombuffer(image_bytes, np.uint8)
@@ -54,45 +104,50 @@ class WeComFlow:
         sh, sw = screenshot.shape[:2]
 
         if self._scale_cache is not None:
-            scales = [self._scale_cache]
-        else:
-            scales = [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0]
+            # scale 已锁定，直接用缓存比例匹配
+            val, loc, tw, th = self._match_at_scale(
+                screenshot, template, self._scale_cache, gray)
+            # 彩色失败时自动试灰度（scale 不变）
+            if val < threshold and not gray:
+                val, loc, tw, th = self._match_at_scale(
+                    screenshot, template, self._scale_cache, True)
+            if val >= threshold:
+                cx = loc[0] + tw // 2
+                cy = loc[1] + th // 2
+                sx = vx + int(cx / sw * vw)
+                sy = vy + int(cy / sh * vh)
+                print(f"[模板匹配] {template_name}: "
+                      f"score={val:.3f} screen=({sx},{sy})")
+                return sx, sy
+            # scale 不清除 — 同一运行中分辨率不变
+            print(f"[模板匹配] {template_name}: "
+                  f"未找到 (score={val:.3f}@{self._scale_cache:.1f}x)")
+            return None
 
-        best_val, best_loc, best_tw, best_th, best_scale = 0, None, 0, 0, 1.0
+        best_s, best_val = self._find_best_scale(
+            screenshot, template, gray)
+        if best_val < threshold:
+            if not gray:
+                print(f"[模板匹配] {template_name}: "
+                      f"彩色未找到({best_val:.3f})，尝试灰度")
+                return self._find_template_screen(
+                    template_name, threshold, gray=True)
+            print(f"[模板匹配] {template_name}: "
+                  f"未找到 (best={best_val:.3f}@{best_s:.1f}x)")
+            return None
 
-        for s in scales:
-            tpl = cv2.resize(template, None, fx=s, fy=s)
-            th, tw = tpl.shape[:2]
-            if th > sh or tw > sw:
-                continue
-            result = cv2.matchTemplate(screenshot, tpl, cv2.TM_CCOEFF_NORMED)
-            _, max_val, _, max_loc = cv2.minMaxLoc(result)
-            if max_val > best_val:
-                best_val = max_val
-                best_loc = max_loc
-                best_tw, best_th = tw, th
-                best_scale = s
-
-        if best_val >= threshold:
-            if self._scale_cache is None:
-                self._scale_cache = best_scale
-                print(f"[模板匹配] 缩放比例已锁定: {best_scale}x")
-            img_cx = best_loc[0] + best_tw // 2
-            img_cy = best_loc[1] + best_th // 2
-            screen_x = vx + int(img_cx / sw * vw)
-            screen_y = vy + int(img_cy / sh * vh)
-            print(f"[模板匹配] {template_name}: score={best_val:.3f}, "
-                  f"screen=({screen_x},{screen_y})")
-            return screen_x, screen_y
-
-        # 缓存比例匹配失败，回退多尺度重新探测
-        if self._scale_cache is not None:
-            print(f"[模板匹配] 缓存比例 {self._scale_cache}x 失败，重新探测")
-            self._scale_cache = None
-            return self._find_template_screen(template_name, threshold)
-
-        print(f"[模板匹配] {template_name}: 未找到 (best={best_val:.3f})")
-        return None
+        self._scale_cache = best_s
+        mode = "灰度" if gray else "彩色"
+        print(f"[模板匹配] 缩放{best_s:.1f}x 锁定({mode})")
+        val, loc, tw, th = self._match_at_scale(
+            screenshot, template, best_s, gray)
+        cx = loc[0] + tw // 2
+        cy = loc[1] + th // 2
+        sx = vx + int(cx / sw * vw)
+        sy = vy + int(cy / sh * vh)
+        print(f"[模板匹配] {template_name}: "
+              f"score={val:.3f} screen=({sx},{sy})")
+        return sx, sy
 
     def _click_template_screen(self, template_name: str, fail_msg: str = None,
                                threshold: float = 0.8) -> bool:
@@ -107,65 +162,66 @@ class WeComFlow:
 
     # ========== 业务流程 ==========
 
-    def add_friend(self, phone_or_wechat: str) -> bool:
-        """
-        加好友流程（7 步模板匹配）
-        1. 点击通讯录
-        2. 点击"新的客户"
-        3. 点击"⊕ 添加"按钮
-        4. 点击弹窗搜索输入框
-        5. 输入手机号 + Enter
-        6. 点击"添加为联系人"
-        7. 点击"发送"
+    def add_friend(self, phone_or_wechat: str) -> str:
+        """加好友流程，每步前检查 stopped。
+        返回: 'ok' 成功 / 'already' 已是好友 / 'fail' 失败
         """
         print(f"[加好友] 开始添加: {phone_or_wechat}")
 
-        # 确保窗口可见
         self.window.bring_to_front()
         self._think(0.3, 0.5)
 
-        # 步骤1：点击通讯录
-        if not self._click_template_screen("btn_contacts.png",
-                                           "[加好友] 无法识别通讯录按钮"):
-            return False
-        self._think(1.0, 2.0)
+        steps = [
+            ("btn_contacts.png", "[加好友] 无法识别通讯录按钮",
+             0.8, 1.0, 2.0),
+            ("btn_new_customer.png", "[加好友] 无法识别'新的客户'选项",
+             0.8, 0.8, 1.5),
+            ("btn_add.png", "[加好友] 无法识别添加按钮",
+             0.4, 1.5, 2.5),
+            ("btn_search_input.png", "[加好友] 无法识别弹窗搜索框",
+             0.8, 0.3, 0.5),
+        ]
 
-        # 步骤2：点击"新的客户"
-        if not self._click_template_screen("btn_new_customer.png",
-                                           "[加好友] 无法识别'新的客户'选项"):
-            return False
-        self._think(0.8, 1.5)
-
-        # 步骤3：点击"⊕ 添加"（阈值降低，模板较宽）
-        if not self._click_template_screen("btn_add.png",
-                                           "[加好友] 无法识别添加按钮",
-                                           threshold=0.4):
-            return False
-        self._think(1.5, 2.5)
-
-        # 步骤4：点击弹窗搜索输入框
-        if not self._click_template_screen("btn_search_input.png",
-                                           "[加好友] 无法识别弹窗搜索框"):
-            return False
-        self._think(0.3, 0.5)
+        for tpl, msg, thr, t_min, t_max in steps:
+            if self.stopped:
+                print("[加好友] 已中断"); return 'fail'
+            if not self._click_template_screen(tpl, msg,
+                                               threshold=thr):
+                return 'fail'
+            self._think(t_min, t_max)
 
         # 步骤5：输入手机号
+        if self.stopped:
+            print("[加好友] 已中断"); return 'fail'
         self.actions.type_text(phone_or_wechat)
         self._think(0.2, 0.5)
         self.actions.press('enter')
         self._think(1.5, 3.0)
 
+        # 步骤5.5：检测是否已是好友
+        if self.stopped:
+            print("[加好友] 已中断"); return 'fail'
+        if self._find_template_screen(
+                "btn_already_friends.png", threshold=0.7):
+            print(f"[加好友] {phone_or_wechat} 已是好友，跳过")
+            return 'already'
+
         # 步骤6：点击"添加为联系人"
-        if not self._click_template_screen("btn_add_contact.png",
-                                           f"[加好友] 未找到联系人: {phone_or_wechat}",
-                                           threshold=0.4):
-            return False
+        if self.stopped:
+            print("[加好友] 已中断"); return 'fail'
+        if not self._click_template_screen(
+                "btn_add_contact.png",
+                f"[加好友] 未找到联系人: {phone_or_wechat}",
+                threshold=0.4):
+            return 'fail'
         self._think(0.5, 1.5)
 
         # 步骤7：点击"发送"
-        if not self._click_template_screen("btn_send.png",
-                                           "[加好友] 无法识别发送按钮"):
-            return False
+        if self.stopped:
+            print("[加好友] 已中断"); return 'fail'
+        if not self._click_template_screen(
+                "btn_send.png", "[加好友] 无法识别发送按钮"):
+            return 'fail'
 
         print(f"[加好友] 已发送好友申请: {phone_or_wechat}")
-        return True
+        return 'ok'

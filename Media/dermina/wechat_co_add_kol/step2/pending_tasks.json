@@ -3,11 +3,221 @@
     "type": "new_friend",
     "data": {
       "user_id": "LiGang",
-      "external_userid": "test_001",
-      "name": "科大"
+      "external_userid": "woWdDyFgAAtb4FPbg-RZDr4qcnXFG_WQ",
+      "name": "蔡蔡"
     },
-    "created_at": "2026-02-13 15:00:00",
-    "status": "done"
+    "created_at": "2026-02-23 11:38:41",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "woWdDyFgAA4MldbyNjGkTb4iTqq_glwg",
+      "name": "小奈"
+    },
+    "created_at": "2026-02-23 11:38:42",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "woWdDyFgAAaa7HNYYZwtw5TKzwEtJebQ",
+      "name": "果果老师（专业文案写作/PPT/设计）"
+    },
+    "created_at": "2026-02-23 11:38:43",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "woWdDyFgAAtDil48f6enId3BEMrR_Z8g",
+      "name": "王奥棠"
+    },
+    "created_at": "2026-02-23 11:38:44",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "woWdDyFgAAkXsVfXLTAc0U2vcACm928Q",
+      "name": "赵小霏"
+    },
+    "created_at": "2026-02-23 11:38:45",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "woWdDyFgAA4jS4D2-l63paSyTinhUsTg",
+      "name": "张旺炜"
+    },
+    "created_at": "2026-02-23 11:38:46",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "woWdDyFgAA-gjCNnGzbhAGuoAl1fBThQ",
+      "name": "辛卫名"
+    },
+    "created_at": "2026-02-23 11:38:47",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "woWdDyFgAA3p4vfbehd-efKMsW84FKZQ",
+      "name": "张依晴"
+    },
+    "created_at": "2026-02-23 11:38:48",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "woWdDyFgAA2JCxddIUgUltkk6Fd8t0-g",
+      "name": "白桃"
+    },
+    "created_at": "2026-02-23 11:38:49",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "woWdDyFgAA2WVYXG3VHkL-WEIGnFZ9vQ",
+      "name": "王静"
+    },
+    "created_at": "2026-02-23 11:38:49",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAGYvidAOMx2mWRpCbvgTF5A",
+      "name": "Jelly"
+    },
+    "created_at": "2026-02-23 11:38:50",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAGYKlCblR7Uksg5RsAEAJwg",
+      "name": "瑄酱"
+    },
+    "created_at": "2026-02-23 11:38:51",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAA1hGM8ic3W3PIKlTKv_sKSA",
+      "name": "文浩"
+    },
+    "created_at": "2026-02-23 11:38:52",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAA-5nEl7B-nA-TXazVjYh0tw",
+      "name": "分热度"
+    },
+    "created_at": "2026-02-23 11:38:52",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAFUAP2eDP_C_1Dtek_MucWA",
+      "name": "李刚"
+    },
+    "created_at": "2026-02-23 11:38:53",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAqCtx9ymtXYpUTpzlX40TtQ",
+      "name": "小猪-急事电联（放假版）"
+    },
+    "created_at": "2026-02-23 11:38:54",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAqgFr7zPhnAp-YCiSgcsC-Q",
+      "name": "CX-LY（休假中24号开工）"
+    },
+    "created_at": "2026-02-23 11:38:54",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAA0JvYrSQwbxHR_x96G8XjIg",
+      "name": "欧阳锋&燕壹壹-雯子直属商务"
+    },
+    "created_at": "2026-02-23 11:38:55",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAshltxBFiBssegwkyGd9KIA",
+      "name": "Ice"
+    },
+    "created_at": "2026-02-23 11:38:56",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAzPCYPow5pgSWEsuOvFtLEA",
+      "name": "别生气"
+    },
+    "created_at": "2026-02-23 11:38:56",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAUk06-RN-njFeIjBnXuiHVQ",
+      "name": "Theon"
+    },
+    "created_at": "2026-02-23 11:38:57",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAvqcqKGgqfHWJMsVx9cX4IQ",
+      "name": "芥末高高@星图（急事15231548959"
+    },
+    "created_at": "2026-02-23 11:38:58",
+    "status": "pending"
   },
   {
     "type": "new_friend",
@@ -16,7 +226,137 @@
       "external_userid": "wmWdDyFgAAyVGFiwCQ7eSZqdAAtG1_uQ",
       "name": "科大"
     },
-    "created_at": "2026-02-22 23:27:16",
+    "created_at": "2026-02-23 11:38:58",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAVwr2ynpqOuxxZxtTjhjbIQ",
+      "name": "新加坡燕姐（本人）"
+    },
+    "created_at": "2026-02-23 11:38:59",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAD_AA6-6PoU6xekXhQqAPxw",
+      "name": "Ꮺ"
+    },
+    "created_at": "2026-02-23 11:39:00",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAznqMs0pklq2a8WzrSpnZTw",
+      "name": "曾总夫妇商务号"
+    },
+    "created_at": "2026-02-23 11:39:00",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAgMvZJUH-C52EwAAcd0ToXg",
+      "name": "nevin"
+    },
+    "created_at": "2026-02-23 11:39:01",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAA_0cHgOw0-O8VMnYmaJMrzg",
+      "name": "东阳笑笑生@巴黎欧敏肤@OMEY"
+    },
+    "created_at": "2026-02-23 11:39:02",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAOTPJSPWGH2OleRr52yQEig",
+      "name": "宋燕"
+    },
+    "created_at": "2026-02-23 11:39:03",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAA3vxmStJtBLLsxQbOZ2aPWQ",
+      "name": "🍑🍑🍑"
+    },
+    "created_at": "2026-02-23 11:39:03",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAA0EG1pgonZwgoQkN7HxWVcQ",
+      "name": "霞霞"
+    },
+    "created_at": "2026-02-23 11:39:04",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAA6-yW9wQxgH6_7tqWJe8q4w",
+      "name": "李公子"
+    },
+    "created_at": "2026-02-23 11:39:05",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAACg5Yx8be-o_3mKnH1D7tA",
+      "name": "山月🐟"
+    },
+    "created_at": "2026-02-23 11:39:05",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAA8Mjj2NYkNCribwyewqy1lQ",
+      "name": "西瓜漫剧商务 饭勺"
+    },
+    "created_at": "2026-02-23 11:39:06",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAAi20DvyBcsqPJQ_GwE8tWmA",
+      "name": "XIN"
+    },
+    "created_at": "2026-02-23 11:39:07",
+    "status": "pending"
+  },
+  {
+    "type": "new_friend",
+    "data": {
+      "user_id": "LiGang",
+      "external_userid": "wmWdDyFgAANmJ0AlxY_Eyebll--cSAjA",
+      "name": "手藏猫条"
+    },
+    "created_at": "2026-02-23 11:39:07",
     "status": "pending"
   }
 ]

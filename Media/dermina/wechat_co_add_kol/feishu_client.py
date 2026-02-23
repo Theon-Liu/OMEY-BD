@@ -1,10 +1,13 @@
 """飞书多维表格读写客户端
 
-供 step1（读手机号/写已申请）、step3（写已通过拉群）、统一入口共用。
+供 step1（读手机号/写已申请）、step2（查待检测/写已通过）、step3（查待拉群/写已拉群）共用。
 """
 import time
+import logging
 import requests
 from datetime import datetime
+
+logger = logging.getLogger("wecom_bot.feishu")
 
 
 class FeishuClient:
@@ -22,6 +25,7 @@ class FeishuClient:
         now = time.time()
         if self._token and now < self._token_expires - 60:
             return self._token
+        logger.debug("获取飞书 token...")
         resp = requests.post(
             f"{self.BASE}/auth/v3/tenant_access_token/internal",
             json={"app_id": self.app_id,
@@ -30,6 +34,10 @@ class FeishuClient:
         data = resp.json()
         self._token = data.get("tenant_access_token", "")
         self._token_expires = now + data.get("expire", 7200)
+        if self._token:
+            logger.debug("飞书 token 获取成功")
+        else:
+            logger.error(f"飞书 token 获取失败: {data}")
         return self._token
 
     def _headers(self) -> dict:
@@ -46,6 +54,7 @@ class FeishuClient:
                f"/tables/{table_id}/records")
         results = []
         page_token = None
+        logger.debug(f"读取记录: app={app_token} table={table_id}")
 
         while True:
             params = {"page_size": 100}
@@ -54,8 +63,10 @@ class FeishuClient:
             resp = requests.get(url, headers=self._headers(),
                                 params=params, timeout=15)
             data = resp.json()
+            logger.debug(f"飞书响应 code={data.get('code')} "
+                         f"items={len(data.get('data',{}).get('items',[]))}")
             if data.get("code") != 0:
-                print(f"[飞书] 读取失败: {data.get('msg')}")
+                logger.error(f"飞书读取失败: {data}")
                 break
 
             for item in data.get("data", {}).get("items", []):
@@ -98,14 +109,17 @@ class FeishuClient:
         """更新单条记录的指定字段"""
         url = (f"{self.BASE}/bitable/v1/apps/{app_token}"
                f"/tables/{table_id}/records/{record_id}")
+        logger.debug(f"更新字段: record={record_id} "
+                     f"{field_name}={value}")
         resp = requests.put(
             url, headers=self._headers(),
             json={"fields": {field_name: value}},
             timeout=10)
         data = resp.json()
         if data.get("code") != 0:
-            print(f"[飞书] 更新失败: {data.get('msg')}")
+            logger.error(f"飞书更新失败: {data}")
             return False
+        logger.debug(f"更新成功: {record_id} {field_name}")
         return True
 
     def mark_applied(self, record: dict) -> bool:
@@ -117,37 +131,130 @@ class FeishuClient:
 
     def mark_grouped(self, app_token: str, table_id: str,
                      record_id: str) -> bool:
-        """在已通过拉群字段写入当前时间"""
+        """在已拉群字段写入当前时间"""
         now = datetime.now().strftime("%Y-%m-%d %H:%M")
         return self.update_field(
             app_token, table_id, record_id,
-            "已通过拉群", now)
+            "已拉群", now)
+
+    def mark_passed(self, app_token: str, table_id: str,
+                    record_id: str) -> bool:
+        """在已通过字段写入当前时间"""
+        now = datetime.now().strftime("%Y-%m-%d %H:%M")
+        return self.update_field(
+            app_token, table_id, record_id,
+            "已通过", now)
+
+    def write_external_userid(self, app_token: str,
+                              table_id: str, record_id: str,
+                              eid: str) -> bool:
+        """写入 external_userid 字段"""
+        return self.update_field(
+            app_token, table_id, record_id,
+            "external_userid", eid)
+
+    def _get_all_records(self, app_token: str,
+                         table_id: str) -> list[dict]:
+        """读取表格全部记录（分页）"""
+        url = (f"{self.BASE}/bitable/v1/apps/{app_token}"
+               f"/tables/{table_id}/records")
+        results = []
+        page_token = None
+        while True:
+            params = {"page_size": 100}
+            if page_token:
+                params["page_token"] = page_token
+            resp = requests.get(url, headers=self._headers(),
+                                params=params, timeout=15)
+            data = resp.json()
+            if data.get("code") != 0:
+                logger.error(f"飞书读取失败: {data}")
+                break
+            for item in data.get("data", {}).get("items", []):
+                item["_app_token"] = app_token
+                item["_table_id"] = table_id
+                results.append(item)
+            if not data.get("data", {}).get("has_more"):
+                break
+            page_token = data["data"].get("page_token")
+        return results
+
+    def get_pending_check(self, app_token: str,
+                          table_id: str) -> list[dict]:
+        """已申请非空 & 已拉群为空 → Step2 待检测"""
+        records = self._get_all_records(app_token, table_id)
+        results = []
+        for item in records:
+            fields = item.get("fields", {})
+            applied = self._text_val(fields.get("已申请", ""))
+            grouped = self._text_val(fields.get("已拉群", ""))
+            if applied and not grouped:
+                name = self._text_val(
+                    fields.get("达人名称", ""))
+                results.append({
+                    "record_id": item["record_id"],
+                    "name": name,
+                    "app_token": app_token,
+                    "table_id": table_id,
+                })
+        logger.debug(f"待检测记录: {len(results)} 条")
+        return results
+
+    def get_pending_group(self, app_token: str,
+                          table_id: str) -> list[dict]:
+        """已通过非空 & 已拉群为空 → Step3 待拉群"""
+        records = self._get_all_records(app_token, table_id)
+        results = []
+        for item in records:
+            fields = item.get("fields", {})
+            passed = self._text_val(fields.get("已通过", ""))
+            grouped = self._text_val(fields.get("已拉群", ""))
+            if passed and not grouped:
+                name = self._text_val(
+                    fields.get("达人名称", ""))
+                eid = self._text_val(
+                    fields.get("external_userid", ""))
+                results.append({
+                    "record_id": item["record_id"],
+                    "name": name,
+                    "external_userid": eid,
+                    "app_token": app_token,
+                    "table_id": table_id,
+                })
+        logger.debug(f"待拉群记录: {len(results)} 条")
+        return results
 
     def fetch_message_records(self, app_token: str,
                               table_id: str) -> list[dict]:
         """读取话术表全部记录（原始 items）"""
         url = (f"{self.BASE}/bitable/v1/apps/{app_token}"
                f"/tables/{table_id}/records")
+        logger.debug(f"读取话术表: app={app_token}")
         resp = requests.get(url, headers=self._headers(),
                             params={"page_size": 100},
                             timeout=15)
         data = resp.json()
         if data.get("code") != 0:
-            print(f"[飞书] 话术读取失败: {data.get('msg')}")
+            logger.error(f"话术读取失败: {data}")
             return []
-        return data.get("data", {}).get("items", [])
+        items = data.get("data", {}).get("items", [])
+        logger.debug(f"话术记录数: {len(items)}")
+        return items
 
     def download_file(self, file_token: str,
                       dest: str) -> bool:
         """下载飞书附件到本地"""
         url = (f"{self.BASE}/drive/v1/medias"
                f"/{file_token}/download")
+        logger.debug(f"下载附件: {file_token} -> {dest}")
         resp = requests.get(url, headers=self._headers(),
                             timeout=30, stream=True)
         if resp.status_code != 200:
-            print(f"[飞书] 下载失败: {resp.status_code}")
+            logger.error(f"下载失败: status={resp.status_code}"
+                         f" body={resp.text[:200]}")
             return False
         with open(dest, 'wb') as f:
             for chunk in resp.iter_content(8192):
                 f.write(chunk)
+        logger.debug(f"下载完成: {dest}")
         return True
