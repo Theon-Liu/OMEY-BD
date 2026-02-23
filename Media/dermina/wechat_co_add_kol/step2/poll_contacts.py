@@ -94,60 +94,64 @@ class PollService:
             "type": info.get("type", 0),
         }
 
-    def _get_all_contact_names(self) -> dict[str, str]:
-        """获取所有好友的 {name: eid} 映射"""
+    def _get_contact_names(self, userid: str) -> dict[str, str]:
+        """获取单个 userid 的好友 {name: eid} 映射"""
         name_map = {}
-        for uid in self.watch_userids:
-            eids = self._get_contacts(uid)
-            for eid in eids:
-                detail = self._get_detail(eid)
-                name = detail.get("name", "")
-                if name:
-                    name_map[name] = eid
-        logger.debug(f"企微好友映射: {len(name_map)} 人")
+        eids = self._get_contacts(userid)
+        for eid in eids:
+            detail = self._get_detail(eid)
+            name = detail.get("name", "")
+            if name:
+                name_map[name] = eid
+        logger.debug(f"{userid} 好友映射: {len(name_map)} 人")
         return name_map
 
     def poll_once(self) -> list[dict]:
-        """执行一次轮询，返回新通过的记录列表"""
+        """执行一次轮询，按 userid 分别检测，返回新通过的记录列表"""
         if not self.feishu:
             logger.error("未注入 feishu 客户端")
             return []
 
-        # 1. 从飞书读取待检测记录
-        pending = []
-        for src in self.sources:
-            recs = self.feishu.get_pending_check(
-                src['app_token'], src['table_id'])
-            pending.extend(recs)
-        if not pending:
-            logger.debug("无待检测记录")
-            return []
-        logger.info(f"待检测记录: {len(pending)} 条")
-
-        # 2. 获取企微好友名称映射
-        name_map = self._get_all_contact_names()
-        if not name_map:
-            logger.debug("企微好友列表为空")
-            return []
-
-        # 3. 名称匹配
-        passed = []
-        for rec in pending:
-            name = rec.get("name", "")
-            eid = name_map.get(name)
-            if not eid:
+        all_passed = []
+        for userid in self.watch_userids:
+            # 1. 从飞书读取该 userid 的待检测记录
+            pending = []
+            for src in self.sources:
+                recs = self.feishu.get_pending_check(
+                    src['app_token'], src['table_id'],
+                    wecom_userid=userid)
+                pending.extend(recs)
+            if not pending:
+                logger.debug(f"{userid}: 无待检测记录")
                 continue
-            # 匹配成功 → 写已通过 + external_userid
-            logger.info(f"好友已通过: {name} ({eid})")
-            self.feishu.mark_passed(
-                rec['app_token'], rec['table_id'],
-                rec['record_id'])
-            self.feishu.write_external_userid(
-                rec['app_token'], rec['table_id'],
-                rec['record_id'], eid)
-            rec['external_userid'] = eid
-            passed.append(rec)
-        return passed
+            logger.info(f"{userid}: 待检测 {len(pending)} 条")
+
+            # 2. 获取该 userid 的企微好友映射
+            name_map = self._get_contact_names(userid)
+            if not name_map:
+                logger.debug(f"{userid}: 好友列表为空")
+                continue
+
+            # 3. 名称匹配
+            for rec in pending:
+                name = rec.get("name", "")
+                eid = name_map.get(name)
+                if not eid:
+                    continue
+                logger.info(
+                    f"好友已通过: {name} ({eid}) [{userid}]")
+                self.feishu.mark_passed(
+                    rec['app_token'], rec['table_id'],
+                    rec['record_id'])
+                self.feishu.write_external_userid(
+                    rec['app_token'], rec['table_id'],
+                    rec['record_id'], eid)
+                self.feishu.update_field(
+                    rec['app_token'], rec['table_id'],
+                    rec['record_id'], "微信昵称", name)
+                rec['external_userid'] = eid
+                all_passed.append(rec)
+        return all_passed
 
     def run_loop(self):
         """启动轮询循环"""

@@ -82,11 +82,13 @@ class WeComFlow:
 
     def _find_template_screen(self, template_name: str,
                               threshold: float = 0.8,
-                              gray: bool = False) -> tuple:
+                              gray: bool = False,
+                              color_only: bool = False) -> tuple:
         """在屏幕截图中查找模板，返回屏幕坐标。
         首次：自适应搜索最佳缩放并缓存。
         后续：用缓存比例直接匹配。
         gray=True 时用灰度匹配（忽略选中/未选中颜色差异）。
+        color_only=True 时禁用灰度回退（需要靠颜色区分时使用）。
         """
         image_bytes, img_size, vscreen = (
             self.window.capture_screen(max_width=9999))
@@ -107,8 +109,8 @@ class WeComFlow:
             # scale 已锁定，直接用缓存比例匹配
             val, loc, tw, th = self._match_at_scale(
                 screenshot, template, self._scale_cache, gray)
-            # 彩色失败时自动试灰度（scale 不变）
-            if val < threshold and not gray:
+            # 彩色失败时自动试灰度（color_only 时跳过）
+            if val < threshold and not gray and not color_only:
                 val, loc, tw, th = self._match_at_scale(
                     screenshot, template, self._scale_cache, True)
             if val >= threshold:
@@ -127,7 +129,7 @@ class WeComFlow:
         best_s, best_val = self._find_best_scale(
             screenshot, template, gray)
         if best_val < threshold:
-            if not gray:
+            if not gray and not color_only:
                 print(f"[模板匹配] {template_name}: "
                       f"彩色未找到({best_val:.3f})，尝试灰度")
                 return self._find_template_screen(
@@ -150,9 +152,11 @@ class WeComFlow:
         return sx, sy
 
     def _click_template_screen(self, template_name: str, fail_msg: str = None,
-                               threshold: float = 0.8) -> bool:
+                               threshold: float = 0.8,
+                               color_only: bool = False) -> bool:
         """模板匹配 -> 点击屏幕坐标"""
-        coords = self._find_template_screen(template_name, threshold)
+        coords = self._find_template_screen(
+            template_name, threshold, color_only=color_only)
         if not coords:
             if fail_msg:
                 print(fail_msg)
@@ -173,20 +177,19 @@ class WeComFlow:
 
         steps = [
             ("btn_contacts.png", "[加好友] 无法识别通讯录按钮",
-             0.8, 1.0, 2.0),
+             0.8, 1.0, 2.0, False),
             ("btn_new_customer.png", "[加好友] 无法识别'新的客户'选项",
-             0.8, 0.8, 1.5),
+             0.8, 0.8, 1.5, False),
             ("btn_add.png", "[加好友] 无法识别添加按钮",
-             0.4, 1.5, 2.5),
-            ("btn_search_input.png", "[加好友] 无法识别弹窗搜索框",
-             0.8, 0.3, 0.5),
+             0.4, 1.5, 2.5, False),
         ]
 
-        for tpl, msg, thr, t_min, t_max in steps:
+        for tpl, msg, thr, t_min, t_max, c_only in steps:
             if self.stopped:
                 print("[加好友] 已中断"); return 'fail'
             if not self._click_template_screen(tpl, msg,
-                                               threshold=thr):
+                                               threshold=thr,
+                                               color_only=c_only):
                 return 'fail'
             self._think(t_min, t_max)
 
@@ -198,21 +201,25 @@ class WeComFlow:
         self.actions.press('enter')
         self._think(1.5, 3.0)
 
-        # 步骤5.5：检测是否已是好友
+        # 步骤5.5：先用彩色匹配找蓝色"添加"按钮
+        # "添加"是蓝色文字，"已添加"是灰色文字，
+        # 用 color_only 禁用灰度回退，靠颜色区分两者
         if self.stopped:
             print("[加好友] 已中断"); return 'fail'
-        if self._find_template_screen(
-                "btn_already_friends.png", threshold=0.7):
-            print(f"[加好友] {phone_or_wechat} 已是好友，跳过")
-            return 'already'
-
-        # 步骤6：点击"添加为联系人"
-        if self.stopped:
-            print("[加好友] 已中断"); return 'fail'
-        if not self._click_template_screen(
-                "btn_add_contact.png",
-                f"[加好友] 未找到联系人: {phone_or_wechat}",
-                threshold=0.4):
+        add_coords = self._find_template_screen(
+            "btn_add_contact.png", threshold=0.4,
+            color_only=True)
+        if add_coords:
+            # 找到蓝色"添加"按钮 → 不是好友，点击
+            self.actions.click(*add_coords)
+        else:
+            # 蓝色"添加"没找到 → 检测灰色"已添加"
+            if self._find_template_screen(
+                    "btn_already_friends.png", threshold=0.8,
+                    color_only=True):
+                print(f"[加好友] {phone_or_wechat} 已是好友，跳过")
+                return 'already'
+            print(f"[加好友] 未找到联系人: {phone_or_wechat}")
             return 'fail'
         self._think(0.5, 1.5)
 

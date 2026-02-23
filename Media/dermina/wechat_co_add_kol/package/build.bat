@@ -22,6 +22,7 @@ echo Building ...
 python -m PyInstaller --noconfirm --name wecom_bot --windowed ^
     --paths "%ROOT%" ^
     --paths "%ROOT%\step1" ^
+    --paths "%ROOT%\step2" ^
     --paths "%ROOT%\step3" ^
     --add-data "%ROOT%\step1\templates;step1\templates" ^
     --add-data "%ROOT%\step3\templates;step3\templates" ^
@@ -32,7 +33,9 @@ python -m PyInstaller --noconfirm --name wecom_bot --windowed ^
     --hidden-import win32gui --hidden-import win32con ^
     --hidden-import feishu_client --hidden-import flow ^
     --hidden-import actions --hidden-import window ^
-    --hidden-import step3.flow --hidden-import step3.feishu ^
+    --hidden-import step2 --hidden-import step2.poll_contacts ^
+    --hidden-import step3 --hidden-import step3.flow ^
+    --hidden-import step3.feishu ^
     "%ROOT%\main.py"
 
 if errorlevel 1 (

@@ -41,6 +41,7 @@ class GroupFlow:
         # 发送话术配置
         msg_cfg = config.get('message', {})
         self.send_file = msg_cfg.get('file', '')
+        self.stopped = False
 
     def _think(self, min_sec: float = None, max_sec: float = None):
         if min_sec is None:
@@ -128,21 +129,29 @@ class GroupFlow:
         self._think(1.0, 2.0)
 
         # 步骤1：点击搜索框
+        if self.stopped:
+            print("[拉群] 已中断"); return False
         if not self._click_template("btn_search.png",
                                     "[拉群] 找不到搜索框"):
             return False
         self._think(0.5, 1.0)
 
         # 步骤2：输入好友名称
+        if self.stopped:
+            print("[拉群] 已中断"); return False
         self.actions.type_chinese(friend_name)
         self._think(1.5, 2.5)
 
         # 步骤3：按 Enter 进入聊天窗口
+        if self.stopped:
+            print("[拉群] 已中断"); return False
         print(f"[拉群] 按 Enter 进入搜索结果: {friend_name}")
         self.actions.press('enter')
         self._think(2.0, 3.5)
 
         # 步骤4：点击"邀请入群"图标
+        if self.stopped:
+            print("[拉群] 已中断"); return False
         if not self._click_template("btn_invite.png",
                                     "[拉群] 找不到邀请入群按钮"):
             return False
@@ -150,12 +159,16 @@ class GroupFlow:
 
         # 步骤5：搜索并勾选固定成员
         for member in self.fixed_members:
+            if self.stopped:
+                print("[拉群] 已中断"); return False
             if not self._select_member(member):
                 print(f"[拉群] 选择成员失败: {member}")
                 self.actions.press('escape')
                 return False
 
         # 步骤6：点击"完成"
+        if self.stopped:
+            print("[拉群] 已中断"); return False
         if not self._click_template("btn_confirm.png",
                                     "[拉群] 找不到完成按钮"):
             return False
@@ -163,7 +176,7 @@ class GroupFlow:
         print(f"[拉群] 建群成功: {friend_name} + {self.fixed_members}")
 
         # ========== 发送话术 ==========
-        self._think(2.0, 3.0)  # 等待群聊窗口就绪
+        self._think(4.0, 5.0)  # 等待建群完成（建群会卡2秒左右）
 
         if message_text:
             self._send_message(message_text)

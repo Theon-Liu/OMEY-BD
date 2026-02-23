@@ -11,7 +11,7 @@ import traceback
 import threading
 import time
 import tkinter as tk
-from tkinter import ttk, scrolledtext
+from tkinter import ttk, scrolledtext, messagebox
 from pathlib import Path
 
 # Windows DPI 感知 — 必须与 step1/window.py 一致 (Per-Monitor)
@@ -29,17 +29,22 @@ else:
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "step1"))
 
-import importlib.util
+if getattr(sys, 'frozen', False):
+    # PyInstaller frozen 模式：模块已打包，直接 import
+    from flow import WeComFlow
+else:
+    # 源码模式：用文件路径加载避免 step1/flow 和 step3/flow 冲突
+    import importlib.util
 
-def _import_from(name, path):
-    spec = importlib.util.spec_from_file_location(name, path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    def _import_from(name, path):
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
 
-_step1_flow = _import_from(
-    "step1_flow", ROOT / "step1" / "flow.py")
-WeComFlow = _step1_flow.WeComFlow
+    _step1_flow = _import_from(
+        "step1_flow", ROOT / "step1" / "flow.py")
+    WeComFlow = _step1_flow.WeComFlow
 
 from feishu_client import FeishuClient
 from step2.poll_contacts import PollService
@@ -114,7 +119,7 @@ class MainApp:
         self.running_group = False
         self.running_batch = False
         self.stop_all_flag = False
-        self.added_today = 0
+        self.added_today = {}  # {userid: count} 每个操作微信独立计数
         self.new_friends_count = 0
         self.grouped_count = 0
         self.message_text = ''
@@ -126,10 +131,6 @@ class MainApp:
         cfg = self.config.get('feishu', {})
         aid, sec = cfg.get('app_id', ''), cfg.get('app_secret', '')
         return FeishuClient(aid, sec) if aid and sec else None
-
-    @property
-    def daily_limit(self):
-        return self.config.get('add_friend', {}).get('daily_limit', 20)
 
     # placeholder: _build_ui, _log, etc.
     def _build_ui(self):
@@ -148,6 +149,19 @@ class MainApp:
                    command=self._run_all).pack(side=tk.LEFT, padx=6)
         ttk.Button(ctrl, text="全部终止",
                    command=self._stop_all).pack(side=tk.LEFT, padx=6)
+
+        # 操作微信选择器
+        ttk.Label(ctrl, text="操作微信:").pack(side=tk.LEFT, padx=(12, 2))
+        userids = self.config.get('poll', {}).get(
+            'watch_userids', [])
+        self.current_userid = tk.StringVar(value="")
+        cb = ttk.Combobox(
+            ctrl, textvariable=self.current_userid,
+            values=userids, state="readonly", width=14)
+        cb.pack(side=tk.LEFT, padx=2)
+        if not userids:
+            cb.set("无可用账号")
+
         self.global_status = tk.StringVar(value="")
         ttk.Label(ctrl, textvariable=self.global_status,
                   font=("", 10)).pack(side=tk.RIGHT, padx=6)
@@ -163,10 +177,19 @@ class MainApp:
                    command=self._batch_add).pack(side=tk.LEFT, padx=6)
         ttk.Button(f1, text="停止",
                    command=self._stop_batch).pack(side=tk.LEFT, padx=6)
-        self.count_var = tk.StringVar(
-            value=f"已加 0/{self.daily_limit}")
+
+        self.count_var = tk.StringVar(value="已加 0/20")
         ttk.Label(f1, textvariable=self.count_var,
                   font=("", 10)).pack(side=tk.RIGHT, padx=6)
+
+        # 每日上限选择器（右侧）
+        self.daily_limit_var = tk.IntVar(value=20)
+        ttk.Spinbox(
+            f1, textvariable=self.daily_limit_var,
+            from_=1, to=100, width=4,
+        ).pack(side=tk.RIGHT, padx=2)
+        ttk.Label(f1, text="上限:").pack(side=tk.RIGHT, padx=(6, 2))
+
         self.pending_var = tk.StringVar(value="待申请: 0")
         ttk.Label(f1, textvariable=self.pending_var,
                   font=("", 10)).pack(side=tk.RIGHT, padx=6)
@@ -244,9 +267,20 @@ class MainApp:
         logger.error(f"{context}: {exc}\n{full}")
         self._log(f"  异常: {exc}", level='error')
 
+    def _get_added_today(self) -> int:
+        uid = self.current_userid.get()
+        return self.added_today.get(uid, 0) if uid else 0
+
     def _update_count(self):
-        self.count_var.set(f"已加 {self.added_today}/{self.daily_limit}")
+        self.count_var.set(f"已加 {self._get_added_today()}/{self.daily_limit_var.get()}")
         self.pending_var.set(f"待申请: {len(self.pending_records)}")
+
+    def _check_userid(self) -> str:
+        """检查是否已选择操作微信，返回 userid 或空字符串"""
+        uid = self.current_userid.get()
+        if not uid:
+            messagebox.showwarning("提示", "请先选择操作微信")
+        return uid
 
     # ========== 全局控制 ==========
 
@@ -257,6 +291,8 @@ class MainApp:
         self.running_group = False
         if self.wecom_flow:
             self.wecom_flow.stopped = True
+        if self.group_flow:
+            self.group_flow.stopped = True
         if self.poll_svc:
             self.poll_svc.stop()
         self._log("[全局] 已发送终止信号")
@@ -272,6 +308,9 @@ class MainApp:
 
     def _run_all(self):
         """一键执行: Step1+Step2 并行 → Step3"""
+        uid = self._check_userid()
+        if not uid:
+            return
         if self.stop_all_flag:
             self.stop_all_flag = False
         self._log("=" * 40)
@@ -329,6 +368,8 @@ class MainApp:
 
     def _run_step1(self):
         """一键执行 Step1: 读取飞书 → 批量添加"""
+        if not self._check_userid():
+            return
         self._log("[Step1] 一键执行...")
         def worker():
             self._fetch_phones_sync()
@@ -344,7 +385,7 @@ class MainApp:
             self._log("[Step1] 未配置飞书凭证"); return
         sources = self.config.get('add_friend', {}).get('sources', [])
         self.pending_records = []
-        remaining = self.daily_limit - self.added_today
+        remaining = self.daily_limit_var.get() - self._get_added_today()
         for src in sources:
             if remaining <= 0 or self.stop_all_flag:
                 break
@@ -369,8 +410,9 @@ class MainApp:
         self._ensure_wecom_flow()
         self.wecom_flow.stopped = False
         self.running_batch = True
+        uid = self.current_userid.get()
         while (self.pending_records
-               and self.added_today < self.daily_limit
+               and self._get_added_today() < self.daily_limit_var.get()
                and self.running_batch
                and not self.stop_all_flag):
             rec = self.pending_records.pop(0)
@@ -380,9 +422,12 @@ class MainApp:
             try:
                 result = self.wecom_flow.add_friend(phone)
                 if result == 'ok':
-                    self.added_today += 1
+                    self.added_today[uid] = self.added_today.get(uid, 0) + 1
                     self._update_count()
                     self.feishu.mark_applied(rec)
+                    self.feishu.write_wecom_userid(
+                        rec['app_token'], rec['table_id'],
+                        rec['record_id'], uid)
                     self._log(f"  成功+回写")
                 elif result == 'already':
                     self._log(f"  已是好友，跳过: {name}")
@@ -392,6 +437,9 @@ class MainApp:
                     self.feishu.update_field(
                         rec['app_token'], rec['table_id'],
                         rec['record_id'], "已通过", "-")
+                    self.feishu.write_wecom_userid(
+                        rec['app_token'], rec['table_id'],
+                        rec['record_id'], uid)
                 else:
                     self._log(f"  失败: {name}")
             except Exception as e:
@@ -400,6 +448,8 @@ class MainApp:
         self._log("[Step1] 批量完成")
 
     def _batch_add(self):
+        if not self._check_userid():
+            return
         if not self.pending_records:
             self._log("[Step1] 无待申请，请先读取飞书"); return
         self._log("[Step1] 开始批量添加...")
@@ -434,8 +484,9 @@ class MainApp:
                         self.new_friends_count += len(new)
                         self.new_friends_var.set(
                             f"已通过: {self.new_friends_count}")
+                        names = [r.get('name', '?') for r in new]
                         self._log(
-                            f"[Step2] 检测到 {len(new)} 个好友通过!")
+                            f"[Step2] 检测到 {len(new)} 个好友通过: {', '.join(names)}")
                 except Exception as e:
                     self._log_exception("Step2 轮询", e)
                 for _ in range(self.poll_svc.interval):
@@ -457,6 +508,8 @@ class MainApp:
 
     def _run_step3(self):
         """一键执行 Step3: 刷新话术 → 启动拉群监听"""
+        if not self._check_userid():
+            return
         if self.running_group:
             self._log("[Step3] 已在监听中"); return
         self._log("[Step3] 一键执行...")
@@ -491,12 +544,15 @@ class MainApp:
 
     def _stop_group(self):
         self.running_group = False
+        if self.group_flow:
+            self.group_flow.stopped = True
         self._log("[Step3] 停止监听")
 
     def _run_group_sync(self):
         """持续监听飞书待拉群记录"""
         if not self.group_flow:
             self.group_flow = GroupFlow(self.config)
+        self.group_flow.stopped = False
         interval = self.config.get(
             'group', {}).get('poll_interval', 30)
 
@@ -522,12 +578,14 @@ class MainApp:
         """从飞书读取待拉群记录并逐个处理"""
         if not self.feishu:
             return
+        uid = self.current_userid.get()
         sources = self.config.get(
             'add_friend', {}).get('sources', [])
         pending = []
         for src in sources:
             recs = self.feishu.get_pending_group(
-                src['app_token'], src['table_id'])
+                src['app_token'], src['table_id'],
+                wecom_userid=uid)
             pending.extend(recs)
         if not pending:
             return
@@ -538,10 +596,11 @@ class MainApp:
                     or not self.running_group:
                 break
             name = rec.get('name', '未知')
-            self._log(f"  拉群: {name}")
+            search_name = rec.get('wecom_name') or name
+            self._log(f"  拉群: {name} (搜索: {search_name})")
             try:
                 ok = self.group_flow.create_group(
-                    name, self.message_text,
+                    search_name, self.message_text,
                     self.send_file)
                 self._log(
                     f"  {'成功' if ok else '失败'}")
@@ -557,6 +616,8 @@ class MainApp:
                 self._log_exception("Step3 拉群", e)
 
     def _run_group(self):
+        if not self._check_userid():
+            return
         if self.running_group:
             self._log("[Step3] 已在监听中")
             return

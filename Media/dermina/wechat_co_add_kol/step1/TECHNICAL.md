@@ -3,7 +3,7 @@
 ## 项目概述
 
 基于 OpenCV 模板匹配 + pyautogui 的企业微信自动加好友工具。
-核心：两阶段自适应缩放匹配 + 灰度回退 + 缩放缓存。
+核心：两阶段自适应缩放匹配 + 灰度回退 + color_only 模式 + 缩放缓存。
 
 ## 技术架构
 
@@ -33,30 +33,37 @@ main.py (统一入口)
 | `actions.py` | pyautogui 封装、贝塞尔曲线鼠标轨迹、随机延迟 |
 | `templates/` | UI 元素模板图片（从屏幕截图裁剪） |
 
-## 加好友流程
+## 加好友流程（6 步）
 
 ```
 bring_to_front() 确保窗口可见
   ↓
 1. btn_contacts.png     → 点击左侧"通讯录"图标 (thr=0.8)
   ↓ (等 1-2s)
-2. btn_new_customer.png → 点击"新的客户" (thr=0.8, 灰度回退)
+2. btn_new_customer.png → 点击"新的客户" (thr=0.8)
   ↓ (等 0.8-1.5s)
 3. btn_add.png          → 点击"⊕ 添加"按钮 (thr=0.4)
-  ↓ (等 1.5-2.5s 弹窗出现)
-4. btn_search_input.png → 点击弹窗搜索框 (thr=0.8)
-  ↓ (等 0.3-0.5s)
-5. type_text(手机号) + Enter → 输入并搜索
+  ↓ (等 1.5-2.5s 弹窗出现，焦点已在搜索框)
+4. type_text(手机号) + Enter → 输入并搜索
   ↓ (等 1.5-3s)
-5.5 btn_already_friends.png → 检测是否已是好友 (thr=0.7)
-  ↓ 已是好友 → return 'already'
-6. btn_add_contact.png  → 点击"添加为联系人" (thr=0.4)
-  ↓ (等 0.5-1.5s)
-7. btn_send.png         → 点击"发送"按钮 → return 'ok'
+5. btn_add_contact.png  → 先检测蓝色"添加"按钮 (thr=0.4, color_only)
+  ├─ 找到 → 点击，进入步骤6
+  └─ 未找到 → btn_already_friends.png 检测灰色"已添加" (thr=0.8, color_only)
+     ├─ 找到 → return 'already'
+     └─ 未找到 → return 'fail'
+6. btn_send.png         → 点击"发送"按钮 → return 'ok'
 ```
 
 返回值：`'ok'` 成功 / `'already'` 已是好友 / `'fail'` 失败。
 每步前检查 `self.stopped` 标志，支持随时中断。
+
+### 添加/已添加 检测策略
+
+"添加"（蓝色文字）和"已添加"（灰色文字）模板高度相似（"添加"是"已添加"的子串），
+灰度匹配会互相误判。解决方案：
+- 先检测蓝色"添加"（`color_only=True`，禁用灰度回退）
+- 蓝色未找到时再检测灰色"已添加"（同样 `color_only=True`）
+- 靠颜色差异（蓝 vs 灰）区分两者，避免灰度模式下互相匹配
 
 ## 两阶段自适应缩放匹配
 
@@ -72,7 +79,7 @@ bring_to_front() 确保窗口可见
 
 - `_match_at_scale(screenshot, template, scale, gray)` — 单次匹配
 - `_find_best_scale(screenshot, template, gray)` — 两阶段搜索
-- `_find_template_screen(template_name, threshold, gray)` — 完整流程
+- `_find_template_screen(template_name, threshold, gray, color_only)` — 完整流程
 
 ### 缩放缓存
 
@@ -83,6 +90,11 @@ bring_to_front() 确保窗口可见
 
 按钮可能有选中（蓝色）和未选中（白色）两种状态，彩色匹配可能失败。
 机制：彩色匹配 score < threshold → 自动用灰度重试（忽略颜色差异）。
+
+### color_only 模式
+
+`color_only=True` 时禁用灰度回退，仅用彩色匹配。
+用于需要靠颜色区分的场景（如蓝色"添加" vs 灰色"已添加"）。
 
 ## DPI 感知
 
@@ -125,6 +137,14 @@ main.py 设 DpiAwareness(1)，window.py 需要 (2)。统一为 (2)。
 
 ### 坑7：JPEG 压缩影响匹配
 capture_screen 返回 JPEG，btn_add 阈值降到 0.4 临时解决。
+
+### 坑8：添加/已添加 模板互相误判
+"添加"是"已添加"的子串，灰度匹配下两个模板互相匹配。
+改为 color_only 模式，靠蓝色 vs 灰色颜色差异区分。
+
+### 坑9：btn_search_input 步骤多余
+点击 btn_add 后焦点已在搜索框，不需要额外点击搜索框。
+且模板匹配截屏过程反而会导致焦点丢失。已移除此步骤。
 
 ## 依赖
 

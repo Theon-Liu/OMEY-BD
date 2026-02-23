@@ -45,7 +45,7 @@ class FeishuClient:
 
     def get_pending_phones(self, app_token: str, table_id: str,
                            limit: int = 100) -> list[dict]:
-        """读取手机号非空 & 已申请为空的记录。
+        """读取手机号非空 & 已申请为空 & 操作微信为空的记录。
 
         使用 GET /records 逐页读取 + 客户端过滤。
         返回 [{"record_id": ..., "phone": ..., "name": ...}, ...]
@@ -74,7 +74,9 @@ class FeishuClient:
                 phone = self._text_val(fields.get("手机号", ""))
                 applied = self._text_val(
                     fields.get("已申请", ""))
-                if phone and not applied:
+                wecom = self._text_val(
+                    fields.get("操作微信", ""))
+                if phone and not applied and not wecom:
                     name = self._text_val(
                         fields.get("达人名称", ""))
                     results.append({
@@ -153,6 +155,14 @@ class FeishuClient:
             app_token, table_id, record_id,
             "external_userid", eid)
 
+    def write_wecom_userid(self, app_token: str,
+                           table_id: str, record_id: str,
+                           userid: str) -> bool:
+        """写入操作微信字段"""
+        return self.update_field(
+            app_token, table_id, record_id,
+            "操作微信", userid)
+
     def _get_all_records(self, app_token: str,
                          table_id: str) -> list[dict]:
         """读取表格全部记录（分页）"""
@@ -180,48 +190,63 @@ class FeishuClient:
         return results
 
     def get_pending_check(self, app_token: str,
-                          table_id: str) -> list[dict]:
-        """已申请非空 & 已拉群为空 → Step2 待检测"""
+                          table_id: str,
+                          wecom_userid: str = "") -> list[dict]:
+        """已申请非空 & 已拉群为空 & 操作微信==userid → Step2 待检测"""
         records = self._get_all_records(app_token, table_id)
         results = []
         for item in records:
             fields = item.get("fields", {})
             applied = self._text_val(fields.get("已申请", ""))
             grouped = self._text_val(fields.get("已拉群", ""))
-            if applied and not grouped:
-                name = self._text_val(
-                    fields.get("达人名称", ""))
-                results.append({
-                    "record_id": item["record_id"],
-                    "name": name,
-                    "app_token": app_token,
-                    "table_id": table_id,
-                })
-        logger.debug(f"待检测记录: {len(results)} 条")
+            wecom = self._text_val(fields.get("操作微信", ""))
+            if not applied or grouped:
+                continue
+            if wecom_userid and wecom != wecom_userid:
+                continue
+            name = self._text_val(
+                fields.get("达人名称", ""))
+            results.append({
+                "record_id": item["record_id"],
+                "name": name,
+                "app_token": app_token,
+                "table_id": table_id,
+            })
+        logger.debug(f"待检测记录({wecom_userid or '全部'}): "
+                     f"{len(results)} 条")
         return results
 
     def get_pending_group(self, app_token: str,
-                          table_id: str) -> list[dict]:
-        """已通过非空 & 已拉群为空 → Step3 待拉群"""
+                          table_id: str,
+                          wecom_userid: str = "") -> list[dict]:
+        """已通过非空 & 已拉群为空 & 操作微信==userid → Step3 待拉群"""
         records = self._get_all_records(app_token, table_id)
         results = []
         for item in records:
             fields = item.get("fields", {})
             passed = self._text_val(fields.get("已通过", ""))
             grouped = self._text_val(fields.get("已拉群", ""))
-            if passed and not grouped:
-                name = self._text_val(
-                    fields.get("达人名称", ""))
-                eid = self._text_val(
-                    fields.get("external_userid", ""))
-                results.append({
-                    "record_id": item["record_id"],
-                    "name": name,
-                    "external_userid": eid,
-                    "app_token": app_token,
-                    "table_id": table_id,
-                })
-        logger.debug(f"待拉群记录: {len(results)} 条")
+            wecom = self._text_val(fields.get("操作微信", ""))
+            if not passed or grouped:
+                continue
+            if wecom_userid and wecom != wecom_userid:
+                continue
+            name = self._text_val(
+                fields.get("达人名称", ""))
+            eid = self._text_val(
+                fields.get("external_userid", ""))
+            wecom_name = self._text_val(
+                fields.get("微信昵称", ""))
+            results.append({
+                "record_id": item["record_id"],
+                "name": name,
+                "wecom_name": wecom_name,
+                "external_userid": eid,
+                "app_token": app_token,
+                "table_id": table_id,
+            })
+        logger.debug(f"待拉群记录({wecom_userid or '全部'}): "
+                     f"{len(results)} 条")
         return results
 
     def fetch_message_records(self, app_token: str,

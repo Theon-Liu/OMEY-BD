@@ -2,8 +2,9 @@
 
 ## 方案
 
-从飞书读取"已申请非空 & 已拉群为空"的记录，调用企微 API 获取好友列表，
-按达人名称匹配企微好友，匹配成功则写"已通过"时间 + external_userid。
+从飞书读取"已申请非空 & 已拉群为空 & 操作微信==userid"的记录，
+按 userid 分别调用企微 API 获取好友列表，按达人名称匹配企微好友，
+匹配成功则写"已通过"时间 + external_userid + 微信昵称。
 
 ## 架构
 
@@ -12,15 +13,17 @@
     ↓
 PollService.poll_once()
     ↓
-飞书 get_pending_check() → 已申请非空 & 已拉群为空的记录
+遍历 watch_userids（如 [LiGang, ZhangSan]）
+    ↓ 对每个 userid:
+飞书 get_pending_check(userid) → 该 userid 的待检测记录
     ↓
-企微 externalcontact/list → 获取好友列表
+企微 externalcontact/list → 该 userid 的好友列表
     ↓
 企微 externalcontact/get → 批量获取详情 → {name: eid} 映射
     ↓
-名称匹配 → 写飞书"已通过"时间 + "external_userid"
+名称匹配 → 写飞书"已通过" + "external_userid" + "微信昵称"
     ↓
-Step3 从飞书读取"已通过非空 & 已拉群为空" → 执行拉群
+合并所有 userid 的结果返回
 ```
 
 ## PollService 类
@@ -37,16 +40,25 @@ class PollService:
 
 ## 名称匹配策略
 
-1. 获取企微好友列表 → 批量获取详情 → 构建 `{name: eid}` 映射
-2. 遍历飞书待检测记录
-3. 用飞书"达人名称"在映射中查找
-4. 找到 → 写"已通过" + "external_userid"
-5. 找不到 → 跳过（下次轮询再检测）
+1. 按 userid 遍历 `watch_userids`
+2. 获取该 userid 的企微好友列表 → 批量获取详情 → 构建 `{name: eid}` 映射
+3. 从飞书读取该 userid 的待检测记录（`get_pending_check(src, table, userid)`）
+4. 用飞书"达人名称"在映射中查找
+5. 找到 → 写"已通过" + "external_userid" + "微信昵称"（API 返回的好友名称）
+6. 找不到 → 跳过（下次轮询再检测）
+
+### 微信昵称写入
+
+企微 API `externalcontact/get` 返回的 `name` 字段是好友的微信昵称，
+与飞书"达人名称"可能不同。Step2 匹配成功时同时写入"微信昵称"字段，
+供 Step3 拉群时用微信昵称搜索（而非达人名称）。
 
 ## 飞书字段状态机
 
 ```
-空/空/空 → Step1 → 已申请/空/空 → Step2 → 已申请/已通过/空 → Step3 → 已申请/已通过/已拉群
+空/空/空/空 → Step1 → 已申请/空/空/userid
+  → Step2 → 已申请/已通过/空/userid (+ external_userid + 微信昵称)
+  → Step3 → 已申请/已通过/已拉群/userid
 ```
 
 ## API 说明
@@ -65,6 +77,13 @@ GET /cgi-bin/externalcontact/list?access_token=TOKEN&userid=USERID
 ```
 GET /cgi-bin/externalcontact/get?access_token=TOKEN&external_userid=EID
 ```
+
+## 多企微账号支持
+
+Step2 是纯 API 调用，不依赖 GUI，可同时轮询所有 userid：
+- `watch_userids` 配置多个企微成员 ID
+- `poll_once()` 遍历每个 userid，独立获取好友映射和待检测记录
+- 每个 userid 的好友列表互不干扰
 
 ## 权限要求
 
