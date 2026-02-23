@@ -18,7 +18,7 @@
     "drag-and-drop-images": 96,
     "double-esc-code-restore": 100,
     "continue": 100,
-    "shift-tab": 90,
+    "shift-tab": 100,
     "image-paste": 85,
     "desktop-app": 98,
     "web-app": 98,
@@ -31,7 +31,7 @@
     "custom-commands": 87,
     "git-worktrees": 91
   },
-  "promptQueueUseCount": 184,
+  "promptQueueUseCount": 193,
   "cachedGrowthBookFeatures": {
     "tengu_1p_event_batch_config": {
       "scheduledDelayMillis": 5000,
@@ -59,7 +59,7 @@
   "opusProMigrationComplete": true,
   "thinkingMigrationComplete": true,
   "cachedChromeExtensionInstalled": false,
-  "changelogLastFetched": 1771776024109,
+  "changelogLastFetched": 1771823322744,
   "autoUpdatesProtectedForNative": true,
   "hasCompletedOnboarding": true,
   "lastReleaseNotesSeen": "2.1.50",
@@ -198,16 +198,16 @@
       "lastUsedAt": 1769825479874
     },
     "gh-push": {
-      "usageCount": 33,
-      "lastUsedAt": 1771775996074
+      "usageCount": 34,
+      "lastUsedAt": 1771823322340
     },
     "sync-config": {
       "usageCount": 1,
       "lastUsedAt": 1769828954995
     },
     "me-update": {
-      "usageCount": 25,
-      "lastUsedAt": 1770878240855
+      "usageCount": 26,
+      "lastUsedAt": 1771818383742
     },
     "pipeline-eval": {
       "usageCount": 1,
@@ -234,7 +234,7 @@
   "hasUsedBackslashReturn": true,
   "clientDataCache": {
     "data": null,
-    "timestamp": 1771776033435
+    "timestamp": 1771823377235
   },
   "showSpinnerTree": false,
   "sonnet1m45MigrationComplete": true,
