@@ -1,0 +1,242 @@
+{
+  "numStartups": 100,
+  "installMethod": "native",
+  "autoUpdates": false,
+  "hasSeenTasksHint": true,
+  "tipsHistory": {
+    "new-user-warmup": 8,
+    "plan-mode-for-complex-tasks": 99,
+    "terminal-setup": 93,
+    "memory-command": 94,
+    "theme-command": 85,
+    "prompt-queue": 4,
+    "enter-to-steer-in-relatime": 85,
+    "todo-list": 85,
+    "ide-upsell-external-terminal": 86,
+    "install-github-app": 96,
+    "install-slack-app": 96,
+    "drag-and-drop-images": 96,
+    "double-esc-code-restore": 100,
+    "continue": 100,
+    "shift-tab": 100,
+    "image-paste": 85,
+    "desktop-app": 98,
+    "web-app": 98,
+    "mobile-app": 98,
+    "default-permission-mode-config": 96,
+    "custom-agents": 98,
+    "agent-flag": 98,
+    "permissions": 93,
+    "rename-conversation": 87,
+    "custom-commands": 87,
+    "git-worktrees": 91
+  },
+  "promptQueueUseCount": 193,
+  "cachedGrowthBookFeatures": {
+    "tengu_1p_event_batch_config": {
+      "scheduledDelayMillis": 5000,
+      "maxExportBatchSize": 200,
+      "maxQueueSize": 8192
+    },
+    "tengu_mcp_tool_search": false,
+    "tengu_scratch": false,
+    "tengu_brass_pebble": false,
+    "tengu_disable_bypass_permissions_mode": false,
+    "tengu_event_sampling_config": {},
+    "tengu_marble_anvil": true,
+    "tengu_tool_pear": false,
+    "tengu_scarf_coffee": false,
+    "tengu_log_segment_events": false,
+    "tengu_log_datadog_events": true,
+    "tengu_keybinding_customization_release": true,
+    "tengu_thinkback": false,
+    "tengu_pid_based_version_locking": true
+  },
+  "userID": "579f4dab1880a04bacc06152670d2febbc4f6b729793d968af97bc2bce5c25e2",
+  "firstStartTime": "2026-01-29T14:26:49.765Z",
+  "sonnet45MigrationComplete": true,
+  "opus45MigrationComplete": true,
+  "opusProMigrationComplete": true,
+  "thinkingMigrationComplete": true,
+  "cachedChromeExtensionInstalled": false,
+  "changelogLastFetched": 1771776300428,
+  "autoUpdatesProtectedForNative": true,
+  "hasCompletedOnboarding": true,
+  "lastReleaseNotesSeen": "2.1.39",
+  "projects": {
+    "C:/Users/24234": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 4,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "exampleFiles": [],
+      "reactVulnerabilityCache": {
+        "detected": false,
+        "package": null,
+        "packageName": null,
+        "version": null,
+        "packageManager": null
+      },
+      "lastCost": 0,
+      "lastAPIDuration": 0,
+      "lastAPIDurationWithoutRetries": 0,
+      "lastToolDuration": 0,
+      "lastDuration": 12848,
+      "lastLinesAdded": 0,
+      "lastLinesRemoved": 0,
+      "lastTotalInputTokens": 0,
+      "lastTotalOutputTokens": 0,
+      "lastTotalCacheCreationInputTokens": 0,
+      "lastTotalCacheReadInputTokens": 0,
+      "lastTotalWebSearchRequests": 0,
+      "lastFpsAverage": 1.62,
+      "lastFpsLow1Pct": 184.31,
+      "lastModelUsage": {},
+      "lastSessionId": "a756d3f9-a8e2-48e4-9ebf-36e383081712"
+    },
+    "D:/CladueProject": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": true,
+      "projectOnboardingSeenCount": 354,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "reactVulnerabilityCache": {
+        "detected": false,
+        "package": null,
+        "packageName": null,
+        "version": null,
+        "packageManager": null
+      },
+      "lastCost": 18.460160000000002,
+      "lastAPIDuration": 1077319,
+      "lastAPIDurationWithoutRetries": 482383,
+      "lastToolDuration": 18452,
+      "lastDuration": 35239344,
+      "lastLinesAdded": 392,
+      "lastLinesRemoved": 398,
+      "lastTotalInputTokens": 3653360,
+      "lastTotalOutputTokens": 10932,
+      "lastTotalCacheCreationInputTokens": 0,
+      "lastTotalCacheReadInputTokens": 0,
+      "lastTotalWebSearchRequests": 0,
+      "lastFpsAverage": 0.56,
+      "lastFpsLow1Pct": 13.55,
+      "lastModelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 11350,
+          "outputTokens": 1727,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.019985000000000003
+        },
+        "claude-opus-4-6": {
+          "inputTokens": 3642010,
+          "outputTokens": 9205,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 18.440174999999996
+        }
+      },
+      "lastSessionId": "8eafffa7-7521-4fa8-9aeb-89a36e88b7a9",
+      "hasCompletedProjectOnboarding": true,
+      "lastSessionMetrics": {
+        "frame_duration_ms_count": 19732,
+        "frame_duration_ms_min": 0.20910000000003492,
+        "frame_duration_ms_max": 263.4754999950528,
+        "frame_duration_ms_avg": 4.306522303837743,
+        "frame_duration_ms_p50": 3.048750001937151,
+        "frame_duration_ms_p95": 5.16294499970972,
+        "frame_duration_ms_p99": 62.44133399997781
+      }
+    },
+    "D:/": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": true,
+      "projectOnboardingSeenCount": 0,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false
+    }
+  },
+  "officialMarketplaceAutoInstallAttempted": true,
+  "officialMarketplaceAutoInstalled": true,
+  "githubRepoPaths": {
+    "theon-liu/cladueproject": [
+      "D:\\CladueProject\\PersonalResume\\qiyu",
+      "D:\\CladueProject\\Medicine\\competition\\inputs\\TLL-018",
+      "D:\\CladueProject\\Media\\dermina",
+      "D:\\CladueProject\\api_switch",
+      "D:\\CladueProject\\Medicine\\general",
+      "D:\\CladueProject\\Recording",
+      "D:\\CladueProject\\AIParadigm\\test",
+      "D:\\CladueProject\\AIParadigm\\General",
+      "D:\\CladueProject\\AIParadigm",
+      "D:\\CladueProject\\Medicine\\competition",
+      "D:\\CladueProject\\AIParadigm\\api",
+      "D:\\CladueProject\\Buffett",
+      "D:\\CladueProject\\Evolution",
+      "D:\\CladueProject\\github"
+    ]
+  },
+  "skillUsage": {
+    "screenshot": {
+      "usageCount": 1,
+      "lastUsedAt": 1769825479874
+    },
+    "gh-push": {
+      "usageCount": 33,
+      "lastUsedAt": 1771775996074
+    },
+    "sync-config": {
+      "usageCount": 1,
+      "lastUsedAt": 1769828954995
+    },
+    "me-update": {
+      "usageCount": 26,
+      "lastUsedAt": 1771818383742
+    },
+    "pipeline-eval": {
+      "usageCount": 1,
+      "lastUsedAt": 1770044133878
+    },
+    "web": {
+      "usageCount": 1,
+      "lastUsedAt": 1770123319589
+    },
+    "knowledge": {
+      "usageCount": 10,
+      "lastUsedAt": 1771761048200
+    },
+    "ecosystem-scan": {
+      "usageCount": 1,
+      "lastUsedAt": 1770557074709
+    },
+    "api": {
+      "usageCount": 1,
+      "lastUsedAt": 1770696061992
+    }
+  },
+  "lastPlanModeUse": 1770700487378,
+  "hasUsedBackslashReturn": true,
+  "clientDataCache": {
+    "data": null,
+    "timestamp": 1771818383930
+  },
+  "showSpinnerTree": false,
+  "sonnet1m45MigrationComplete": true,
+  "effortCalloutDismissed": true
+}
