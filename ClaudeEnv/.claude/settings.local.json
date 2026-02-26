@@ -1,7 +1,7 @@
-﻿{
+{
   "env": {
-    "ANTHROPIC_AUTH_TOKEN": "sk-VpOGjiBH5FgPheAuFmIT0dB5DxT4hq8unejzETxdYyoLziJR",
-    "ANTHROPIC_BASE_URL": "https://dd.lvis.lol",
+    "ANTHROPIC_AUTH_TOKEN": "sk-73w7x6uCYfkbrqWpSjXs5kBCq78SRfNX2AsRrvuWUV7rBxPZ",
+    "ANTHROPIC_BASE_URL": "https://www.fucheers.top",
     "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
     "DISABLE_TELEMETRY": "1"
   },
@@ -11,7 +11,18 @@
       "Bash(powershell.exe:*)",
       "Bash(powershell -Command:*)",
       "WebSearch",
-      "WebFetch(domain:github.com)"
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.npmjs.com)",
+      "Bash(echo openclaw not found:*)",
+      "Bash(echo openclaw0 not found:*)",
+      "Bash(python:*)",
+      "WebFetch(domain:xu.dbsqp.com)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(ls:*)",
+      "Bash(ssh:*)",
+      "Bash(ipconfig:*)",
+      "Bash(scp:*)"
     ]
   },
   "statusLine": {
@@ -23,4 +34,3 @@
   "maxContextTokens": 200000,
   "verbose": false
 }
-
