@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "chrome": {
+      "type": "http",
+      "url": "http://127.0.0.1:12306/mcp"
+    },
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp",
+        "--api-key",
+        "ctx7sk-77fdb49f-b43b-4156-99bf-0993b5a64ff6"
+      ]
+    }
+  }
+}

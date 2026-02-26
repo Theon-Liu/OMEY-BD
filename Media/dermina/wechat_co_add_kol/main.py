@@ -11,7 +11,7 @@ import traceback
 import threading
 import time
 import tkinter as tk
-from tkinter import ttk, scrolledtext, messagebox
+from tkinter import ttk, scrolledtext, messagebox, filedialog
 from pathlib import Path
 
 # Windows DPI 感知 — 必须与 step1/window.py 一致 (Per-Monitor)
@@ -47,9 +47,11 @@ else:
     WeComFlow = _step1_flow.WeComFlow
 
 from feishu_client import FeishuClient
-from step2.poll_contacts import PollService
+from step2.poll_contacts import PollService, IPNotWhitelistedError
 from step3.flow import GroupFlow
 from step3.feishu import fetch_message
+from updater import Updater
+from reporter import Reporter
 
 
 def load_config() -> dict:
@@ -66,6 +68,16 @@ LOG_DIR.mkdir(exist_ok=True)
 # 单日志文件，客户只需发送这一个文件即可排查问题
 _log_file = LOG_DIR / "wecom_bot.log"
 
+# 启动时轮转：超过 1MB 备份旧日志，最多保留 1 个备份
+_log_bak = LOG_DIR / "wecom_bot.log.1"
+try:
+    if _log_file.exists() and _log_file.stat().st_size > 1_000_000:
+        if _log_bak.exists():
+            _log_bak.unlink()
+        _log_file.rename(_log_bak)
+except Exception:
+    pass
+
 logger = logging.getLogger("wecom_bot")
 logger.setLevel(logging.DEBUG)
 
@@ -80,10 +92,69 @@ logger.addHandler(_fh)
 # 启动时记录环境信息
 logger.info("=" * 60)
 logger.info("程序启动")
+
+# 版本号
+_ver_file = ROOT / "version.txt"
+_app_ver = _ver_file.read_text(encoding="utf-8").strip() if _ver_file.exists() else "unknown"
+logger.info(f"版本: v{_app_ver}")
 logger.info(f"Python {sys.version}")
 logger.info(f"ROOT: {ROOT}")
 logger.info(f"frozen: {getattr(sys, 'frozen', False)}")
 logger.info(f"日志文件: {_log_file}")
+
+# 屏幕 & DPI
+try:
+    _user32 = ctypes.windll.user32
+    _sw, _sh = _user32.GetSystemMetrics(0), _user32.GetSystemMetrics(1)
+    _dpi = _user32.GetDpiForSystem()
+    _scale = round(_dpi / 96 * 100)
+    logger.info(f"屏幕: {_sw}x{_sh}, DPI: {_dpi} ({_scale}%)")
+except Exception:
+    pass
+
+# 模板文件完整性检查
+if getattr(sys, 'frozen', False):
+    _tpl_dir = Path(sys._MEIPASS) / "step1" / "templates"
+else:
+    _tpl_dir = ROOT / "step1" / "templates"
+_required_tpls = [
+    "btn_contacts.png", "btn_new_customer.png",
+    "btn_search_input.zip", "btn_add.png",
+    "btn_send.png", "btn_add_contact.png",
+]
+_missing = [t for t in _required_tpls if not (_tpl_dir / t).exists()]
+if _missing:
+    logger.warning(f"模板缺失! 目录: {_tpl_dir}")
+    logger.warning(f"缺失文件: {_missing}")
+else:
+    logger.info(f"模板完整 ({len(_required_tpls)} 个), 目录: {_tpl_dir}")
+
+# config.yaml 摘要 + 自动迁移旧 report 配置
+try:
+    _cfg_tmp = load_config()
+    _uids = _cfg_tmp.get('poll', {}).get('watch_userids', [])
+    _sources = _cfg_tmp.get('add_friend', {}).get('sources', [])
+    _src_names = [s.get('name', '?') for s in _sources]
+    logger.info(f"配置: userids={_uids}, sources={_src_names}")
+    _has_feishu = bool(_cfg_tmp.get('feishu', {}).get('app_id'))
+    _has_report = bool(_cfg_tmp.get('report', {}).get('github_token'))
+    # 迁移旧的 SMTP 配置到 GitHub Issue 方案
+    _rpt = _cfg_tmp.get('report', {})
+    if _rpt.get('smtp_host') and not _rpt.get('github_token'):
+        _cfg_tmp['report'] = {
+            'github_token': 'github_pat_11ATOLI4Q0S2elvg30MgkK_'
+            '0qNKJyT0f50BnaZ84o4LN53K9ZN5q5wDXYF47r3P3'
+            'nl3ALRZNB3gDz63Mkd'
+        }
+        _cfg_path = ROOT / 'config.yaml'
+        with open(_cfg_path, 'w', encoding='utf-8') as _f:
+            yaml.dump(_cfg_tmp, _f, allow_unicode=True,
+                      default_flow_style=False, sort_keys=False)
+        _has_report = True
+        logger.info("已自动迁移 report 配置（SMTP → GitHub Issue）")
+    logger.info(f"功能: feishu={_has_feishu}, report={_has_report}")
+except Exception as e:
+    logger.warning(f"读取配置摘要失败: {e}")
 
 
 class StdoutRedirector(io.TextIOBase):
@@ -165,6 +236,20 @@ class MainApp:
         self.global_status = tk.StringVar(value="")
         ttk.Label(ctrl, textvariable=self.global_status,
                   font=("", 10)).pack(side=tk.RIGHT, padx=6)
+
+        # 版本号 + 检查更新
+        self.updater = Updater(ROOT, log_func=self._log)
+        local_ver = self.updater.get_local_version()
+        ttk.Button(ctrl, text="检查更新",
+                   command=self._check_update).pack(side=tk.RIGHT, padx=2)
+        self.ver_label = tk.StringVar(value=f"v{local_ver}")
+        ttk.Label(ctrl, textvariable=self.ver_label,
+                  font=("", 9)).pack(side=tk.RIGHT, padx=2)
+
+        # 报告问题
+        self.reporter = Reporter(self.config, ROOT, log_func=self._log)
+        ttk.Button(ctrl, text="报告问题",
+                   command=self._report_issue).pack(side=tk.RIGHT, padx=2)
 
         # === Step1 加好友（从飞书读取） ===
         f1 = ttk.LabelFrame(main, text="Step1 加好友（飞书）", padding=10)
@@ -389,11 +474,18 @@ class MainApp:
         for src in sources:
             if remaining <= 0 or self.stop_all_flag:
                 break
-            recs = self.feishu.get_pending_phones(
-                src['app_token'], src['table_id'], limit=remaining)
+            try:
+                recs = self.feishu.get_pending_phones(
+                    src['app_token'], src['table_id'],
+                    limit=remaining)
+            except Exception as e:
+                self._log_exception(
+                    f"Step1 读取飞书({src.get('name', '?')})", e)
+                continue
             self._log(f"  {src.get('name', '?')}: {len(recs)} 条")
             for r in recs:
-                self._log(f"    - {r.get('name', '?')} ({r['phone']})")
+                self._log(
+                    f"    - {r.get('name', '?')} ({r['phone']})")
             self.pending_records.extend(recs)
             remaining -= len(recs)
         self._log(f"[Step1] 共 {len(self.pending_records)} 条待申请")
@@ -487,6 +579,13 @@ class MainApp:
                         names = [r.get('name', '?') for r in new]
                         self._log(
                             f"[Step2] 检测到 {len(new)} 个好友通过: {', '.join(names)}")
+                except IPNotWhitelistedError as e:
+                    self._log(f"[Step2] IP 不在白名单: {e.ip}", level='error')
+                    self.running_poll = False
+                    self.poll_status.set("IP 未授权")
+                    _ip = e.ip  # 避免 lambda 闭包引用被回收的 e
+                    self.root.after(0, lambda: self._show_ip_guide(_ip))
+                    return
                 except Exception as e:
                     self._log_exception("Step2 轮询", e)
                 for _ in range(self.poll_svc.interval):
@@ -503,6 +602,28 @@ class MainApp:
             self.poll_svc.stop()
         self.poll_status.set("已停止")
         self._log("[Step2] 停止轮询")
+
+    def _show_ip_guide(self, ip: str):
+        """弹窗引导客户添加 IP 白名单"""
+        msg = (
+            f"当前电脑的公网 IP 是：\n\n"
+            f"    {ip}\n\n"
+            f"请将此 IP 添加到企业微信管理后台的白名单中：\n\n"
+            f"1. 打开 企业微信管理后台\n"
+            f"    https://work.weixin.qq.com/wework_admin/frame\n"
+            f"2. 应用管理 → 找到本应用 → 企业可信IP\n"
+            f"3. 将上面的 IP 添加进去\n"
+            f"4. 保存后重新点击「开始轮询」\n\n"
+            f"注意：家庭宽带 IP 可能会变化，"
+            f"如果再次报错需要重新添加。"
+        )
+        # 复制 IP 到剪贴板
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(ip)
+        except Exception:
+            pass
+        messagebox.showwarning("IP 白名单配置", msg)
 
     # ========== Step3 拉群 ==========
 
@@ -627,9 +748,142 @@ class MainApp:
             target=self._run_group_sync,
             daemon=True).start()
 
+    # ========== 更新 ==========
+
+    def _check_update(self):
+        """用户点击 [检查更新]"""
+        self._log("[更新] 检查中...")
+        threading.Thread(target=self._check_update_sync,
+                         daemon=True).start()
+
+    def _check_update_sync(self):
+        info = self.updater.check_update()
+        if not info:
+            self._log("[更新] 已是最新版本")
+            self.root.after(0, lambda: messagebox.showinfo(
+                "检查更新", "已是最新版本"))
+            return
+        ver = info["version"]
+        body = info.get("body", "") or "无更新说明"
+        self._log(f"[更新] 发现新版本 v{ver}")
+        # 在主线程弹确认框
+        self.root.after(0, lambda: self._confirm_update(info))
+
+    def _confirm_update(self, info):
+        ver = info["version"]
+        body = info.get("body", "") or ""
+        msg = f"发现新版本 v{ver}\n\n{body}\n\n是否立即更新？"
+        if messagebox.askyesno("发现新版本", msg):
+            self._log(f"[更新] 开始下载 v{ver}...")
+            threading.Thread(
+                target=self.updater.download_and_apply,
+                args=(info["download_url"],),
+                daemon=True,
+            ).start()
+
+    def _check_update_bg(self):
+        """启动时后台静默检查"""
+        def worker():
+            info = self.updater.check_update()
+            if info:
+                ver = info["version"]
+                self.root.after(0, lambda: self.status_var.set(
+                    f"有新版本 v{ver} 可用，点击 [检查更新]"))
+        threading.Thread(target=worker, daemon=True).start()
+
+    # ========== 报告问题 ==========
+
+    def _report_issue(self):
+        """弹窗让用户输入问题描述+截图，后台发送邮件"""
+        if not self.reporter.configured:
+            messagebox.showwarning("报告问题", "未配置邮件，请联系开发者")
+            return
+
+        dlg = tk.Toplevel(self.root)
+        dlg.title("报告问题")
+        dlg.geometry("450x360")
+        dlg.transient(self.root)
+        dlg.grab_set()
+
+        ttk.Label(dlg, text="请简要描述遇到的问题:").pack(
+            padx=10, pady=(10, 4), anchor=tk.W)
+        txt = tk.Text(dlg, height=6, width=50)
+        txt.pack(padx=10, pady=4, fill=tk.X)
+
+        images = []
+        img_label = tk.StringVar(value="截图: 无")
+
+        def _add_file():
+            paths = filedialog.askopenfilenames(
+                parent=dlg, title="选择截图",
+                filetypes=[("图片", "*.png *.jpg *.jpeg *.bmp")])
+            for p in paths:
+                images.append(Path(p))
+            img_label.set(f"截图: {len(images)} 张")
+
+        def _paste_clipboard(event=None):
+            try:
+                from PIL import ImageGrab
+                im = ImageGrab.grabclipboard()
+                if im:
+                    tmp = Path(self.reporter.root / "logs"
+                               / f"paste_{len(images)+1}.png")
+                    im.save(tmp)
+                    images.append(tmp)
+                    img_label.set(f"截图: {len(images)} 张")
+                    self._log("[报告] 已粘贴剪贴板截图")
+            except Exception:
+                pass
+
+        def on_send():
+            desc = txt.get("1.0", tk.END).strip()
+            imgs = list(images)
+            dlg.destroy()
+            self._log("[报告] 正在发送...")
+            threading.Thread(
+                target=self._send_report_sync,
+                args=(desc, imgs), daemon=True).start()
+
+        # 第一行：发送按钮
+        send_frame = ttk.Frame(dlg)
+        send_frame.pack(fill=tk.X, padx=10, pady=(8, 4))
+        ttk.Button(send_frame, text="  发 送  ",
+                   command=on_send).pack(side=tk.LEFT)
+
+        # 第二行：截图按钮
+        img_frame = ttk.Frame(dlg)
+        img_frame.pack(fill=tk.X, padx=10, pady=(0, 8))
+        ttk.Button(img_frame, text="粘贴截图",
+                   command=_paste_clipboard).pack(side=tk.LEFT)
+        ttk.Button(img_frame, text="选择图片",
+                   command=_add_file).pack(side=tk.LEFT, padx=4)
+        ttk.Label(img_frame, textvariable=img_label).pack(
+            side=tk.LEFT, padx=4)
+        dlg.bind("<Control-v>", _paste_clipboard)
+
+    def _send_report_sync(self, description: str,
+                          images: list = None):
+        try:
+            ok = self.reporter.send_report(description, images)
+        except Exception as e:
+            self._log_exception("报告发送", e)
+            ok = False
+        # 清理粘贴的临时截图
+        for img in (images or []):
+            if img.name.startswith("paste_"):
+                img.unlink(missing_ok=True)
+        if ok:
+            self.root.after(0, lambda: messagebox.showinfo(
+                "报告问题", "已发送，感谢反馈！"))
+        else:
+            self.root.after(0, lambda: messagebox.showerror(
+                "报告问题", "发送失败，请检查网络或联系开发者"))
+
     def run(self):
         # Step2 启动时自动开始轮询
         self.root.after(500, self._start_poll)
+        # 启动后 2 秒静默检查更新
+        self.root.after(2000, self._check_update_bg)
         self.root.mainloop()
 
 

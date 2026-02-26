@@ -25,7 +25,7 @@ class FeishuClient:
         now = time.time()
         if self._token and now < self._token_expires - 60:
             return self._token
-        logger.debug("获取飞书 token...")
+        logger.info("获取飞书 token...")
         resp = requests.post(
             f"{self.BASE}/auth/v3/tenant_access_token/internal",
             json={"app_id": self.app_id,
@@ -35,7 +35,7 @@ class FeishuClient:
         self._token = data.get("tenant_access_token", "")
         self._token_expires = now + data.get("expire", 7200)
         if self._token:
-            logger.debug("飞书 token 获取成功")
+            logger.info("飞书 token 获取成功")
         else:
             logger.error(f"飞书 token 获取失败: {data}")
         return self._token
@@ -60,13 +60,18 @@ class FeishuClient:
             params = {"page_size": 100}
             if page_token:
                 params["page_token"] = page_token
-            resp = requests.get(url, headers=self._headers(),
-                                params=params, timeout=15)
-            data = resp.json()
-            logger.debug(f"飞书响应 code={data.get('code')} "
-                         f"items={len(data.get('data',{}).get('items',[]))}")
-            if data.get("code") != 0:
-                logger.error(f"飞书读取失败: {data}")
+            try:
+                resp = requests.get(url, headers=self._headers(),
+                                    params=params, timeout=15)
+                data = resp.json()
+            except requests.exceptions.RequestException as e:
+                logger.error(f"飞书 API 请求失败: {e}")
+                break
+            code = data.get("code")
+            items_count = len(data.get("data", {}).get("items", []))
+            logger.info(f"飞书响应 code={code} items={items_count}")
+            if code != 0:
+                logger.error(f"飞书读取失败: code={code} msg={data.get('msg','')}")
                 break
 
             for item in data.get("data", {}).get("items", []):

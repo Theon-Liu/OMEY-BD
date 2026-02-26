@@ -61,6 +61,7 @@ OpenCV 模板匹配
 通过飞书"操作微信"字段区分达人归属，支持多个企微账号轮流操作：
 - GUI 顶部下拉框选择当前操作微信（来自 config.poll.watch_userids）
 - Step1 只读取"操作微信为空"的记录，加好友后写入当前 userid
+- Step1 每日上限通过 GUI Spinbox 设置（默认 20），每个 userid 独立计数（`added_today = {userid: count}`）
 - Step2 按每个 userid 独立轮询，匹配成功写入"微信昵称"（纯 API，不依赖 GUI 选择）
 - Step3 只处理当前选中 userid 的待拉群记录，用"微信昵称"搜索好友
 
@@ -79,6 +80,16 @@ OpenCV 模板匹配
 11. Step1 移除多余的 btn_search_input 步骤（7步→6步），弹窗打开后焦点已在搜索框
 12. Step2 写入"微信昵称"字段，Step3 用微信昵称搜索好友（达人名称≠微信名）
 13. Step3 添加 stopped 中断机制，每步检查标志位，支持随时停止
+14. daily_limit 从 config.yaml 移到 GUI Spinbox，每个操作微信独立计数（added_today 改为 dict）
+15. PyInstaller frozen 模式下 `Path(__file__).parent` 指向 `_internal/` 而非原始子目录，模板路径必须用 `sys._MEIPASS` 拼接
+16. `_fetch_phones_sync` 无 try/except，飞书 API 异常在后台线程被吞掉，GUI 静默显示 0 条。加异常处理 + `_log_exception`
+17. PyInstaller 未显式包含 certifi，打包后 HTTPS 请求可能 SSLError。build.bat 添加 `--hidden-import certifi`
+18. `cv2.imread()` 不支持中文路径（Windows 下静默返回 None）。改用 `np.fromfile(path, np.uint8)` + `cv2.imdecode()` 读取模板
+19. 一键更新功能：GitHub Releases API 检查版本 → 下载 zip → 生成 `_update.bat` 替换 → 重启。exe 运行时无法替换自身，必须通过外部 bat 脚本
+20. GitHub 镜像代理（ghfast.top / gh-proxy.com）只支持文件下载，不支持 API 代理（返回 403）。API 请求必须直连，仅文件下载走镜像
+21. 报告问题从 SMTP 邮件改为 GitHub Issue（163 邮箱 SMTP 有 IP 白名单限制，客户 IP 不在白名单导致 535 认证失败）
+22. `_update.bat` 编码问题：bat 文件用 GBK 编码写入，但 `chcp 65001` 把 cmd 切到 UTF-8 模式，导致中文路径（如"达播SOP"）乱码。修复：移除 `chcp 65001`，保持 GBK 编码一致
+23. 客户 125% DPI（1920x1080 + DPI 120）下模板匹配分数普遍偏低（0.76~0.88），自适应缩放解决尺寸差异但无法消除 DPI 渲染差异（抗锯齿、字体渲染）。所有默认阈值从 0.8 降到 0.6
 
 ## 统一入口 GUI
 
@@ -86,9 +97,9 @@ OpenCV 模板匹配
 ┌─────────────────────────────────────────┐
 │  企业微信 BD 自动化工具                    │
 ├─────────────────────────────────────────┤
-│ 全局控制  [一键执行全部] [全部终止] 操作微信:[▼ LiGang] │
+│ 全局控制  [一键执行全部] [全部终止] 操作微信:[▼ LiGang] v1.1.8 [检查更新] [报告问题] │
 ├─────────────────────────────────────────┤
-│ Step1 加好友  [一键执行] [读取飞书] [批量添加] [停止] │
+│ Step1 加好友  [一键执行] [读取飞书] [批量添加] [停止]  上限:[20] │
 ├─────────────────────────────────────────┤
 │ Step2 检测通过  [开始轮询] [停止轮询]       │
 ├─────────────────────────────────────────┤
@@ -106,9 +117,12 @@ OpenCV 模板匹配
 wechat_co_add_kol/
 ├── CLAUDE.md              # 本文件
 ├── README.md              # 用户说明
-├── config.yaml            # 统一配置（所有 Step 共用）
+├── config.yaml            # 统一配置（企微凭证、飞书凭证、轮询参数，不含 daily_limit）
 ├── main.py                # 统一入口 GUI（Tkinter）
 ├── feishu_client.py       # 飞书多维表格 API 封装
+├── updater.py             # 一键更新模块（GitHub Releases 检查+下载+替换）
+├── reporter.py            # 报告问题模块（创建 GitHub Issue 附带日志）
+├── version.txt            # 版本号（纯文本，如 1.1.8）
 ├── logs/                  # 日志目录
 │   └── wecom_bot.log      # 单日志文件（详细调试信息）
 ├── step1/                 # 自动加好友（GUI 自动化）
@@ -125,6 +139,9 @@ wechat_co_add_kol/
 │   ├── feishu.py          # 飞书话术读取模块
 │   ├── templates/         # UI 模板图片
 │   └── TECHNICAL.md       # Step3 技术文档
+├── package/               # 打包配置
+│   └── build.bat          # PyInstaller 打包脚本
+├── exe/                   # 打包输出（wecom_bot.exe + config.yaml + 操作手册.md）
 └── use_api/               # AI 视觉方案备份
 ```
 
@@ -150,4 +167,11 @@ wechat_co_add_kol/
 - [ ] Step3 截取模板图片（3个 PNG：search、invite、confirm）
 - [ ] Step3 端到端测试拉群流程
 - [ ] 解决动态 IP 问题（IP 段白名单或云服务器代理）
-- [ ] PyInstaller 打包统一入口
+- [x] PyInstaller 打包统一入口（exe/ 目录，含操作手册）
+- [x] 多企微账号支持（操作微信字段 + GUI 选择器）
+- [x] daily_limit 从 config 移到 GUI Spinbox（per-userid 独立计数）
+- [x] 一键更新功能（GitHub Releases + 镜像加速）
+- [x] 报告问题功能（GitHub Issue + 日志附带）
+- [x] cv2.imread 中文路径修复（np.fromfile + cv2.imdecode）
+- [x] 125% DPI 模板匹配阈值调优（默认 0.8 → 0.6）
+- [x] _update.bat 编码修复（移除 chcp 65001）

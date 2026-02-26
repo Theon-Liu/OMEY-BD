@@ -27,6 +27,7 @@ python -m PyInstaller --noconfirm --name wecom_bot --windowed ^
     --add-data "%ROOT%\step1\templates;step1\templates" ^
     --add-data "%ROOT%\step3\templates;step3\templates" ^
     --hidden-import yaml --hidden-import requests ^
+    --hidden-import certifi ^
     --hidden-import cv2 --hidden-import numpy ^
     --hidden-import pyautogui --hidden-import pyperclip ^
     --hidden-import mss --hidden-import PIL ^
@@ -36,6 +37,8 @@ python -m PyInstaller --noconfirm --name wecom_bot --windowed ^
     --hidden-import step2 --hidden-import step2.poll_contacts ^
     --hidden-import step3 --hidden-import step3.flow ^
     --hidden-import step3.feishu ^
+    --hidden-import updater ^
+    --hidden-import reporter ^
     "%ROOT%\main.py"
 
 if errorlevel 1 (
@@ -49,6 +52,7 @@ if exist "%EXE_OUT%" rmdir /s /q "%EXE_OUT%"
 mkdir "%EXE_OUT%"
 xcopy /e /i /y "dist\wecom_bot" "%EXE_OUT%"
 copy "%ROOT%\config.yaml" "%EXE_OUT%\config.yaml" >nul
+copy "%ROOT%\version.txt" "%EXE_OUT%\version.txt" >nul
 
 rmdir /s /q "%ROOT%\dist"
 rmdir /s /q "%ROOT%\build"
@@ -58,4 +62,15 @@ echo.
 echo ========================================
 echo   Done! Output: exe\wecom_bot.exe
 echo ========================================
+
+echo.
+echo Packaging zip for release...
+del /q "%ROOT%\wecom_bot.zip" 2>nul
+powershell -Command "Compress-Archive -Path '%EXE_OUT%\*' -DestinationPath '%ROOT%\wecom_bot.zip'"
+if exist "%ROOT%\wecom_bot.zip" (
+    echo   wecom_bot.zip created.
+) else (
+    echo   [warn] zip creation failed.
+)
+echo.
 pause

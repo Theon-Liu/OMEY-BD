@@ -1,4 +1,5 @@
 """业务流程模块 - Step1: OpenCV 模板匹配方案"""
+import sys
 import random
 import time
 import cv2
@@ -8,8 +9,11 @@ from pathlib import Path
 from window import WindowManager
 from actions import Actions
 
-# 模板目录
-TEMPLATE_DIR = Path(__file__).parent / "templates"
+# 模板目录：frozen 模式下用 _MEIPASS 定位打包资源
+if getattr(sys, 'frozen', False):
+    TEMPLATE_DIR = Path(sys._MEIPASS) / "step1" / "templates"
+else:
+    TEMPLATE_DIR = Path(__file__).parent / "templates"
 
 
 class WeComFlow:
@@ -81,7 +85,7 @@ class WeComFlow:
         return fine_best_s, fine_best_val
 
     def _find_template_screen(self, template_name: str,
-                              threshold: float = 0.8,
+                              threshold: float = 0.6,
                               gray: bool = False,
                               color_only: bool = False) -> tuple:
         """在屏幕截图中查找模板，返回屏幕坐标。
@@ -97,10 +101,15 @@ class WeComFlow:
         img_arr = np.frombuffer(image_bytes, np.uint8)
         screenshot = cv2.imdecode(img_arr, cv2.IMREAD_COLOR)
 
-        tpl_path = str(TEMPLATE_DIR / template_name)
-        template = cv2.imread(tpl_path, cv2.IMREAD_COLOR)
-        if template is None:
+        tpl_path = TEMPLATE_DIR / template_name
+        if not tpl_path.exists():
             print(f"[模板匹配] 找不到模板文件: {tpl_path}")
+            return None
+        # cv2.imread 不支持中文路径，用 imdecode 替代
+        tpl_bytes = np.fromfile(str(tpl_path), dtype=np.uint8)
+        template = cv2.imdecode(tpl_bytes, cv2.IMREAD_COLOR)
+        if template is None:
+            print(f"[模板匹配] 模板文件损坏: {tpl_path}")
             return None
 
         sh, sw = screenshot.shape[:2]
@@ -152,7 +161,7 @@ class WeComFlow:
         return sx, sy
 
     def _click_template_screen(self, template_name: str, fail_msg: str = None,
-                               threshold: float = 0.8,
+                               threshold: float = 0.6,
                                color_only: bool = False) -> bool:
         """模板匹配 -> 点击屏幕坐标"""
         coords = self._find_template_screen(
@@ -177,9 +186,9 @@ class WeComFlow:
 
         steps = [
             ("btn_contacts.png", "[加好友] 无法识别通讯录按钮",
-             0.8, 1.0, 2.0, False),
+             0.6, 1.0, 2.0, False),
             ("btn_new_customer.png", "[加好友] 无法识别'新的客户'选项",
-             0.8, 0.8, 1.5, False),
+             0.6, 0.8, 1.5, False),
             ("btn_add.png", "[加好友] 无法识别添加按钮",
              0.4, 1.5, 2.5, False),
         ]

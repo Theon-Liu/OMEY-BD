@@ -15,6 +15,30 @@ BASE_URL = "https://qyapi.weixin.qq.com/cgi-bin"
 _HERE = Path(__file__).parent
 
 
+class IPNotWhitelistedError(Exception):
+    """企微 API 返回 60020：IP 不在白名单"""
+    def __init__(self, ip: str, errmsg: str = ""):
+        self.ip = ip
+        self.errmsg = errmsg
+        super().__init__(
+            f"当前公网 IP ({ip}) 不在企微白名单中")
+
+
+def get_public_ip() -> str:
+    """查询本机公网 IP"""
+    for url in [
+        "https://httpbin.org/ip",
+        "https://api.ipify.org?format=json",
+    ]:
+        try:
+            resp = requests.get(url, timeout=5)
+            data = resp.json()
+            return data.get("origin") or data.get("ip") or "未知"
+        except Exception:
+            continue
+    return "查询失败"
+
+
 class PollService:
     """好友轮询服务，飞书字段驱动"""
 
@@ -47,6 +71,10 @@ class PollService:
             timeout=10)
         data = resp.json()
         if data.get("errcode") != 0:
+            if data.get("errcode") == 60020:
+                ip = get_public_ip()
+                logger.error(f"IP 不在白名单: {ip}")
+                raise IPNotWhitelistedError(ip, data.get("errmsg", ""))
             logger.error(f"获取 token 失败: {data}")
             return ""
         c["token"] = data["access_token"]

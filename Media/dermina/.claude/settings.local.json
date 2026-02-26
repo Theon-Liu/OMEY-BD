@@ -89,7 +89,17 @@
       "Bash(pushd:*)",
       "Bash(gh repo view:*)",
       "Bash(\"D:\\\\CladueProject\\\\Media\\\\dermina\\\\wechat_co_add_kol\\\\package\\\\build.bat\")",
-      "Bash(copy /Y \"D:\\\\CladueProject\\\\Media\\\\dermina\\\\wechat_co_add_kol\\\\README.md\" \"D:\\\\CladueProject\\\\Media\\\\dermina\\\\wechat_co_add_kol\\\\exe\\\\操作手册.md\")"
+      "Bash(copy /Y \"D:\\\\CladueProject\\\\Media\\\\dermina\\\\wechat_co_add_kol\\\\README.md\" \"D:\\\\CladueProject\\\\Media\\\\dermina\\\\wechat_co_add_kol\\\\exe\\\\操作手册.md\")",
+      "WebFetch(domain:docs.link-ai.tech)",
+      "WebFetch(domain:crm.tencent.com)",
+      "Bash(npm install:*)",
+      "Bash(where:*)",
+      "Bash(claude mcp:*)",
+      "Bash(set CLAUDE_CODE_GIT_BASH_PATH=C:Program FilesGitbinbash.exe)",
+      "Bash(cd D:\\\\CladueProject\\\\Media\\\\dermina\\\\wechat_co_add_kol:*)",
+      "Bash(gh release:*)",
+      "Bash(gh auth:*)",
+      "Bash(cd \"D:/CladueProject/Media/dermina/wechat_co_add_kol\" && bash package/build.bat 2>&1)"
     ]
   },
   "statusLine": {
