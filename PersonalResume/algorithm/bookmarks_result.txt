@@ -1,0 +1,640 @@
+[/书签栏/网站/推荐]
+  推荐系统冷启动技术-研究进展_AI_盲的博客-CSDN博客_冷启动技术
+  https://blog.csdn.net/xwd18280820053/article/details/101400395
+
+[/书签栏/网站/推荐/序列]
+  IJCAI 2020｜推荐中的深度反馈网络
+  https://baijiahao.baidu.com/s?id=1667228282216945206&wfr=spider&for=pc
+
+[/书签栏/网站/推荐/元学习]
+  基于元学习（Meta-Learning）的冷启动推荐模型 - 知乎
+  https://zhuanlan.zhihu.com/p/361175558
+
+[/书签栏/网站/推荐]
+  AAAI2019推荐方向 - 知乎
+  https://zhuanlan.zhihu.com/p/82236889
+
+[/书签栏/网站/推荐]
+  从200多篇顶会论文看推荐系统前沿方向与最新进展_abcdefg90876的博客-CSDN博客
+  https://blog.csdn.net/abcdefg90876/article/details/115423420
+
+[/书签栏/网站/推荐]
+  推荐系统Bias汇总_AI_盲的博客-CSDN博客_推荐系统bias
+  https://blog.csdn.net/xwd18280820053/article/details/118499798
+
+[/书签栏/网站/推荐]
+  《推荐系统》系列之三：一文读懂冷启动推荐 - 知乎
+  https://zhuanlan.zhihu.com/p/376798647
+
+[/书签栏/网站/推荐]
+  《推荐系统》系列之五：序列推荐 - 知乎
+  https://zhuanlan.zhihu.com/p/389044011
+
+[/书签栏/网站/推荐]
+  《推荐系统》系列之八：跨领域推荐 - 知乎
+  https://zhuanlan.zhihu.com/p/403212154
+
+[/书签栏/网站/推荐]
+  《推荐系统》系列之六：多任务推荐 - 知乎
+  https://zhuanlan.zhihu.com/p/390345589
+
+[/书签栏/网站/推荐]
+  KDD2021|腾讯联合中科院北航提出人群扩展算法MetaHeac并用于推荐和广告领域(已开源)..._hestendelin的专栏-CSDN博客
+  https://blog.csdn.net/hestendelin/article/details/122183598
+
+[/书签栏/ai]
+  awesome-llm-apps/starter_ai_agents/web_scrapping_ai_agent at main · Shubhamsaboo/awesome-llm-apps · GitHub
+  https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/starter_ai_agents/web_scrapping_ai_agent
+
+[/书签栏/跨境]
+  Amazon Titan Text 模型 - Amazon Bedrock
+  https://docs.aws.amazon.com/zh_cn/bedrock/latest/userguide/titan-text-models.html
+
+[/书签栏/工具]
+  gitlab
+  http://gitlab-sc.alibaba-inc.com/liquan.quanli/eleme_aios_rank
+
+[/书签栏/工具]
+  饿了么主推荐场景（19537）-AB实验-普通场景
+  https://tppnext.alibaba-inc.com/scene/19537/ab
+
+[/书签栏/工具]
+  混排链路-推荐新疆流承接看板
+  https://fbi.alibaba-inc.com/fbi/site/page.htm?spm=a2o1z.8189972.0.0.4a28543frMvd36&id=43392&menuId=qku8etfmr48
+
+[/书签栏/工具]
+  推荐
+  https://experience.fc.alibaba-inc.com/debug/diagnose/recommend
+
+[/书签栏/工具]
+  模型对比自查文档
+  https://aliyuque.antfin.com/gdorir/kt830r/gptuem
+
+[/书签栏/工具]
+  推荐AB离线-消技搜推数据工程
+  https://fbi.alibaba-inc.com/fbi/pro/952/view.htm?spm=a2o1z.11761149.0.0.eddd543f4z0kZj&hiddenTitle=true&menuId=gu0on22kth&menuInfoId=1
+
+[/书签栏/工具]
+  推荐AB-BCD数据门户
+  https://fbi.alibaba-inc.com/fbi/pro/952/view.htm?spm=a2o1z.11761149.0.0.eddd543f4z0kZj&hiddenTitle=true&menuId=gu0on22kth&menuInfoId=1
+
+[/书签栏/ata]
+  优势特征蒸馏(Privileged Features Distillation)在手淘信息流推荐中的应用 - ATA
+  https://ata.alibaba-inc.com/articles/156055
+
+[/书签栏/ata]
+  19年手淘信息流排序模型和机制进展综述 - ATA
+  https://ata.alibaba-inc.com/articles/156544
+
+[/书签栏/ata]
+  学习实时广告中的动态展示曝光 - ATA
+  https://ata.alibaba-inc.com/articles/154687
+
+[/书签栏/ata]
+  19年手淘信息流排序模型和机制进展综述 - ATA
+  https://ata.alibaba-inc.com/articles/156544?spm=ata.23639746.0.0.93f84fa4zkYQGk
+
+[/书签栏/ata]
+  2021年淘宝信息流推荐算法进展综述 - ATA
+  https://ata.alibaba-inc.com/articles/221167?spm=ata.25287382.0.0.69ab753609b0qa
+
+[/书签栏/ata]
+  蒸馏技术在推荐模型中的应用 - 知乎
+  https://zhuanlan.zhihu.com/p/386584493
+
+[/书签栏/ata]
+  美团外卖推荐智能流量分发的实践与探索
+  https://mp.weixin.qq.com/s/SufYXcqJCo1osjWnhECO1A
+
+[/书签栏/ata]
+  图像生成之从GAN到Diffusion - ATA
+  https://ata.alibaba-inc.com/articles/251372?spm=ata.23639746.0.0.21978ee1YJcU7i#8iVglP6l
+
+[/书签栏/ata]
+  让梦境绘入现实--AIGC人像绘画 - ATA
+  https://ata.alibaba-inc.com/articles/254336?spm=ata.21736010.0.0.1dea7536IP89uC
+
+[/书签栏/ata]
+  首猜用增零少行为客群召回优化 - ATA
+  https://ata.alibaba-inc.com/articles/220278?spm=ata.23639746.0.0.38bf53b0hvnnX1
+
+[/书签栏/ata]
+  爆红包BC融合效率定价方案（下）：核销概率和GMV预测模型上的创新 - ATA
+  https://ata.alibaba-inc.com/articles/257388
+
+[/书签栏/ata]
+  Visual4Rec: 图像信息在躺平推荐算法中的应用 - ATA
+  https://ata.alibaba-inc.com/articles/195832
+
+[/书签栏/ata]
+  bi验证-召回策略
+  https://aliyuque.antfin.com/lb360492/esbp4d/oxc2dg9yo1swndiv
+
+[/书签栏/ata]
+  【双11征文】按图索骥：基于多模态预训练的淘宝主搜召回 - ATA
+  https://ata.alibaba-inc.com/articles/251093
+
+[/书签栏/ata]
+  淘宝订阅FY23算法技术专题 - ATA
+  https://www.atatech.org/specials/1817?spm=ata.24006101.0.0.4e0c42174j5M24
+
+[/书签栏/ata]
+  2022顶会CTR方向
+  https://aliyuque.antfin.com/jiaokangjian.jkj/gglsqd/pi1gag7esodb33cp
+
+[/书签栏/ata]
+  【双11征文】人群纠偏：淘宝搜索品类AAC增长排序算法探索与实践 - ATA
+  https://ata.alibaba-inc.com/articles/251550?spm=ata.23639746.0.0.61123ecdrNTb7c
+
+[/书签栏/ata]
+  天猫淘宝海外 - 搜索粗排之针对子人群行为差异的优化 - ATA
+  https://ata.alibaba-inc.com/articles/262847
+
+[/书签栏/ata]
+  品类aac提效粗排篇：全局一致性下的更优人群分布探索 - ATA
+  https://ata.alibaba-inc.com/articles/250170?spm=ata.23639746.0.0.7e692de1jsJ3v4
+
+[/书签栏/ata]
+  【双11征文】人群纠偏：淘宝搜索品类AAC增长排序算法探索与实践 - ATA
+  https://ata.alibaba-inc.com/articles/251550?spm=ata.21736010.0.0.75de5c0b5UrGD0#lQJcs_V8
+
+[/书签栏/ata]
+  跨域推荐研究进展 - ATA
+  https://ata.alibaba-inc.com/articles/232173?spm=ata.23639746.0.0.3f1b35f8vVQKXG
+
+[/书签栏/ata]
+  深度预估模型在美团到店广告场景下的突破与畅想 - 知乎
+  https://zhuanlan.zhihu.com/p/458010255?utm_id=0
+
+[/书签栏/ata/混排ata]
+  新客&僵流多源混排落地方案 · 语雀
+  https://yuque.antfin-inc.com/ei4dbp/nxyvf2/vkgvmg
+
+[/书签栏/ata/混排ata]
+  新僵流多供给混排S1总结 · 阿里语雀
+  https://yuque.antfin-inc.com/ei4dbp/nxyvf2/gdv7mv
+
+[/书签栏/ata/混排ata]
+  本地生活新僵流异形店品混排落地方案 - ATA
+  https://ata.alibaba-inc.com/articles/245328?spm=ata.23639746.0.0.64bd502dKl4IXK
+
+[/书签栏/长价值&多目标/多目标]
+  信息流广告智能决策技术之基于流量价值预估的多目标优化 - ATA
+  https://ata.alibaba-inc.com/articles/133371?spm=ata.23639746.0.0.3f62386dP0va1r
+
+[/书签栏/长价值&多目标/多目标]
+  信息流广告智能决策技术之基于流量价值预估的多目标优化 - ATA
+  https://ata.alibaba-inc.com/articles/133371
+
+[/书签栏/长价值&多目标/多目标]
+  Match-Rank联动：面向最终目标的系统一致性建模 - ATA
+  https://ata.alibaba-inc.com/articles/190821
+
+[/书签栏/长价值&多目标/多目标]
+  多任务多目标CTR预估技术 - ATA
+  https://ata.alibaba-inc.com/articles/214629?spm=ata.23639746.0.0.8c896cddaWNAvg
+
+[/书签栏/长价值&多目标/多目标]
+  多目标融合Online LTR在手淘猜你喜欢的应用 - ATA
+  https://ata.alibaba-inc.com/articles/125467?spm=ata.23639746.0.0.756a3711nZV2U2
+
+[/书签栏/长价值&多目标/多目标]
+  内容推荐场景下的多目标在线寻参实践 - ATA
+  https://ata.alibaba-inc.com/articles/217039?spm=ata.23639746.0.0.756a3711nZV2U2
+
+[/书签栏/长价值&多目标/多目标]
+  多任务学习中的模型设计和训练技巧 - ATA
+  https://ata.alibaba-inc.com/articles/204880?spm=ata.23639746.0.0.1d583566OIM42z
+
+[/书签栏/长价值&多目标/多目标]
+  lazada业务场景下：多来源&多目标联合建模 - ATA
+  https://ata.alibaba-inc.com/articles/209780?spm=ata.23639746.0.0.46282b85SUDw2K
+
+[/书签栏/长价值&多目标/多目标]
+  多场景多目标优化技术在外投广告上的实践 - ATA
+  https://ata.alibaba-inc.com/articles/223856
+
+[/书签栏/长价值&多目标/多目标]
+  基于级联迁移方法的多场景建模实践 - ATA
+  https://ata.alibaba-inc.com/articles/256403?spm=ata.23639746.0.0.2af24ab74mTh7i
+
+[/书签栏/长价值&多目标/多目标]
+  蚂蚁·数据智能-机器学习与应用小组进展（2022年10月） - ATA
+  https://ata.alibaba-inc.com/articles/250496?spm=ata.23639746.0.0.2af24ab74mTh7i
+
+[/书签栏/长价值&多目标/ltv]
+  基于稀疏行为的用户生命周期价值(LTV)预估 - ATA
+  https://ata.alibaba-inc.com/articles/230028?spm=ata.23639746.0.0.7a092e0cbOcByy
+
+[/书签栏/长价值&多目标/ltv]
+  基于ltv和生成式重排的智能承接优化 - ATA
+  https://ata.alibaba-inc.com/articles/223170?spm=ata.21736010.0.0.6bd6105bamBAG6
+
+[/书签栏/长价值&多目标/ltv]
+  手淘用户LTV预估模型实践 - ATA
+  https://ata.alibaba-inc.com/articles/225357?spm=ata.23639746.0.0.32da3566ZgXVYr
+
+[/书签栏/长价值&多目标/ltv]
+  基于多任务学习框架的1688用户LTV价值预估 - ATA
+  https://ata.alibaba-inc.com/articles/228602?spm=ata.23639746.0.0.1fbb6c6dWHquIX
+
+[/书签栏/长价值&多目标/ltv]
+  基于ltv和生成式重排的智能承接优化 - ATA
+  https://ata.alibaba-inc.com/articles/223170?spm=ata.23639746.0.0.56c046d0rRiVel
+
+[/书签栏/长价值&多目标/延迟建模]
+  CVR模型在线学习-捕获转化率预估中的延迟反馈（AAAI 21'） - ATA
+  https://ata.alibaba-inc.com/articles/188809?spm=ata.23639746.0.0.7a092e0cbOcByy
+
+[/书签栏/长价值&多目标/延迟建模]
+  Async Feedback Modeling:广告Label延迟建模 - ATA
+  https://ata.alibaba-inc.com/articles/190300?spm=ata.23639746.0.0.7a092e0cbOcByy
+
+[/书签栏/长价值&多目标/延迟建模]
+  [WWW2022]搜索广告CVR延迟反馈建模DEFUSE: DElayed Feedback modeling with UnbiaSed Estimation - ATA
+  https://ata.alibaba-inc.com/articles/222422?spm=ata.23639746.0.0.7a092e0cbOcByy
+
+[/书签栏/长价值&多目标/延迟建模]
+  品牌基础价值CTR/CVR建设：延迟反馈建模探索 - ATA
+  https://ata.alibaba-inc.com/articles/212304?spm=ata.23639746.0.0.7a092e0cbOcByy
+
+[/书签栏/长价值&多目标/延迟建模]
+  展示广告样本延迟建模 - ATA
+  https://ata.alibaba-inc.com/articles/217283?spm=ata.23639746.0.0.7a092e0cbOcByy
+
+[/书签栏/长价值&多目标]
+  如何靠谱的优化长期目标？——基于深度强化学习的长期目标优化推荐算法及系统实践 - ATA
+  https://ata.alibaba-inc.com/articles/135991?spm=ata.23639746.0.0.1fbb6c6dWHquIX
+
+[/书签栏/长价值&多目标]
+  用户价值实时人群在手淘用户增长中的应用与实践 - ATA
+  https://ata.alibaba-inc.com/articles/188937?spm=ata.23639746.0.0.1fbb6c6dWHquIX
+
+[/书签栏/长价值&多目标]
+  广告增量价值，if or not？ - ATA
+  https://ata.alibaba-inc.com/articles/160024?spm=ata.23639746.0.0.487e48faP1UAew
+
+[/书签栏/长价值&多目标]
+  用户生命周期状态跃迁优化 - ATA
+  https://ata.alibaba-inc.com/articles/173104?spm=ata.25287382.0.0.71637536h3OMEq
+
+[/书签栏/长价值&多目标]
+  用户生命周期与价值跃迁算法实践 - ATA
+  https://ata.alibaba-inc.com/articles/199855?spm=ata.23639746.0.0.31356c45r7GmZd
+
+[/书签栏/长价值&多目标]
+  留存优化：基于复购周期的用户转化行为预测 - ATA
+  https://ata.alibaba-inc.com/articles/204008?spm=ata.23639746.0.0.7a092e0cbOcByy
+
+[/书签栏/长价值&多目标]
+  用户表征技术（一）：全周期多兴趣通用表征建模 - ATA
+  https://ata.alibaba-inc.com/articles/223866?spm=ata.23639746.0.0.41d31c20lDQUes#xXNB3tH-
+
+[/书签栏/长价值&多目标]
+  基于Uplift的动态权益分配 - ATA
+  https://ata.alibaba-inc.com/articles/195951?spm=ata.23639746.0.0.19986293FxfiRf
+
+[/书签栏/样本价值]
+  正负样本不均衡问题的常用处理方式 - ATA
+  https://ata.alibaba-inc.com/articles/192790?spm=ata.23639746.0.0.31356c45r7GmZd
+
+[/书签栏/样本价值]
+  5个机器学习中样本不平衡的实用解决方法，快来看看|算法|样本量_网易订阅
+  https://www.163.com/dy/article/GS7UJ8N90538KPEL.html
+
+[/书签栏/样本价值]
+  机器学习训练技巧之curriculum learning和self-paced learning - ATA
+  https://ata.alibaba-inc.com/articles/179985?spm=ata.23639746.0.0.659b3365uqEfjd
+
+[/书签栏/样本价值]
+  淘宝搜索用户增长-海关渠道模型优化 - ATA
+  https://ata.alibaba-inc.com/articles/230237?spm=ata.23639746.0.0.659b3365uqEfjd
+
+[/书签栏/样本价值]
+  文本分类之意图相关方法总结 - ATA
+  https://ata.alibaba-inc.com/articles/205464?spm=ata.23639746.0.0.659b3365uqEfjd
+
+[/书签栏/样本价值]
+  噪声样本学习在同款识别中的实践 - ATA
+  https://ata.alibaba-inc.com/articles/236847?spm=ata.23639746.0.0.659b3365uqEfjd
+
+[/书签栏/样本价值]
+  基于自蒸馏的样本去噪模型 - ATA
+  https://ata.alibaba-inc.com/articles/226527?spm=ata.23639746.0.0.659b3365uqEfjd
+
+[/书签栏/样本价值]
+  自蒸馏：一种简单高效的去噪优化方法 - ATA
+  https://ata.alibaba-inc.com/articles/213705?spm=ata.23639746.0.0.56c046d0rRiVel
+
+[/书签栏/样本价值]
+  淘宝首页那些“辣眼睛”的图去哪了？ - ATA
+  https://ata.alibaba-inc.com/articles/155370?spm=ata.23639746.0.0.659b3365uqEfjd
+
+[/书签栏/样本价值]
+  ICCV2019论文：噪声标签识别算法 - 给数据降噪，让模型升级 - ATA
+  https://ata.alibaba-inc.com/articles/147747
+
+[/书签栏/样本价值]
+  基于自蒸馏的样本去噪模型 - ATA
+  https://ata.alibaba-inc.com/articles/226527?spm=ata.23639746.0.0.56c046d0rRiVel
+
+[/书签栏/语雀/精重排]
+  关于如何优雅地使用重排 - ATA
+  https://ata.alibaba-inc.com/articles/162888?spm=ata.23639746.0.0.fe1e673bRiJ7ov
+
+[/书签栏/语雀/精重排]
+  下一代重排系统在手淘信息流推荐中的实践 - ATA
+  https://ata.alibaba-inc.com/articles/186591?spm=ata.23639746.0.0.32ee36d7Gbmtb1
+
+[/书签栏/语雀/精重排]
+  AGCR：Actor, Generator, Critic-based Slate Ranking Model for E-commerce 基于探索、生成和评估框架的电商重排序模型 - ATA
+  https://ata.alibaba-inc.com/articles/154987?spm=ata.23639746.0.0.32ee36d7Gbmtb1
+
+[/书签栏/语雀/精重排]
+  脱胎换骨的生成模式：强化学习重排 - ATA
+  https://ata.alibaba-inc.com/articles/156241?spm=ata.23639746.0.0.32ee36d7Gbmtb1
+
+[/书签栏/语雀/精重排]
+  Efficient Target Attention: 淘宝首页信息流排序新一代超长用户行为建模模型 - ATA
+  https://ata.alibaba-inc.com/articles/220227?spm=ata.23639746.0.0.32ee36d7Gbmtb1
+
+[/书签栏/语雀]
+  AOP粗排模型训练流程 · 语雀
+  https://yuque.antfin-inc.com/upgc/kandian/ulx09p
+
+[/书签栏/语雀]
+  本地生活新僵流异形店品混排落地方案 · 语雀
+  https://yuque.antfin-inc.com/ziren.wangziren/vxg8gd/nwe74g#XEYvW
+
+[/书签栏/语雀]
+  混排引擎阶段汇报 · 语雀
+  https://yuque.antfin-inc.com/tbol61/cmrxee/gi63n8
+
+[/书签栏/语雀]
+  推荐汇报材料-10月【汇报版】
+  https://yuque.antfin-inc.com/rb2k3q/newbie/tp7yga?#
+
+[/书签栏/语雀]
+  新僵流精排模型方案
+  https://yuque.antfin-inc.com/ei4dbp/nxyvf2/oatweg?
+
+[/书签栏/语雀]
+  我在饿了么做史上最复杂的营销系统 - ATA
+  https://ata.alibaba-inc.com/articles/251606?spm=ata.23639746.0.0.7cf541e7vgx42u
+
+[/书签栏/语雀]
+  权益联动工程&算法方案
+  https://yuque.antfin-inc.com/xl178364/trevvk/uo9aldstks2suw32?singleDoc#
+
+[/书签栏/语雀]
+  主搜排序团队FY23工作总结 - ATA
+  https://ata.alibaba-inc.com/articles/251395?spm=ata.21736010.0.0.663e2cachNbmG4
+
+[/书签栏/语雀]
+  权益联动工程&算法方案
+  https://yuque.antfin-inc.com/xl178364/trevvk/uo9aldstks2suw32?singleDoc#wf6rK
+
+[/书签栏/语雀]
+  司南算法标签协作文档草稿
+  https://yuque.antfin-inc.com/ei4dbp/nxyvf2/tovpgfz83x1phrbb?singleDoc#
+
+[/书签栏/语雀]
+  司南算法标签协作文档草稿
+  https://yuque.antfin-inc.com/ei4dbp/nxyvf2/tovpgfz83x1phrbb
+
+[/书签栏/语雀]
+  推荐实验双月合桶机制
+  https://yuque.antfin-inc.com/shenxu.zj/wdmp3l/ooumza2qvif3uo9z
+
+[/书签栏/语雀]
+  混排推全配置内容及描述
+  https://yuque.antfin-inc.com/ei4dbp/xidhp9/ps5n3q9zl25v9l86
+
+[/书签栏/语雀]
+  算法记录
+  https://yuque.antfin.com/xl178364/trevvk
+
+[/书签栏/语雀]
+  商户推荐各阶段订单命中情况统计分析
+  https://aliyuque.antfin.com/qingfengyao.yqf/cpudyg/ck6d2hfz9ovy9bek
+
+[/书签栏/语雀]
+  特征FG处理
+  https://aliyuque.antfin.com/ei4dbp/cr9s5b/hvx82izgzfig03z3
+
+[/书签栏/语雀]
+  StEN:在本地生活场景下时空增强的点击率预估方法 - ATA
+  https://ata.alibaba-inc.com/articles/235894?spm=ata.25287382.0.0.3b9c35819P7K6k#nmFKJZfP
+
+[/书签栏/语雀]
+  JRC：排序和校准联合优化
+  https://aliyuque.antfin.com/ei4dbp/cr9s5b/dg8zva167bftbf2n?singleDoc#
+
+[/书签栏/语雀]
+  基于用户即时兴趣建模的触发品推荐排序模型升级
+  https://aliyuque.antfin.com/ei4dbp/cr9s5b/dg6g5px5ozh3ycoi?singleDoc#
+
+[/书签栏/异构]
+  手淘信息流推荐多源异构内容混排初探 - ATA
+  https://ata.alibaba-inc.com/articles/156434
+
+[/书签栏/异构]
+  异构广告混排在美团到店业务的探索与实践 - 知乎
+  https://zhuanlan.zhihu.com/p/480473088
+
+[/书签栏/异构]
+  One Model to Serve ALL：多场景下的星型CTR预估模型STAR - ATA
+  https://ata.alibaba-inc.com/articles/189839?spm=ata.23639746.0.0.59f32657N4PSTH
+
+[/书签栏/异构]
+  本地生活新僵流异形店品混排落地方案 - ATA
+  https://ata.alibaba-inc.com/articles/245328?spm=ata.23639420.0.0.1dea7536prYENW
+
+[/书签栏/异构]
+  手淘信息流推荐多源异构内容混排初探 - ATA
+  https://ata.alibaba-inc.com/articles/156434?spm=ata.23639746.0.0.5e0f2b5dHPkgl2
+
+[/书签栏/异构]
+  论文推荐_场景多而杂怎么办 - ATA
+  https://ata.alibaba-inc.com/articles/235415?spm=ata.23639746.0.0.59f32657N4PSTH
+
+[/书签栏/异构]
+  本地生活新僵流异形店品混排落地方案 - ATA
+  https://ata.alibaba-inc.com/articles/245328
+
+[/书签栏/异构]
+  微淘关注页的个性化异构内容混排机制 - ATA
+  https://ata.alibaba-inc.com/articles/188481?spm=ata.23639746.0.0.50ae2b5dl9Q5aC
+
+[/书签栏/异构]
+  One Model to Serve ALL：多场景下的星型CTR预估模型STAR - ATA
+  https://ata.alibaba-inc.com/articles/189839?spm=ata.23639746.0.0.ee7a51acH5fd6O
+
+[/书签栏/异构]
+  多层异构序列模型 - ATA
+  https://ata.alibaba-inc.com/articles/226998
+
+[/书签栏/异构]
+  One Model to Serve ALL：多场景下的星型CTR预估模型STAR - ATA
+  https://ata.alibaba-inc.com/articles/189839?spm=ata.23639746.0.0.7a092e0cbOcByy
+
+[/书签栏/异构]
+  多源异构学习2021技术总结 - ATA
+  https://ata.alibaba-inc.com/articles/227788?spm=ata.23639746.0.0.56c046d0rRiVel
+
+[/书签栏/异构]
+  淘宝直播搜索算法：意图驱动、实时化与异构统一建模 - ATA
+  https://ata.alibaba-inc.com/articles/253100?spm=ata.23639746.0.0.80d61592TV4O3C#r9064SOj
+
+[/书签栏/异构]
+  淘宝直播搜索算法：意图驱动、实时化与异构统一建模 - ATA
+  https://ata.alibaba-inc.com/articles/253100?spm=ata.23639746.0.0.47cc8659SBYJn6#r9064SOj
+
+[/书签栏/异构]
+  分层感知多目标推荐(TAMOR)：针对分层用户和异构业务的营销推荐模型 - ATA
+  https://ata.alibaba-inc.com/articles/235071
+
+[/书签栏/异构]
+  【蚂蚁人人分享】AESM（SIGIR 2022）: 多场景多目标优化在支付宝数金搜索的应用 - ATA
+  https://ata.alibaba-inc.com/articles/238316
+
+[/书签栏/稀疏性]
+  多源序列特征交叉：用户行为稀疏问题的建模优化 - ATA
+  https://ata.alibaba-inc.com/articles/226537?spm=ata.23639746.0.0.56c046d0rRiVel
+
+[/书签栏/稀疏性/迁移]
+  迁移学习之domain adaptation核心思想及方法介绍 - ATA
+  https://ata.alibaba-inc.com/articles/151284?spm=ata.23639746.0.0.22f13565NZJ7kW
+
+[/书签栏/稀疏性/迁移]
+  迁移学习-领域自适应及其在风控场景的实战 - ATA
+  https://ata.alibaba-inc.com/articles/152540?spm=ata.23639746.0.0.22f13565NZJ7kW
+
+[/书签栏/稀疏性]
+  AE推荐广告排序算法FY22总结——稀疏性建模再探 - ATA
+  https://ata.alibaba-inc.com/articles/237230?spm=ata.23639746.0.0.65209fd4XaQIPM
+
+[/书签栏/稀疏性]
+  AE推荐广告排序算法FY21总结 - ATA
+  https://ata.alibaba-inc.com/articles/204388?spm=ata.25287382.0.0.425a75369maqFH
+
+[/书签栏/稀疏性]
+  迁移学习在商机转化率预估中的应用 - ATA
+  https://ata.alibaba-inc.com/articles/240589?spm=ata.23639746.0.0.c4813055PwYSaA
+
+[/书签栏/稀疏性]
+  FY23淘菜菜新用户建模实践和探索 - ATA
+  https://ata.alibaba-inc.com/articles/265598
+
+[/书签栏/稀疏性]
+  KDD2023｜外卖推荐场景中用户双重时段变化偏好建模
+  https://baijiahao.baidu.com/s?id=1768967298472301967&wfr=spider&for=pc
+
+[/书签栏]
+  用户养成式推荐 · 语雀
+  https://yuque.antfin-inc.com/lb360492/esbp4d/dlq47z
+
+[/书签栏]
+  推荐系统中的公平性——谷歌Focused Learning研究 - 知乎
+  https://zhuanlan.zhihu.com/p/38031360
+
+[/书签栏]
+  淘宝搜索用户增长-MAC&&AAC排序 - ATA
+  https://ata.alibaba-inc.com/articles/219449
+
+[/书签栏/营销]
+  权益联动工程&算法方案
+  https://yuque.antfin-inc.com/xl178364/trevvk/uo9aldstks2suw32
+
+[/书签栏/营销]
+  混排链路走读
+  https://yuque.antfin-inc.com/ei4dbp/nxyvf2/wgwi66
+
+[/书签栏/营销]
+  认知圈人：一种全新的图谱圈人模式 - ATA
+  https://ata.alibaba-inc.com/articles/258189?spm=ata.23639746.0.0.2d163566yh5dPp
+
+[/其他书签/序列]
+  CSM++ : 阿里妈妈外投广告跨场景序列建模实践 - ATA
+  https://ata.alibaba-inc.com/articles/237754?spm=ata.23639746.0.0.559b3795kFH2KT
+
+[/其他书签/序列]
+  技术调研-推荐系统中的用户行为序列建模 - ATA
+  https://ata.alibaba-inc.com/articles/231105?spm=ata.23639746.0.0.62fa3565Z1nJ9H
+
+[/其他书签/序列]
+  Co-Action Network：定向广告新一代基于隐式特征交互的点击率预估模型 - ATA
+  https://ata.alibaba-inc.com/articles/189597?spm=ata.23639746.0.0.62fa3565Z1nJ9H
+
+[/其他书签/序列]
+  如何理解attention中的Q,K,V？
+  https://mp.weixin.qq.com/s?__biz=MzU0MDQ1NjAzNg==&mid=2247528906&idx=3&sn=06d906e7a4d5452e81555eb861d5b0d8&chksm=fb3ad4c1cc4d5dd7723457a63f1bebbba17573594c6feb203a00af39463cb44c004b142c7590&scene=27
+
+[/其他书签/层次表示]
+  IJCAI2022论文解读：基于多层次表征学习的动态图模型 - ATA
+  https://ata.alibaba-inc.com/articles/239399?spm=ata.23639746.0.0.609c459cfJPR2Q
+
+[/其他书签/层次表示]
+  CIKM 2021 | AutoHERI: 基于层次表示自动聚合的 CVR 预估模型 - ATA
+  https://ata.alibaba-inc.com/articles/218589?spm=ata.23639420.0.0.1dea7536DCiubJ
+
+[/其他书签/senet]
+  深度粗排在AE推荐广告中的实践 - ATA
+  https://ata.alibaba-inc.com/articles/237234?spm=ata.23639746.0.0.7b777adfV3KNPk
+
+[/其他书签/senet]
+  “千X千模”在优酷社区feed排序场景的实践 - ATA
+  https://ata.alibaba-inc.com/articles/243725?spm=ata.23639746.0.0.7b777adfV3KNPk
+
+[/其他书签/senet]
+  展示广告精排多目标模型优化实践 - ATA
+  https://ata.alibaba-inc.com/articles/244216?spm=ata.23639746.0.0.7b777adfV3KNPk
+
+[/其他书签/senet]
+  多源序列特征交叉：用户行为稀疏问题的建模优化 - ATA
+  https://ata.alibaba-inc.com/articles/226537?spm=ata.23639746.0.0.3379195aAeI0Dd
+
+[/其他书签/senet]
+  SENet双塔模型：在推荐领域召回粗排的应用及其它 - 知乎
+  https://zhuanlan.zhihu.com/p/358779957
+
+[/其他书签/senet]
+  Aliexpress首猜召回优化实践 - ATA
+  https://ata.alibaba-inc.com/articles/208822
+
+[/其他书签]
+  自适应动态参数精排模型 - 千X千模 AdaptPGM - ATA
+  https://ata.alibaba-inc.com/articles/222413
+
+[/其他书签]
+  “千X千模”在优酷社区feed排序场景的实践 - ATA
+  https://ata.alibaba-inc.com/articles/243725?spm=ata.23639746.0.0.2eb74574YuGOiD
+
+[/其他书签]
+  手淘query推荐2021：提效基础上对搜索新的增量业务价值思考和进展 - ATA
+  https://ata.alibaba-inc.com/articles/219432?spm=ata.23639746.0.0.49a54f46bBV89g
+
+[/其他书签]
+  本地生活-用户养成式推荐(司南)探索 - ATA
+  https://ata.alibaba-inc.com/articles/258094?spm=ata.25287382.0.0.5ea2694ccZZI9H
+
+[/其他书签]
+  推荐系统7大Bias汇总 - ATA
+  https://ata.alibaba-inc.com/articles/186568?spm=ata.23639746.0.0.318af4c5QC7gIJ
+
+[/其他书签]
+  LookAlike技术在蚂蚁广告中的应用 - ATA
+  https://ata.alibaba-inc.com/articles/197139?spm=ata.23639746.0.0.401b6a3dc8OY07
+
+[/其他书签]
+  营销算法在高德酒店优惠券业务中的探索与应用 - ATA
+  https://ata.atatech.org/articles/11000197855?spm=ata.23639746.0.0.20802c67lcFn4n
+
+[/其他书签]
+  基于Uplift增量价值的权益面额个性化算法 - ATA
+  https://ata.atatech.org/articles/11000220354?spm=ata.23639746.0.0.20802c67lcFn4n
+
+[/其他书签]
+  数据挖掘论文分享 kdd23 长尾分布推荐 cdn模型_哔哩哔哩_bilibili
+  https://www.bilibili.com/video/BV1Ku4y1v7c1/?spm_id_from=333.337.search-card.all.click
+
