@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-02-11
+last_updated: 2026-02-24
 ---
 
 # 关系网络
@@ -79,3 +79,14 @@ last_updated: 2026-02-11
 | [[people/eula\|Eula]] | 前妻 | 自媒体创业 | - |
 | [[people/yixuanli\|YiXuanLi]] | 朋友 | SPA 店 | - |
 | [[people/ziyangzhou\|周子阳]] | RongSun 员工 | AI-Agent 开发 | RongSun 团队 |
+
+## AI Agent 体系（截至 2026-02）
+
+用户同时运维两套 AI 系统，通过 GitHub 做信息中转：
+
+| 系统 | 平台 | 设备 | 用途 |
+|------|------|------|------|
+| Claude Code | Windows 电脑 | 日常开发机 | 项目开发、知识管理、个人进化系统 |
+| Matrix (OpenClaw) | Mac mini (24/7) | 服务器 | 飞书消息、定时任务、多 Agent 管理、小红书发帖 |
+
+Matrix 下辖 4 个 agent：main(Matrix)、xinye（trusted 权限）、qianhong（basic 权限）、yanxu（basic 权限），互相隔离。

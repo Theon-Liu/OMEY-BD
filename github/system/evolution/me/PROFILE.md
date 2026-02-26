@@ -1,6 +1,6 @@
 ---
-last_updated: 2026-02-11
-version: 8
+last_updated: 2026-02-26
+version: 11
 ---
 
 # 个人档案
@@ -23,6 +23,8 @@ version: 8
 - **家在上海**：来杭州约一个月（截至 2026-02）
 - **个人经历**：前妻 [[people/eula|Eula]]（自媒体公司创业者），离婚后受刺激决心辞职创业；离婚前策略性先申请美签（单身后更难），找中介抢号
 - **当前状态**：与 rongsun 试合作中，诉求是成为合伙人而非员工（截至 2026-02）
+- **Mac mini 服务器**：部署了 OpenClaw + Matrix AI Agent，24/7 运行，每日自动同步到 GitHub（截至 2026-02）
+- **小红书账号**：姜小白（截至 2026-02）
 - **核心顾虑**：一直做 n8n/AI 培训等浅层技能会导致算法能力退化贬值（算法工程师市场价值远高于普通开发者）
 - **业务顾虑**：对医药管线项目的商业化路径不确定（卖给谁、怎么定价）
 - **职业方向**：技术 + AI 应用，正在认真评估 agent 调度/评测方向（截至 2026-02）
@@ -42,6 +44,13 @@ version: 8
 - **业务模式**：一周一家公司5万，合伙人（淘宝大学讲师）抽走50%（截至 2026-01）
 - 2026-02-02：约前主管 fangwang 聊职业规划，获得关键建议
 - 计划：再次找 rongsun 谈判；考虑工业制造/agent方向；系统学习 LangGraph（截至 2026-02）
+- 2026-02-09：在 Mac mini 上部署 OpenClaw，创建 Matrix AI Agent，建立记忆系统和进化体系
+- 2026-02-09~13：密集搭建 OpenClaw 生态：多 Agent 架构（4 agent 三级权限）、搜索矩阵（7 引擎）、9 个 Cron 自动化、飞书 130 权限集成、云端 ECS 部署、clawsec 安全套件、Claude Code 双向协作
+- 2026-02-13：xinye agent 上线美股财富密码系统（每日自动分析美股生物医药）
+- 2026-02-14：小红书 xhs_tool.py 首次成功发帖（账号"姜小白"）
+- 2026-02-14~21：新疆冬季之旅（阿勒泰→喀纳斯→白哈巴→克拉玛依→赛里木湖→乌鲁木齐），含滑雪
+- 2026-02-21：旅行归来，修复 V2RayXS 代理失效导致的系统瘫痪（约5天）
+- 2026-02-25~26：OpenClaw npm 升级引发连锁故障（TUN 路由表损坏→DNS 污染→代理全断→API 余额耗尽→飞书断连），通过 Windows SSH 远程修复全部问题
 
 ## 兴趣领域
 
@@ -49,6 +58,7 @@ version: 8
 - 加密货币
 - AI 内容创作（博主）
 - AI 使用范式和技巧
+- OpenClaw/AI Agent 自动化运维
 
 ## 技能与工具
 
@@ -58,6 +68,10 @@ version: 8
 - **逆向工程**：能通过 Playwright 抓包、分析网络请求/WebSocket，发现并利用未公开的内部 API（如钉钉 alidocs 内部 API）；能分析微前端架构（micro-app Shadow DOM）并找到穿透方案
 - **开发环境**：Windows + Docker Desktop
 - **技术栈**：Python、Node.js
+- **AI Agent 运维**：OpenClaw 平台部署与运维（Mac mini），多 Agent 管理（Matrix/xinye/qianhong/yanxu 三级权限隔离），搜索能力矩阵（7 引擎统一调度），9 个 cron 自动化（进化评分/自愈巡检/记忆整理/Git 推送/美股分析），飞书深度集成（130 权限 WebSocket 长连接），云端 ECS 混合部署（SSH 隧道），clawsec 安全套件，Claude Code ↔ Matrix 双向协作
+- **系统故障排查**：具备连锁故障全链路排查能力（代理→路由表→DNS→API→应用层），能通过 SSH 跨设备远程修复
+- **网络运维**：V2RayXS 代理配置（PAC/TUN/Global 模式）、路由表修复、DNS 污染诊断
+- **小红书自动化**：Playwright 自动发帖（xhs_tool.py），创作者中心 DOM 操作
 - **知识管理**：Obsidian（管理 evolution 目录）
 
 ## 偏好与风格
@@ -79,6 +93,7 @@ version: 8
 | 项目 | 目的 | 状态 |
 |------|------|------|
 | Evolution | 个人进化系统，让 AI 成为懂自己的助手 | 开发中 |
+| OpenClaw/Matrix | Mac mini 上的多 Agent AI 平台：4 Agent（Matrix/xinye/qianhong/yanxu）三级权限、7 引擎搜索矩阵、9 个 Cron 自动化（进化/自愈/记忆/Git 推送/美股分析）、飞书深度集成（130 权限 WebSocket）、云端 ECS 混合部署、clawsec 安全套件、Claude Code 双向协作。版本 2026.2.24 | 运行中（截至 2026-02） |
 | github | Claude Code 全局配置备份和脚本库 | 维护中 |
 | PersonalResume | 个人简历，可能之后面试大厂 | 待启动 |
 

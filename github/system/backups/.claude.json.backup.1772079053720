@@ -1,0 +1,357 @@
+{
+  "numStartups": 122,
+  "installMethod": "native",
+  "autoUpdates": false,
+  "hasSeenTasksHint": true,
+  "tipsHistory": {
+    "new-user-warmup": 8,
+    "plan-mode-for-complex-tasks": 104,
+    "terminal-setup": 113,
+    "memory-command": 109,
+    "theme-command": 105,
+    "prompt-queue": 4,
+    "enter-to-steer-in-relatime": 105,
+    "todo-list": 105,
+    "ide-upsell-external-terminal": 116,
+    "install-github-app": 116,
+    "install-slack-app": 116,
+    "drag-and-drop-images": 116,
+    "double-esc-code-restore": 121,
+    "continue": 122,
+    "shift-tab": 122,
+    "image-paste": 105,
+    "desktop-app": 113,
+    "web-app": 113,
+    "mobile-app": 113,
+    "default-permission-mode-config": 116,
+    "custom-agents": 113,
+    "agent-flag": 113,
+    "permissions": 113,
+    "rename-conversation": 119,
+    "custom-commands": 119,
+    "git-worktrees": 122
+  },
+  "promptQueueUseCount": 217,
+  "showExpandedTodos": true,
+  "cachedGrowthBookFeatures": {
+    "tengu_1p_event_batch_config": {
+      "scheduledDelayMillis": 5000,
+      "maxExportBatchSize": 200,
+      "maxQueueSize": 8192
+    },
+    "tengu_mcp_tool_search": false,
+    "tengu_scratch": false,
+    "tengu_brass_pebble": false,
+    "tengu_disable_bypass_permissions_mode": false,
+    "tengu_event_sampling_config": {},
+    "tengu_marble_anvil": true,
+    "tengu_tool_pear": false,
+    "tengu_scarf_coffee": false,
+    "tengu_log_segment_events": false,
+    "tengu_log_datadog_events": true,
+    "tengu_keybinding_customization_release": true,
+    "tengu_thinkback": false,
+    "tengu_pid_based_version_locking": true
+  },
+  "userID": "579f4dab1880a04bacc06152670d2febbc4f6b729793d968af97bc2bce5c25e2",
+  "firstStartTime": "2026-01-29T14:26:49.765Z",
+  "sonnet45MigrationComplete": true,
+  "opus45MigrationComplete": true,
+  "opusProMigrationComplete": true,
+  "thinkingMigrationComplete": true,
+  "cachedChromeExtensionInstalled": false,
+  "changelogLastFetched": 1772078440747,
+  "autoUpdatesProtectedForNative": true,
+  "hasCompletedOnboarding": true,
+  "lastReleaseNotesSeen": "2.1.59",
+  "projects": {
+    "C:/Users/24234": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 4,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "exampleFiles": [],
+      "reactVulnerabilityCache": {
+        "detected": false,
+        "package": null,
+        "packageName": null,
+        "version": null,
+        "packageManager": null
+      },
+      "lastCost": 0,
+      "lastAPIDuration": 0,
+      "lastAPIDurationWithoutRetries": 0,
+      "lastToolDuration": 0,
+      "lastDuration": 6653,
+      "lastLinesAdded": 0,
+      "lastLinesRemoved": 0,
+      "lastTotalInputTokens": 0,
+      "lastTotalOutputTokens": 0,
+      "lastTotalCacheCreationInputTokens": 0,
+      "lastTotalCacheReadInputTokens": 0,
+      "lastTotalWebSearchRequests": 0,
+      "lastFpsAverage": 2.54,
+      "lastFpsLow1Pct": 198.39,
+      "lastModelUsage": {},
+      "lastSessionId": "0e189a8f-548d-47fd-83c9-6a6f5f15796c",
+      "lastSessionMetrics": {
+        "frame_duration_ms_count": 16,
+        "frame_duration_ms_min": 0.5075999999999112,
+        "frame_duration_ms_max": 5.040499999999952,
+        "frame_duration_ms_avg": 2.2256749999999883,
+        "frame_duration_ms_p50": 1.9019499999999425,
+        "frame_duration_ms_p95": 4.051475000000181,
+        "frame_duration_ms_p99": 4.842694999999997,
+        "hook_duration_ms_count": 1,
+        "hook_duration_ms_min": 149,
+        "hook_duration_ms_max": 149,
+        "hook_duration_ms_avg": 149,
+        "hook_duration_ms_p50": 149,
+        "hook_duration_ms_p95": 149,
+        "hook_duration_ms_p99": 149
+      }
+    },
+    "D:/CladueProject": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": true,
+      "projectOnboardingSeenCount": 354,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "reactVulnerabilityCache": {
+        "detected": false,
+        "package": null,
+        "packageName": null,
+        "version": null,
+        "packageManager": null
+      },
+      "lastCost": 26.537948000000004,
+      "lastAPIDuration": 950604,
+      "lastAPIDurationWithoutRetries": 950478,
+      "lastToolDuration": 56080,
+      "lastDuration": 81260663,
+      "lastLinesAdded": 0,
+      "lastLinesRemoved": 0,
+      "lastTotalInputTokens": 5330123,
+      "lastTotalOutputTokens": 15557,
+      "lastTotalCacheCreationInputTokens": 0,
+      "lastTotalCacheReadInputTokens": 0,
+      "lastTotalWebSearchRequests": 0,
+      "lastFpsAverage": 1.32,
+      "lastFpsLow1Pct": 16.73,
+      "lastModelUsage": {
+        "claude-haiku-4-5-20251001": {
+          "inputTokens": 103133,
+          "outputTokens": 4453,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.125398
+        },
+        "claude-opus-4-6": {
+          "inputTokens": 5226990,
+          "outputTokens": 11104,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 26.41255
+        }
+      },
+      "lastSessionId": "601f8d40-3c05-4eff-9f53-0adceafd39df",
+      "hasCompletedProjectOnboarding": true,
+      "lastSessionMetrics": {
+        "frame_duration_ms_count": 85,
+        "frame_duration_ms_min": 0.8375000000005457,
+        "frame_duration_ms_max": 59.76480000000004,
+        "frame_duration_ms_avg": 6.702889411764651,
+        "frame_duration_ms_p50": 3.261000000000422,
+        "frame_duration_ms_p95": 30.58633999999979,
+        "frame_duration_ms_p99": 47.337923999998644,
+        "hook_duration_ms_count": 2,
+        "hook_duration_ms_min": 6,
+        "hook_duration_ms_max": 547,
+        "hook_duration_ms_avg": 276.5,
+        "hook_duration_ms_p50": 276.5,
+        "hook_duration_ms_p95": 519.9499999999999,
+        "hook_duration_ms_p99": 541.59
+      }
+    },
+    "D:/": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": true,
+      "projectOnboardingSeenCount": 1,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "lastCost": 0,
+      "lastAPIDuration": 0,
+      "lastAPIDurationWithoutRetries": 0,
+      "lastToolDuration": 0,
+      "lastDuration": 8977,
+      "lastLinesAdded": 0,
+      "lastLinesRemoved": 0,
+      "lastTotalInputTokens": 0,
+      "lastTotalOutputTokens": 0,
+      "lastTotalCacheCreationInputTokens": 0,
+      "lastTotalCacheReadInputTokens": 0,
+      "lastTotalWebSearchRequests": 0,
+      "lastFpsAverage": 2.01,
+      "lastFpsLow1Pct": 78.56,
+      "lastModelUsage": {},
+      "lastSessionId": "c1454e26-8f99-4d2c-8112-69ec5f6c0576",
+      "lastSessionMetrics": {
+        "frame_duration_ms_count": 17,
+        "frame_duration_ms_min": 0.5082999999999629,
+        "frame_duration_ms_max": 12.728900000000067,
+        "frame_duration_ms_avg": 2.713623529411627,
+        "frame_duration_ms_p50": 1.945399999998699,
+        "frame_duration_ms_p95": 6.112340000000034,
+        "frame_duration_ms_p99": 11.40558800000006,
+        "hook_duration_ms_count": 1,
+        "hook_duration_ms_min": 271,
+        "hook_duration_ms_max": 271,
+        "hook_duration_ms_avg": 271,
+        "hook_duration_ms_p50": 271,
+        "hook_duration_ms_p95": 271,
+        "hook_duration_ms_p99": 271
+      }
+    }
+  },
+  "officialMarketplaceAutoInstallAttempted": true,
+  "officialMarketplaceAutoInstalled": true,
+  "githubRepoPaths": {
+    "theon-liu/cladueproject": [
+      "D:\\CladueProject",
+      "D:\\CladueProject\\PersonalResume\\qiyu",
+      "D:\\CladueProject\\Medicine\\competition\\inputs\\TLL-018",
+      "D:\\CladueProject\\Media\\dermina",
+      "D:\\CladueProject\\api_switch",
+      "D:\\CladueProject\\Medicine\\general",
+      "D:\\CladueProject\\Recording",
+      "D:\\CladueProject\\AIParadigm\\test",
+      "D:\\CladueProject\\AIParadigm\\General",
+      "D:\\CladueProject\\AIParadigm",
+      "D:\\CladueProject\\Medicine\\competition",
+      "D:\\CladueProject\\AIParadigm\\api",
+      "D:\\CladueProject\\Buffett",
+      "D:\\CladueProject\\Evolution",
+      "D:\\CladueProject\\github"
+    ]
+  },
+  "skillUsage": {
+    "screenshot": {
+      "usageCount": 1,
+      "lastUsedAt": 1769825479874
+    },
+    "gh-push": {
+      "usageCount": 35,
+      "lastUsedAt": 1771841621770
+    },
+    "sync-config": {
+      "usageCount": 1,
+      "lastUsedAt": 1769828954995
+    },
+    "me-update": {
+      "usageCount": 27,
+      "lastUsedAt": 1772001198507
+    },
+    "pipeline-eval": {
+      "usageCount": 1,
+      "lastUsedAt": 1770044133878
+    },
+    "web": {
+      "usageCount": 1,
+      "lastUsedAt": 1770123319589
+    },
+    "knowledge": {
+      "usageCount": 11,
+      "lastUsedAt": 1771842403513
+    },
+    "ecosystem-scan": {
+      "usageCount": 1,
+      "lastUsedAt": 1770557074709
+    },
+    "api": {
+      "usageCount": 1,
+      "lastUsedAt": 1770696061992
+    }
+  },
+  "lastPlanModeUse": 1771936235403,
+  "hasUsedBackslashReturn": true,
+  "clientDataCache": {
+    "data": null,
+    "timestamp": 1772079028136
+  },
+  "showSpinnerTree": false,
+  "sonnet1m45MigrationComplete": true,
+  "effortCalloutDismissed": true,
+  "toolUsage": {
+    "Glob": {
+      "usageCount": 8,
+      "lastUsedAt": 1772077051260
+    },
+    "Read": {
+      "usageCount": 355,
+      "lastUsedAt": 1772078885112
+    },
+    "Task": {
+      "usageCount": 27,
+      "lastUsedAt": 1772078067877
+    },
+    "Bash": {
+      "usageCount": 391,
+      "lastUsedAt": 1772078923032
+    },
+    "Write": {
+      "usageCount": 30,
+      "lastUsedAt": 1772078977682
+    },
+    "Edit": {
+      "usageCount": 253,
+      "lastUsedAt": 1772079027069
+    },
+    "WebSearch": {
+      "usageCount": 36,
+      "lastUsedAt": 1772072369702
+    },
+    "Grep": {
+      "usageCount": 34,
+      "lastUsedAt": 1772036987209
+    },
+    "WebFetch": {
+      "usageCount": 47,
+      "lastUsedAt": 1772004624913
+    },
+    "TaskCreate": {
+      "usageCount": 49,
+      "lastUsedAt": 1772078913827
+    },
+    "TaskUpdate": {
+      "usageCount": 99,
+      "lastUsedAt": 1772078917980
+    },
+    "EnterPlanMode": {
+      "usageCount": 4,
+      "lastUsedAt": 1772077803681
+    },
+    "AskUserQuestion": {
+      "usageCount": 6,
+      "lastUsedAt": 1772036486236
+    },
+    "TaskOutput": {
+      "usageCount": 4,
+      "lastUsedAt": 1772076993824
+    }
+  }
+}

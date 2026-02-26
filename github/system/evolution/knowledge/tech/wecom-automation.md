@@ -124,3 +124,50 @@ Python 不会热重载已导入的模块，不重启就一直跑旧代码。
 - 任何 pyautogui + Tkinter 的 GUI 自动化项目调试
 - 企业微信 RPA 开发
 - 类似的桌面自动化场景（鼠标/键盘模拟）
+
+---
+
+## PyInstaller 打包踩坑经验
+
+- **来源**：自己（dermina 项目实战）
+- **日期**：2026-02-23
+- **置信度**：高（实际验证）
+
+### 内容
+
+#### 1. frozen 模式下 importlib 文件路径导入失败
+
+`importlib.util.spec_from_file_location(name, "step1/flow.py")` 在 PyInstaller frozen 模式下会崩溃，因为 .py 文件不存在于磁盘（已编译进 archive）。
+
+解决方案：条件导入
+```python
+if getattr(sys, 'frozen', False):
+    from flow import WeComFlow  # frozen: 模块已打包
+else:
+    # 源码: 文件路径加载（避免同名模块冲突）
+    spec = importlib.util.spec_from_file_location(...)
+```
+
+适用场景：项目中有同名模块（如 step1/flow.py 和 step3/flow.py），源码模式需要文件路径区分，frozen 模式直接 import。
+
+#### 2. Tkinter 布局控件被挤掉
+
+`side=LEFT` 的按钮和 `side=RIGHT` 的 label 混用时，如果中间再插入 `side=LEFT` 的控件（如 Spinbox），窗口宽度不够时中间控件会被挤掉不显示。
+
+解决方案：把 Spinbox 也放到 `side=RIGHT` 一侧，和其他右侧 label 排在一起。RIGHT 的 pack 顺序是从右往左，所以先 pack 的在最右边。
+
+#### 3. exe 运行时 dll 被锁定
+
+PyInstaller 打包的 exe 运行中，`_internal/` 下的 dll 和 pyd 文件会被进程锁定。此时 `cp -r` 覆盖 exe 目录会报 "Device or resource busy"。
+
+解决方案：必须先关闭 exe 进程再复制新版本。
+
+#### 4. step2/__init__.py 必须存在
+
+`from step2.poll_contacts import PollService` 要求 step2 是一个 Python package。如果缺少 `__init__.py`，PyInstaller 打包后 import 会失败。
+
+### 应用场景
+
+- PyInstaller 打包含多个同名子模块的项目
+- Tkinter GUI 布局调试
+- 任何 PyInstaller onedir 模式的打包和部署

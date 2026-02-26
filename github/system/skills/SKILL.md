@@ -27,13 +27,14 @@ disable-model-invocation: true   # true=仅手动触发，false=允许自动调�
 | me-update | 更新个人信息 |
 | recording | 处理录音/会议记录 |
 
-## 搜索与网页 (7)
+## 搜索与网页 (8)
 
 | Skill | 说明 |
 |-------|------|
 | api | 查询 API 文档 |
 | crawl | 爬取网站多个页面 |
 | fetch | 获取网页内容（支持受限网站） |
+| research | 深度调研，调用全部搜索能力矩阵（WebSearch+SerpAPI+Brave+Tavily+Firecrawl），多源并行+交叉验证 |
 | search | 搜索项目代码 |
 | web | 搜索网页信息 |
 | links | 提取页面所有链接 |

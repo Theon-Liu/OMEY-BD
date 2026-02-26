@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-02-23
+last_updated: 2026-02-26
 ---
 
 # 项目进展总览
@@ -13,6 +13,7 @@ last_updated: 2026-02-23
 | 项目 | 状态 | 优先级 | 下一步 |
 |------|------|--------|--------|
 | Evolution | 开发中 | 高 | 知识库向量搜索已完成（LanceDB），继续完善 |
+| OpenClaw/Matrix | 运行中 | 高 | 完整生态已建成：4 Agent 三级权限、7 引擎搜索矩阵、9 个 Cron 自动化、飞书 130 权限集成、云端 ECS 混合部署、clawsec 安全套件。2/26 修复升级连锁故障，版本 2026.2.24。短板：API 余额管理、TUN 模式风险、代理单点故障（截至 2026-02） |
 | Recording | 开发中 | 中 | 钉钉文档读取已完成，待处理更多录音 |
 | github | 维护中 | 中 | 持续同步配置 |
 
@@ -22,6 +23,7 @@ last_updated: 2026-02-23
 |------|------|------|--------|--------|
 | Medicine/competition | XinYeWang | MVP完成 | 高 | 实际使用验证 |
 | Medicine/general | XinYeWang | 进行中 | 中 | 逸达-金赛合作协议已OCR转Markdown（115页） |
+| Medicine/ppt | XinYeWang | 完成 | 中 | 7个IVF产品PPT已生成（金赛恒/金赛佳/金赛欣/赛增/金赛增/金磊/金赛捷） |
 | Crawling/medicine | XinYeWang | 待开发 | 中 | 确定爬取目标 |
 | Media/live-ai-assistant | XiaoMing | MVP完成 | 中 | 部署测试 |
 | Media/dermina | XiaoXiaoHu | 交付中 | 中 | wechat_co_add_kol 飞书字段驱动重构完成（已申请/已通过/已拉群状态机），消除本地文件依赖 |
@@ -58,6 +60,9 @@ last_updated: 2026-02-23
 
 ## 更新日志
 
+- **2026-02-26**：OpenClaw 升级连锁故障修复（TUN→PAC、路由表恢复、节点切换、API provider 添加、飞书恢复）
+- **2026-02-25**：新增 Medicine/ppt（帮 XinYeWang 生成7个IVF产品介绍PPT）
+- **2026-02-24**：从 open-claw 同步信息，新增 OpenClaw/Matrix 项目，更新 dermina 进展
 - **2026-02-23**：dermina wechat_co_add_kol 飞书字段驱动重构完成，Step2/Step3 从本地 JSON 文件改为飞书三字段状态机
 - **2026-02-11**：dermina 双平台 exe 打包完成，build 目录结构统一，CLAUDE.md/README.md 重构
 - **2026-02-11**：dermina scraper 打包 exe 交付（全字段采集18字段、飞书去重翻页、PyInstaller 打包）

@@ -93,10 +93,7 @@
       ]
     },
     "chrome": {
-      "command": "node",
-      "args": [
-        "C:/Users/24234/AppData/Roaming/npm/node_modules/mcp-chrome-bridge/dist/mcp/mcp-server-stdio.js"
-      ]
+      "url": "http://127.0.0.1:12306/mcp"
     }
   },
   "MAX_THINKING_TOKENS": "10000",

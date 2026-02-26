@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-02-11
+last_updated: 2026-02-26
 ---
 
 # 个人知识库
@@ -38,7 +38,9 @@ last_updated: 2026-02-11
 | 新媒体/RongSun创业经验 | new-media/rongsun-experience.md | 1 | 微博网红经济早期、生鲜电商教训、IP变现、小红书种草鼻祖经验 |
 | AI职业/RongSun创业路径 | ai-career/rongsun-startup-path.md | 1 | "铲子论"创业模式（培训切入→了解业务→卖军火库），与 FangWang 框架对比 |
 | 谈判/创业谈判策略 | negotiation/startup-negotiation-tactics.md | 1 | 5种操控策略识别与防御（打压、道德绑架、模糊承诺、转移焦点、框架设定） |
-| 技术/企业微信自动化 | tech/wecom-automation.md | 5 | API+RPA混合方案（对标影刀）、个人微信vs企业微信风险、API能力边界、开通踩坑（IP白名单死循环/动态IP/权限）、好友检测方案演进 |
+| 技术/企业微信自动化 | tech/wecom-automation.md | 6 | API+RPA混合方案（对标影刀）、个人微信vs企业微信风险、API能力边界、开通踩坑（IP白名单死循环/动态IP/权限）、好友检测方案演进、PyInstaller打包踩坑（frozen导入/Tkinter布局/dll锁定） |
+| 技术/OpenClaw运维 | tech/openclaw-ops.md | 7 | npm升级风险、V2RayXS TUN模式路由表损坏、代理故障连锁反应、DNS污染排查、飞书连接排查、Mac Mini网络架构、远程SSH修复方案 |
+| 技术/OpenClaw生态架构 | tech/openclaw-ecosystem.md | 8 | 多Agent架构（4 agent三级权限）、搜索能力矩阵（7引擎）、云端ECS混合部署、9个Cron自动化、飞书深度集成（130权限）、安全套件、浏览器自动化、Claude Code双向协作 |
 
 <!--
 示例：
