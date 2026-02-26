@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "WebFetch(domain:www.datacamp.com)",
+      "WebFetch(domain:www.turing.com)",
+      "WebFetch(domain:r.jina.ai)"
+    ]
+  }
+}
