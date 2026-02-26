@@ -1,0 +1,110 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-Pw7UlptMR6rUkSL1QcggG3jOczVTEG2h0GWqYXt2B0zOxA7y",
+    "ANTHROPIC_BASE_URL": "https://api.lvis.lol",
+    "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
+    "DISABLE_TELEMETRY": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(powershell -Command:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(python:*)",
+      "Bash(pip:*)",
+      "WebFetch(domain:chatgpt.com)",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_wait_for",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_press_key",
+      "mcp__playwright__browser_run_code",
+      "Bash(findstr:*)",
+      "WebFetch(domain:clinicaltrials.gov)",
+      "WebFetch(domain:pubmed.ncbi.nlm.nih.gov)",
+      "Bash(tree /F \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\knowledge_vault\")",
+      "Bash(cmd /c \"tree /F C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\knowledge_vault\")",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\" -Recurse -Name)",
+      "Bash(Sort-Object)",
+      "Bash(chcp:*)",
+      "Bash(cmd /c \"chcp 65001 >nul && python -c \"\"import pandas as pd; import sys; import io; sys.stdout = io.TextIOWrapper\\(sys.stdout.buffer, encoding=''utf-8''\\); file_path = r''C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\inputs\\\\TLL-018\\\\NextPharma-基础查询-药品数据-RA在研管线.xlsx''; xl = pd.ExcelFile\\(file_path\\); print\\(''Sheets:'', xl.sheet_names\\); df = pd.read_excel\\(xl, sheet_name=xl.sheet_names[0]\\); print\\(f''Rows: {len\\(df\\)}''\\); print\\(''Columns:'', list\\(df.columns\\)[:10]\\)\"\"\")",
+      "Bash(del \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\inputs\\\\TLL-018\\\\temp_*.json\")",
+      "WebFetch(domain:www.fortunebusinessinsights.com)",
+      "mcp__playwright__browser_install",
+      "Bash(tasklist:*)",
+      "Bash(dir \"C:\\\\Users\\\\Theon\\\\AppData\\\\Local\\\\ms-playwright\"\" 2>nul || echo \"Directory not found \")",
+      "Bash(dir:*)",
+      "Bash(del \"C:\\\\Users\\\\Theon\\\\AppData\\\\Local\\\\ms-playwright\\\\mcp-chrome-9f2eacd\\\\Default\\\\SingletonLock\")",
+      "Bash(del \"C:\\\\Users\\\\Theon\\\\AppData\\\\Local\\\\ms-playwright\\\\mcp-chrome-9f2eacd\\\\SingletonLock\")",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_type",
+      "mcp__playwright__browser_close",
+      "Bash(move \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\outputs\\\\TLL-018_evaluation_report.md\" \"C:\\\\Users\\\\Theon\\\\Documents\\\\CladueProject\\\\Medicine\\\\competition\\\\outputs\\\\TLL-018\"\" && move \"C:UsersTheonDocumentsCladueProjectMedicinecompetitionoutputsTLL-018_state2_data.md\" \"C:UsersTheonDocumentsCladueProjectMedicinecompetitionoutputsTLL-018\"\")",
+      "Bash(move:*)",
+      "WebFetch(domain:www.ncbi.nlm.nih.gov)",
+      "WebFetch(domain:pmc.ncbi.nlm.nih.gov)",
+      "WebFetch(domain:www.nejm.org)",
+      "WebFetch(domain:acrjournals.onlinelibrary.wiley.com)",
+      "WebFetch(domain:ir.celldex.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Skill(*)",
+      "Bash(npx:*)",
+      "Bash(npm search:*)",
+      "Bash(npm view:*)",
+      "Bash(uvx mcp-server-sqlite:*)",
+      "Bash(uv tool run:*)",
+      "Bash(echo:*)",
+      "Bash(grep:*)",
+      "Bash(iconv:*)",
+      "Bash(mkdir -p \"D:/CladueProject/Medicine/ppt/icons\" && cd \"D:/CladueProject/Medicine/ppt\" && python -c \"\nimport sys, io, os\nsys.stdout = io.TextIOWrapper\\(sys.stdout.buffer, encoding='utf-8'\\)\nfrom pptx import Presentation\nfrom pptx.enum.shapes import MSO_SHAPE_TYPE\n\nprs = Presentation\\('ref/金妍迪科BP初版20260202.pptx'\\)\nslide = prs.slides[29]  # Slide 30\nidx = 0\nfor shape in slide.shapes:\n    if shape.shape_type == MSO_SHAPE_TYPE.PICTURE:\n        try:\n            img = shape.image\n            ext = img.content_type.split\\('/'\\)[-1].replace\\('jpeg','jpg'\\)\n            fname = f'icons/icon_{idx}_{shape.name.replace\\(chr\\(32\\),\\\\\"_\\\\\"\\)}.{ext}'\n            with open\\(fname, 'wb'\\) as f:\n                f.write\\(img.blob\\)\n            print\\(f'Saved: {fname} \\({len\\(img.blob\\)} bytes, {shape.width}x{shape.height}\\)'\\)\n            idx += 1\n        except Exception as e:\n            print\\(f'Skip {shape.name}: {e}'\\)\n\" 2>&1)",
+      "Bash(cd:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/Theon/Documents/CladueProject/Medicine/competition/.claude/hooks/scripts/load_knowledge_vault.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/Theon/Documents/CladueProject/Medicine/competition/.claude/hooks/scripts/validate_output.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "检查当前任务是否完成。如果是管线评估任务，检查是否完成了当前 STATE 的所有步骤。如果任务未完成，返回 {\"ok\": false, \"reason\": \"说明未完成的内容和下一步操作\"}。如果已完成，返回 {\"ok\": true}。",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "ccline",
+    "padding": 0
+  },
+  "MAX_THINKING_TOKENS": "10000",
+  "maxContextTokens": 200000,
+  "verbose": false
+}
