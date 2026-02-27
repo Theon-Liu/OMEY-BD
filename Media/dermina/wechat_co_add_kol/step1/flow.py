@@ -149,95 +149,86 @@ class WeComFlow:
                               gray: bool = False,
                               color_only: bool = False) -> tuple:
         """在屏幕截图中查找模板，返回屏幕坐标。
-        template_name: 单个模板名或模板列表（任意匹配成功即返回）。
+        template_name: 单个模板名或模板列表（所有模板一起匹配，取分数最高的）。
         首次：自适应搜索最佳缩放并缓存。
         后续：用缓存比例直接匹配。
         gray=True 时用灰度匹配（忽略选中/未选中颜色差异）。
         color_only=True 时禁用灰度回退（需要靠颜色区分时使用）。
         """
-        # 支持模板列表：依次尝试，任意匹配成功即返回
-        if isinstance(template_name, list):
-            for tpl in template_name:
-                result = self._find_template_screen(
-                    tpl, threshold, gray, color_only)
-                if result:
-                    return result
-            return None
-
+        # 截图只做一次
         image_bytes, img_size, vscreen = (
             self.window.capture_screen(max_width=9999))
         vx, vy, vw, vh = vscreen
 
         img_arr = np.frombuffer(image_bytes, np.uint8)
         screenshot = cv2.imdecode(img_arr, cv2.IMREAD_COLOR)
-
-        tpl_path = TEMPLATE_DIR / template_name
-        if not tpl_path.exists():
-            print(f"[模板匹配] 找不到模板文件: {tpl_path}")
-            return None
-        # cv2.imread 不支持中文路径，用 imdecode 替代
-        tpl_bytes = np.fromfile(str(tpl_path), dtype=np.uint8)
-        template = cv2.imdecode(tpl_bytes, cv2.IMREAD_COLOR)
-        if template is None:
-            print(f"[模板匹配] 模板文件损坏: {tpl_path}")
-            return None
-
         sh, sw = screenshot.shape[:2]
 
-        if self._scale_cache is not None:
-            # scale 已锁定，直接用缓存比例匹配
+        # 统一转成列表处理
+        templates = template_name if isinstance(template_name, list) else [template_name]
+
+        # 对所有模板进行匹配，收集结果
+        best_result = None  # (score, sx, sy, tpl_name)
+        for tpl_name in templates:
+            tpl_path = TEMPLATE_DIR / tpl_name
+            if not tpl_path.exists():
+                print(f"[模板匹配] 找不到模板文件: {tpl_path}")
+                continue
+            tpl_bytes = np.fromfile(str(tpl_path), dtype=np.uint8)
+            template = cv2.imdecode(tpl_bytes, cv2.IMREAD_COLOR)
+            if template is None:
+                print(f"[模板匹配] 模板文件损坏: {tpl_path}")
+                continue
+
+            # 确定缩放比例（首次锁定）
+            if self._scale_cache is None:
+                best_s, best_val = self._find_best_scale(
+                    screenshot, template, gray)
+                if best_val >= threshold:
+                    self._scale_cache = best_s
+                    mode = "灰度" if gray else "彩色"
+                    print(f"[模板匹配] 缩放{best_s:.1f}x 锁定({mode})")
+
+            if self._scale_cache is None:
+                # 首个模板没锁定成功，尝试下一个
+                continue
+
+            # 用缓存比例匹配
             val, loc, tw, th = self._match_at_scale(
                 screenshot, template, self._scale_cache, gray)
             # 彩色失败时自动试灰度（color_only 时跳过）
             if val < threshold and not gray and not color_only:
                 val, loc, tw, th = self._match_at_scale(
                     screenshot, template, self._scale_cache, True)
+
             if val >= threshold:
                 cx = loc[0] + tw // 2
                 cy = loc[1] + th // 2
                 sx = vx + int(cx / sw * vw)
                 sy = vy + int(cy / sh * vh)
-                print(f"[模板匹配] {template_name}: "
-                      f"score={val:.3f} screen=({sx},{sy})")
-                return sx, sy
-            # scale 不清除 — 同一运行中分辨率不变
-            print(f"[模板匹配] {template_name}: "
-                  f"未找到 (score={val:.3f}@{self._scale_cache:.1f}x)")
-            return None
+                if best_result is None or val > best_result[0]:
+                    best_result = (val, sx, sy, tpl_name)
 
-        best_s, best_val = self._find_best_scale(
-            screenshot, template, gray)
-        if best_val < threshold:
-            if not gray and not color_only:
-                print(f"[模板匹配] {template_name}: "
-                      f"彩色未找到({best_val:.3f})，尝试灰度")
-                return self._find_template_screen(
-                    template_name, threshold, gray=True)
-            print(f"[模板匹配] {template_name}: "
-                  f"未找到 (best={best_val:.3f}@{best_s:.1f}x)")
-            return None
+        if best_result:
+            val, sx, sy, tpl_name = best_result
+            print(f"[模板匹配] {tpl_name}: "
+                  f"score={val:.3f} screen=({sx},{sy})")
+            return sx, sy
 
-        self._scale_cache = best_s
-        mode = "灰度" if gray else "彩色"
-        print(f"[模板匹配] 缩放{best_s:.1f}x 锁定({mode})")
-        val, loc, tw, th = self._match_at_scale(
-            screenshot, template, best_s, gray)
-        cx = loc[0] + tw // 2
-        cy = loc[1] + th // 2
-        sx = vx + int(cx / sw * vw)
-        sy = vy + int(cy / sh * vh)
-        print(f"[模板匹配] {template_name}: "
-              f"score={val:.3f} screen=({sx},{sy})")
-        return sx, sy
+        tpl_display = templates[0] if len(templates) == 1 else f"{len(templates)}个模板"
+        print(f"[模板匹配] {tpl_display}: 未找到")
+        return None
 
-    def _find_topmost_template_screen(self, template_name: str,
+    def _find_topmost_template_screen(self, template_name: str | list,
                                        threshold: float = 0.6,
                                        color_only: bool = False,
                                        debug_save: bool = False):
         """查找所有匹配，返回 Y 最小的（最上面的）。
+        template_name: 单个模板名或模板列表（所有模板一起匹配，合并结果）。
         返回 (屏幕坐标, 图片坐标, screenshot) 或 (None, None, None)
         debug_save=True 时保存带标注的截图到 logs/
         """
+        # 截图只做一次
         image_bytes, img_size, vscreen = (
             self.window.capture_screen(max_width=9999))
         vx, vy, vw, vh = vscreen
@@ -246,54 +237,67 @@ class WeComFlow:
         screenshot = cv2.imdecode(img_arr, cv2.IMREAD_COLOR)
         sh, sw = screenshot.shape[:2]
 
-        tpl_path = TEMPLATE_DIR / template_name
-        if not tpl_path.exists():
-            print(f"[模板匹配] 找不到模板: {tpl_path}")
-            return None, None, None
-        tpl_bytes = np.fromfile(str(tpl_path), dtype=np.uint8)
-        template = cv2.imdecode(tpl_bytes, cv2.IMREAD_COLOR)
-        if template is None:
-            return None, None, None
+        # 统一转成列表处理
+        templates = template_name if isinstance(template_name, list) else [template_name]
 
-        # 确定缩放比例
-        if self._scale_cache is None:
-            best_s, _ = self._find_best_scale(
-                screenshot, template, gray=False)
-            self._scale_cache = best_s
+        # 对所有模板进行匹配，合并结果
+        all_matches = []
+        for tpl_name in templates:
+            tpl_path = TEMPLATE_DIR / tpl_name
+            if not tpl_path.exists():
+                print(f"[模板匹配] 找不到模板: {tpl_path}")
+                continue
+            tpl_bytes = np.fromfile(str(tpl_path), dtype=np.uint8)
+            template = cv2.imdecode(tpl_bytes, cv2.IMREAD_COLOR)
+            if template is None:
+                continue
 
-        # 查找所有匹配
-        matches = self._find_all_at_scale(
-            screenshot, template, self._scale_cache,
-            threshold, gray=False)
-        if not matches and not color_only:
-            # 彩色失败，尝试灰度
+            # 确定缩放比例（首次锁定）
+            if self._scale_cache is None:
+                best_s, _ = self._find_best_scale(
+                    screenshot, template, gray=False)
+                self._scale_cache = best_s
+
+            # 查找所有匹配
             matches = self._find_all_at_scale(
                 screenshot, template, self._scale_cache,
-                threshold, gray=True)
+                threshold, gray=False)
+            if not matches and not color_only:
+                # 彩色失败，尝试灰度
+                matches = self._find_all_at_scale(
+                    screenshot, template, self._scale_cache,
+                    threshold, gray=True)
 
-        if not matches:
-            print(f"[模板匹配] {template_name}: 未找到匹配")
+            # 记录来源模板
+            for m in matches:
+                all_matches.append((m[0], m[1], m[2], tpl_name))  # (score, cx, cy, tpl_name)
+
+        if not all_matches:
+            tpl_display = templates[0] if len(templates) == 1 else f"{len(templates)}个模板"
+            print(f"[模板匹配] {tpl_display}: 未找到匹配")
             return None, None, None
 
         # 选择策略：分数相近（差值<0.1）时选最上面的，否则选分数最高的
-        matches.sort(key=lambda m: -m[0])  # 先按分数降序
-        best_score = matches[0][0]
+        all_matches.sort(key=lambda m: -m[0])  # 先按分数降序
+        best_score = all_matches[0][0]
         # 筛选分数相近的匹配（与最高分差值<0.1）
-        similar = [m for m in matches
+        similar = [m for m in all_matches
                    if best_score - m[0] < 0.1]
         # 在相近分数中选 Y 最小的（最上面的）
         similar.sort(key=lambda m: m[2])  # 按 Y 升序
-        score, cx, cy = similar[0]
+        score, cx, cy, matched_tpl = similar[0]
         sx = vx + int(cx / sw * vw)
         sy = vy + int(cy / sh * vh)
-        print(f"[模板匹配] {template_name}: "
-              f"找到{len(matches)}个, 选最上方 "
+        print(f"[模板匹配] {matched_tpl}: "
+              f"找到{len(all_matches)}个, 选最上方 "
               f"score={score:.3f} screen=({sx},{sy})")
 
         # 调试：保存带标注的截图
         if debug_save:
+            # 转换回原格式 (score, cx, cy)
+            debug_matches = [(m[0], m[1], m[2]) for m in all_matches]
             self._save_debug_screenshot(
-                screenshot, matches, template_name)
+                screenshot, debug_matches, matched_tpl)
 
         return (sx, sy), (cx, cy), screenshot
 
@@ -336,9 +340,9 @@ class WeComFlow:
         cx, cy = img_pos
         h, w = screenshot.shape[:2]
 
-        # 裁剪区域：按钮左边 50~250 像素，上下各 25 像素
-        x1 = max(0, cx - 250)
-        x2 = max(0, cx - 50)
+        # 裁剪区域：按钮左边 10~200 像素，上下各 25 像素
+        x1 = max(0, cx - 200)
+        x2 = max(0, cx - 10)
         y1 = max(0, cy - 25)
         y2 = min(h, cy + 25)
 
@@ -347,6 +351,17 @@ class WeComFlow:
             return ''
 
         crop = screenshot[y1:y2, x1:x2]
+
+        # 调试：保存裁剪图
+        import sys
+        if getattr(sys, 'frozen', False):
+            log_dir = Path(sys.executable).parent / "logs"
+        else:
+            log_dir = Path(__file__).parent.parent / "logs"
+        log_dir.mkdir(exist_ok=True)
+        crop_path = log_dir / "nickname_crop.png"
+        cv2.imwrite(str(crop_path), crop)
+        print(f"[昵称提取] 裁剪图已保存: {crop_path}")
 
         # Windows OCR（内存中识别，不写磁盘）
         try:
@@ -365,10 +380,18 @@ class WeComFlow:
 
     def _click_template_screen(self, template_name: str, fail_msg: str = None,
                                threshold: float = 0.6,
-                               color_only: bool = False) -> bool:
-        """模板匹配 -> 点击屏幕坐标"""
-        coords = self._find_template_screen(
-            template_name, threshold, color_only=color_only)
+                               color_only: bool = False,
+                               topmost: bool = False) -> bool:
+        """模板匹配 -> 点击屏幕坐标
+        topmost=True 时匹配多个结果后选最上方的（Y 最小）
+        """
+        if topmost:
+            screen_pos, _, _ = self._find_topmost_template_screen(
+                template_name, threshold, color_only=color_only)
+            coords = screen_pos
+        else:
+            coords = self._find_template_screen(
+                template_name, threshold, color_only=color_only)
         if not coords:
             if fail_msg:
                 print(fail_msg)
@@ -393,20 +416,22 @@ class WeComFlow:
         self._think(0.3, 0.5)
 
         steps = [
+            # (模板, 失败提示, 阈值, 最小等待, 最大等待, color_only, topmost)
             (["1_btn_contacts.png", "1_btn_contacts_color.png"],
-             "[加好友] 无法识别通讯录按钮", 0.6, 1.0, 2.0, True),
+             "[加好友] 无法识别通讯录按钮", 0.6, 1.0, 2.0, True, False),
             (["2_btn_new_customer.png", "2_btn_new_customer_color.png"],
-             "[加好友] 无法识别'新的客户'选项", 0.6, 0.8, 1.5, True),
+             "[加好友] 无法识别'新的客户'选项", 0.6, 0.8, 1.5, True, True),
             ("3_btn_add.png", "[加好友] 无法识别添加按钮",
-             0.4, 1.5, 2.5, True),
+             0.4, 1.5, 2.5, True, False),
         ]
 
-        for tpl, msg, thr, t_min, t_max, c_only in steps:
+        for tpl, msg, thr, t_min, t_max, c_only, top in steps:
             if self.stopped:
                 print("[加好友] 已中断"); return 'fail', ''
             if not self._click_template_screen(tpl, msg,
                                                threshold=thr,
-                                               color_only=c_only):
+                                               color_only=c_only,
+                                               topmost=top):
                 return 'fail', ''
             self._think(t_min, t_max)
 
