@@ -1,6 +1,6 @@
 {
   "env": {
-    "ANTHROPIC_AUTH_TOKEN": "sk-Pw7UlptMR6rUkSL1QcggG3jOczVTEG2h0GWqYXt2B0zOxA7y",
+    "ANTHROPIC_AUTH_TOKEN": "sk-IfnzOGi3hQrGRDvHSaijWLk1z7myrCF7mznAzqjrZ4AwdEGG",
     "ANTHROPIC_BASE_URL": "https://api.lvis.lol",
     "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
     "DISABLE_TELEMETRY": "1",
@@ -102,7 +102,16 @@
       "Bash(cd \"D:/CladueProject/Media/dermina/wechat_co_add_kol\" && bash package/build.bat 2>&1)",
       "Bash(package\\\\build.bat:*)",
       "Bash(cmd:*)",
-      "Bash(powershell:*)"
+      "Bash(powershell:*)",
+      "Bash(ssh:*)",
+      "Bash(ssh openclaw@106.14.38.162 \"echo \"\"from flask import Flask, request, jsonify:*)",
+      "Bash(D:/CladueProject/Media/dermina/wechat_co_add_kol/package/build.bat:*)",
+      "Bash(Where-Object {$_ProcessName -like '*python*'})",
+      "Bash(Select-Object ProcessName,Id)",
+      "Bash(Format-List)",
+      "Bash(kill 471:*)",
+      "Bash(kill 784:*)",
+      "Bash(\"C:/Users/24234/AppData/Roaming/Python/Python314/Scripts/pyinstaller.exe\":*)"
     ]
   },
   "statusLine": {

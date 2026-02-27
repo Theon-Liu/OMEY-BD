@@ -2,12 +2,19 @@
 import sys
 import random
 import time
+import ctypes
 import cv2
 import numpy as np
 from pathlib import Path
 
 from window import WindowManager
 from actions import Actions
+
+# Windows API 常量
+HWND_TOPMOST = -1
+SWP_NOMOVE = 0x0002
+SWP_NOSIZE = 0x0001
+SWP_SHOWWINDOW = 0x0040
 
 # 模板目录：frozen 模式下用 _MEIPASS 定位打包资源
 if getattr(sys, 'frozen', False):
@@ -37,6 +44,25 @@ class WeComFlow:
         if max_sec is None:
             max_sec = self.think_delay[1]
         time.sleep(random.uniform(min_sec, max_sec))
+
+    def _set_topmost(self, title: str = None, hwnd: int = None) -> bool:
+        """将指定窗口置顶。
+        title: 窗口标题（模糊匹配）
+        hwnd: 窗口句柄（优先使用）
+        返回: 是否成功
+        """
+        user32 = ctypes.windll.user32
+        if not hwnd and title:
+            hwnd = user32.FindWindowW(None, title)
+        if not hwnd:
+            print(f"[置顶] 未找到窗口: {title}")
+            return False
+        result = user32.SetWindowPos(
+            hwnd, HWND_TOPMOST, 0, 0, 0, 0,
+            SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW)
+        if result:
+            print(f"[置顶] 窗口已置顶: {title or hwnd}")
+        return bool(result)
 
     def _match_at_scale(self, screenshot, template, scale,
                         gray=False):
@@ -118,16 +144,26 @@ class WeComFlow:
                 matches.append((score, cx, cy))
         return matches
 
-    def _find_template_screen(self, template_name: str,
+    def _find_template_screen(self, template_name: str | list,
                               threshold: float = 0.6,
                               gray: bool = False,
                               color_only: bool = False) -> tuple:
         """在屏幕截图中查找模板，返回屏幕坐标。
+        template_name: 单个模板名或模板列表（任意匹配成功即返回）。
         首次：自适应搜索最佳缩放并缓存。
         后续：用缓存比例直接匹配。
         gray=True 时用灰度匹配（忽略选中/未选中颜色差异）。
         color_only=True 时禁用灰度回退（需要靠颜色区分时使用）。
         """
+        # 支持模板列表：依次尝试，任意匹配成功即返回
+        if isinstance(template_name, list):
+            for tpl in template_name:
+                result = self._find_template_screen(
+                    tpl, threshold, gray, color_only)
+                if result:
+                    return result
+            return None
+
         image_bytes, img_size, vscreen = (
             self.window.capture_screen(max_width=9999))
         vx, vy, vw, vh = vscreen
@@ -293,11 +329,10 @@ class WeComFlow:
         print(f"[调试] 截图已保存: {debug_path}")
 
     def _extract_nickname(self, screenshot, img_pos) -> str:
-        """从截图中裁剪按钮左边区域，提取昵称。
+        """从截图中裁剪按钮左边区域，用 Windows OCR 提取昵称。
         img_pos = (cx, cy) 是按钮在图片中的坐标。
-        返回昵称字符串（暂时只保存裁剪图）。
+        返回昵称字符串。
         """
-        import sys
         cx, cy = img_pos
         h, w = screenshot.shape[:2]
 
@@ -313,20 +348,20 @@ class WeComFlow:
 
         crop = screenshot[y1:y2, x1:x2]
 
-        # 保存裁剪图供调试
-        if getattr(sys, 'frozen', False):
-            log_dir = Path(sys.executable).parent / "logs"
-        else:
-            log_dir = Path(__file__).parent.parent / "logs"
-        log_dir.mkdir(exist_ok=True)
-        crop_path = log_dir / "nickname_crop.png"
-        cv2.imwrite(str(crop_path), crop)
-        print(f"[昵称提取] 裁剪图已保存: {crop_path}")
-
-        # TODO: 添加 OCR 识别
-        # nickname = self._ocr_image(crop)
-        # return nickname
-        return ''
+        # Windows OCR（内存中识别，不写磁盘）
+        try:
+            import winocr
+            result = winocr.recognize_cv2_sync(crop, lang='zh-Hans')
+            lines = [line['text'] for line in result.get('lines', [])]
+            nickname = ' '.join(lines).strip()
+            if nickname:
+                print(f"[昵称提取] OCR 结果: {nickname}")
+            else:
+                print("[昵称提取] OCR 未识别到文字")
+            return nickname
+        except Exception as e:
+            print(f"[昵称提取] OCR 失败: {e}")
+            return ''
 
     def _click_template_screen(self, template_name: str, fail_msg: str = None,
                                threshold: float = 0.6,
@@ -351,16 +386,19 @@ class WeComFlow:
         """
         print(f"[加好友] 开始添加: {phone_or_wechat}")
 
+        # 置顶企业微信主窗口，避免被其他窗口遮挡
+        self._set_topmost("企业微信")
+
         self.window.bring_to_front()
         self._think(0.3, 0.5)
 
         steps = [
-            ("btn_contacts.png", "[加好友] 无法识别通讯录按钮",
-             0.6, 1.0, 2.0, False),
-            ("btn_new_customer.png", "[加好友] 无法识别'新的客户'选项",
-             0.6, 0.8, 1.5, False),
-            ("btn_add.png", "[加好友] 无法识别添加按钮",
-             0.4, 1.5, 2.5, False),
+            (["1_btn_contacts.png", "1_btn_contacts_color.png"],
+             "[加好友] 无法识别通讯录按钮", 0.6, 1.0, 2.0, True),
+            (["2_btn_new_customer.png", "2_btn_new_customer_color.png"],
+             "[加好友] 无法识别'新的客户'选项", 0.6, 0.8, 1.5, True),
+            ("3_btn_add.png", "[加好友] 无法识别添加按钮",
+             0.4, 1.5, 2.5, True),
         ]
 
         for tpl, msg, thr, t_min, t_max, c_only in steps:
@@ -372,6 +410,9 @@ class WeComFlow:
                 return 'fail', ''
             self._think(t_min, t_max)
 
+        # 弹窗已打开，立即置顶
+        self._set_topmost("添加客户")
+
         # 步骤5：输入手机号
         if self.stopped:
             print("[加好友] 已中断"); return 'fail', ''
@@ -380,22 +421,24 @@ class WeComFlow:
         self.actions.press('enter')
         self._think(1.5, 3.0)
 
+        # 置顶"添加客户"弹窗，避免后续操作导致失焦
+        self._set_topmost("添加客户")
+
         # 步骤5.5：查找所有"添加"按钮，选最上面的（企业微信优先）
         # 搜索结果可能有企微+个微两行，企微在上方
         if self.stopped:
             print("[加好友] 已中断"); return 'fail', ''
         screen_pos, img_pos, screenshot = (
             self._find_topmost_template_screen(
-                "btn_add_contact.png", threshold=0.4,
-                color_only=True, debug_save=True))
+                "4_btn_add_contact.png", threshold=0.4,
+                color_only=True, debug_save=False))
         nickname = ''
         if screen_pos:
             # 找到"添加"按钮 → 点击
             self.actions.click(*screen_pos)
-            # 从截图中裁剪按钮左边区域，保存供 OCR
+            # 提取昵称（Windows OCR，内存中识别）
             if img_pos and screenshot is not None:
-                nickname = self._extract_nickname(
-                    screenshot, img_pos)
+                nickname = self._extract_nickname(screenshot, img_pos)
         else:
             # "添加"没找到 → 检测"已添加"
             if self._find_template_screen(
@@ -411,7 +454,8 @@ class WeComFlow:
         if self.stopped:
             print("[加好友] 已中断"); return 'fail', nickname
         if not self._click_template_screen(
-                "btn_send.png", "[加好友] 无法识别发送按钮"):
+                "5_btn_send.png", "[加好友] 无法识别发送按钮",
+                color_only=True):
             return 'fail', nickname
 
         print(f"[加好友] 已发送好友申请: {phone_or_wechat}"

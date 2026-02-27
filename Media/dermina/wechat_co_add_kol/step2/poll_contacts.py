@@ -48,6 +48,8 @@ class PollService:
         wecom = config.get('wecom', {})
         self.corp_id = wecom.get('corp_id', '')
         self.secret = wecom.get('secret', '')
+        # API 代理（硬编码，确保所有客户端都走代理）
+        self.proxy_url = 'http://106.14.38.162:9801/proxy/wecom'
 
         poll_cfg = config.get('poll', {})
         self.watch_userids = poll_cfg.get(
@@ -66,17 +68,31 @@ class PollService:
         self._token_cache = {"token": "", "expires_at": 0}
         self._running = False
 
+    def _request_via_proxy(self, url: str, params: dict) -> dict:
+        """通过代理服务器发送企微 API 请求"""
+        try:
+            resp = requests.post(
+                self.proxy_url,
+                json={"url": url, "params": params},
+                timeout=20)
+            return resp.json()
+        except Exception as e:
+            logger.error(f"代理请求失败: {e}")
+            return {"errcode": -1, "errmsg": str(e)}
+
     def _get_token(self) -> str:
         now = time.time()
         c = self._token_cache
         if c["token"] and now < c["expires_at"] - 60:
             return c["token"]
-        resp = requests.get(
-            f"{BASE_URL}/gettoken",
-            params={"corpid": self.corp_id,
-                    "corpsecret": self.secret},
-            timeout=10)
-        data = resp.json()
+        url = f"{BASE_URL}/gettoken"
+        params = {"corpid": self.corp_id,
+                  "corpsecret": self.secret}
+        if self.proxy_url:
+            data = self._request_via_proxy(url, params)
+        else:
+            resp = requests.get(url, params=params, timeout=10)
+            data = resp.json()
         if data.get("errcode") != 0:
             if data.get("errcode") == 60020:
                 ip = get_public_ip()
@@ -94,12 +110,13 @@ class PollService:
         token = self._get_token()
         if not token:
             return []
-        resp = requests.get(
-            f"{BASE_URL}/externalcontact/list",
-            params={"access_token": token,
-                    "userid": userid},
-            timeout=10)
-        data = resp.json()
+        url = f"{BASE_URL}/externalcontact/list"
+        params = {"access_token": token, "userid": userid}
+        if self.proxy_url:
+            data = self._request_via_proxy(url, params)
+        else:
+            resp = requests.get(url, params=params, timeout=10)
+            data = resp.json()
         if data.get("errcode") != 0:
             logger.error(f"获取好友列表失败: {data}")
             return []
@@ -113,12 +130,14 @@ class PollService:
         token = self._get_token()
         if not token:
             return {}
-        resp = requests.get(
-            f"{BASE_URL}/externalcontact/get",
-            params={"access_token": token,
-                    "external_userid": eid},
-            timeout=10)
-        data = resp.json()
+        url = f"{BASE_URL}/externalcontact/get"
+        params = {"access_token": token,
+                  "external_userid": eid}
+        if self.proxy_url:
+            data = self._request_via_proxy(url, params)
+        else:
+            resp = requests.get(url, params=params, timeout=10)
+            data = resp.json()
         if data.get("errcode") != 0:
             logger.error(
                 f"获取联系人详情失败: {eid} {data}")

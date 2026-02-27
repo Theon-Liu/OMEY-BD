@@ -142,9 +142,7 @@ class Updater:
         bat_content = f"""@echo off
 echo 正在更新，请稍候...
 timeout /t 2 /nobreak >nul
-copy /y "{self.root}\\config.yaml" "{tmp_dir}\\config.yaml.bak" >nul 2>&1
 xcopy /e /y "{new_dir}\\*" "{self.root}\\"
-copy /y "{tmp_dir}\\config.yaml.bak" "{self.root}\\config.yaml" >nul 2>&1
 del /q "{bat_path}"
 start "" "{self.root}\\{exe_name}"
 rmdir /s /q "{tmp_dir}"

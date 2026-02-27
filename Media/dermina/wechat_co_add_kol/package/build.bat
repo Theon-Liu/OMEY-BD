@@ -39,6 +39,7 @@ python -m PyInstaller --noconfirm --name wecom_bot --windowed ^
     --hidden-import step3.feishu ^
     --hidden-import updater ^
     --hidden-import reporter ^
+    --hidden-import winocr ^
     "%ROOT%\main.py"
 
 if errorlevel 1 (
