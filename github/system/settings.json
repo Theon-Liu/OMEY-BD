@@ -9,25 +9,103 @@
     "NO_PROXY": "localhost,127.0.0.1"
   },
   "permissions": {
+    "defaultMode": "acceptEdits",
     "allow": [
-      "Bash(cmd.exe:*)",
-      "Bash(powershell.exe:*)",
-      "Bash(powershell -Command:*)",
+      "Skill(research)",
       "WebSearch",
-      "WebFetch(domain:github.com)"
+      "WebFetch",
+      "Read(~/.claude/**)",
+      "Read(**/.env.example)",
+      "Read(**/*.md)",
+      "Read(**/*.txt)",
+      "Read(**/*.json)",
+      "Read(**/*.yaml)",
+      "Read(**/*.yml)",
+      "Read(**/*.toml)",
+      "Read(**/*.py)",
+      "Read(**/*.js)",
+      "Read(**/*.ts)",
+      "Bash(git *)",
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(pip *)",
+      "Bash(pip3 *)",
+      "Bash(node *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(cd *)",
+      "Bash(pwd *)",
+      "Bash(echo *)",
+      "Bash(curl *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(gh *)",
+      "Bash(grep *)",
+      "Bash(find *)",
+      "Bash(wc *)",
+      "Bash(sort *)",
+      "Bash(which *)",
+      "Bash(where *)",
+      "Bash(type *)",
+      "Bash(whoami *)",
+      "Bash(hostname *)",
+      "Bash(ipconfig *)",
+      "Bash(ping *)",
+      "Bash(netstat *)",
+      "Bash(tasklist *)",
+      "Bash(systeminfo *)",
+      "Bash(docker *)",
+      "Bash(conda *)",
+      "Bash(pip-compile *)",
+      "Bash(pip-sync *)",
+      "Bash(pytest *)",
+      "Bash(black *)",
+      "Bash(isort *)",
+      "Bash(flake8 *)",
+      "Bash(mypy *)",
+      "Bash(ruff *)",
+      "Bash(uv *)",
+      "Bash(pdm *)",
+      "Bash(poetry *)"
     ],
     "deny": [
-      "Bash(rm -rf:*)",
-      "Bash(rm -fr:*)"
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(rm -r *)",
+      "Bash(format *)",
+      "Bash(del /s *)",
+      "Bash(rd /s *)"
     ],
     "ask": [
-      "Bash(git push --force:*)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "Bash(git checkout -- *)",
+      "Bash(git clean *)",
       "Read(.env)",
       "Read(~/.ssh/**)"
     ]
   },
   "model": "opus",
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ~/.claude/hooks/pretool_eval.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "matcher": "startup",
@@ -52,6 +130,18 @@
         ]
       }
     ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ~/.claude/hooks/notify_hook.py",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
     "PostToolUseFailure": [
       {
         "matcher": "WebSearch",
@@ -71,6 +161,17 @@
             "command": "python ~/.claude/hooks/notify_hook.py",
             "timeout": 15,
             "async": true
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ~/.claude/hooks/permission_hook.py",
+            "timeout": 600
           }
         ]
       }

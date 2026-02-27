@@ -88,3 +88,43 @@ password: "yzj123456"
 
 > 搜索类 API（Brave、Tavily、SerpAPI）见 `rules/api-search.md`
 > 工具类 API（Firecrawl、Server酱）见 `rules/api-tools.md`
+
+## 阿里云 ECS
+
+审批服务、云端 Agent 部署。
+
+```yaml
+IP: 106.14.38.162
+用户: openclaw
+密码: SmqLivb662606
+用途: approval-server (9800)、云端 Agent
+```
+
+**SSH 连接**：
+```bash
+ssh openclaw@106.14.38.162
+```
+
+**审批服务管理**：
+```bash
+ssh openclaw@106.14.38.162
+cd ~/approval-server
+pkill -f approval_server.py
+nohup python3 approval_server.py > server.log 2>&1 &
+```
+
+## Mac Mini
+
+OpenClaw 平台，24/7 Agent 中枢。与 Windows 开发机同一局域网。
+
+```yaml
+IP: 192.168.110.34
+用户: theon
+用途: OpenClaw 平台、飞书 IM 交互、浏览器自动化
+```
+
+**SSH 连接**：
+```bash
+ssh theon@192.168.110.34
+export PATH=/opt/homebrew/bin:$PATH  # SSH 环境需手动加 homebrew PATH
+```

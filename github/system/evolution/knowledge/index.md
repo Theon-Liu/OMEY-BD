@@ -41,6 +41,7 @@ last_updated: 2026-02-26
 | 技术/企业微信自动化 | tech/wecom-automation.md | 6 | API+RPA混合方案（对标影刀）、个人微信vs企业微信风险、API能力边界、开通踩坑（IP白名单死循环/动态IP/权限）、好友检测方案演进、PyInstaller打包踩坑（frozen导入/Tkinter布局/dll锁定） |
 | 技术/OpenClaw运维 | tech/openclaw-ops.md | 7 | npm升级风险、V2RayXS TUN模式路由表损坏、代理故障连锁反应、DNS污染排查、飞书连接排查、Mac Mini网络架构、远程SSH修复方案 |
 | 技术/OpenClaw生态架构 | tech/openclaw-ecosystem.md | 8 | 多Agent架构（4 agent三级权限）、搜索能力矩阵（7引擎）、云端ECS混合部署、9个Cron自动化、飞书深度集成（130权限）、安全套件、浏览器自动化、Claude Code双向协作 |
+| 技术/Claude Code Hooks+飞书 | tech/claude-code-hooks-feishu.md | 3 | 三层权限系统（白名单+Haiku审批+deny）、飞书Webhook通知替代Server酱、与OpenClaw飞书集成不冲突 |
 
 <!--
 示例：

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Claude Code 通知 hook
 
-根据事件类型决定是否推送 Server酱通知：
+通过飞书 Webhook 机器人推送通知：
 - Stop: 任务完成，耗时超过 2 分钟才推送
 - PostToolUseFailure: Bash 命令失败，包含关键错误时推送
 """
@@ -10,12 +10,29 @@ import json
 import sys
 import os
 import time
+import requests
 
-SCRIPTS_DIR = os.path.expanduser("~/.claude/scripts/utils")
-sys.path.insert(0, SCRIPTS_DIR)
-from notify import send  # noqa: E402
-
+FEISHU_WEBHOOK = "https://open.feishu.cn/open-apis/bot/v2/hook/53a28478-5579-40fd-ad39-63a2c3a4bb00"
 THRESHOLD_SECONDS = 120  # 2 分钟阈值
+
+
+def send(title: str, content: str):
+    """通过飞书 Webhook 发送通知"""
+    try:
+        requests.post(FEISHU_WEBHOOK, json={
+            "msg_type": "interactive",
+            "card": {
+                "header": {
+                    "title": {"tag": "plain_text", "content": title},
+                    "template": "blue",
+                },
+                "elements": [
+                    {"tag": "markdown", "content": content},
+                ],
+            },
+        }, timeout=10)
+    except Exception:
+        pass
 
 
 def get_session_start_time(session_id: str) -> float:
@@ -84,6 +101,18 @@ def handle_failure(data: dict):
         send("API 错误告警", f"**命令**: `{command[:80]}`\n**错误**: {error[:200]}")
 
 
+def handle_notification(data: dict):
+    """Notification 事件：等待用户输入时推送"""
+    ntype = data.get("notification_type", "")
+    if ntype not in ("permission_prompt", "idle_prompt"):
+        return
+    message = data.get("message", "需要你的操作")
+    cwd = data.get("cwd", "")
+    project = os.path.basename(cwd) if cwd else "未知项目"
+    title = "Claude 等待确认" if ntype == "permission_prompt" else "Claude 等待输入"
+    send(title, f"**项目**: {project}\n{message[:300]}")
+
+
 def main():
     try:
         data = json.loads(sys.stdin.read())
@@ -96,6 +125,8 @@ def main():
         handle_stop(data)
     elif event == "PostToolUseFailure":
         handle_failure(data)
+    elif event == "Notification":
+        handle_notification(data)
 
 
 if __name__ == "__main__":
