@@ -84,6 +84,40 @@ class WeComFlow:
 
         return fine_best_s, fine_best_val
 
+    def _find_all_at_scale(self, screenshot, template,
+                           scale, threshold, gray=False):
+        """在指定缩放下找出所有超过阈值的匹配点。
+        返回 [(score, cx, cy), ...] cx/cy 为图片坐标。
+        """
+        sh, sw = screenshot.shape[:2]
+        tpl = cv2.resize(template, None, fx=scale, fy=scale)
+        th, tw = tpl.shape[:2]
+        if th > sh or tw > sw:
+            return []
+        if gray:
+            s_g = cv2.cvtColor(screenshot, cv2.COLOR_BGR2GRAY)
+            t_g = cv2.cvtColor(tpl, cv2.COLOR_BGR2GRAY)
+            result = cv2.matchTemplate(
+                s_g, t_g, cv2.TM_CCOEFF_NORMED)
+        else:
+            result = cv2.matchTemplate(
+                screenshot, tpl, cv2.TM_CCOEFF_NORMED)
+        locs = np.where(result >= threshold)
+        matches = []
+        for py, px in zip(*locs):
+            score = float(result[py, px])
+            cx = px + tw // 2
+            cy = py + th // 2
+            # 去重：与已有匹配距离 < 30 像素的跳过
+            too_close = False
+            for _, mx, my in matches:
+                if abs(cx - mx) < 30 and abs(cy - my) < 30:
+                    too_close = True
+                    break
+            if not too_close:
+                matches.append((score, cx, cy))
+        return matches
+
     def _find_template_screen(self, template_name: str,
                               threshold: float = 0.6,
                               gray: bool = False,
@@ -160,6 +194,140 @@ class WeComFlow:
               f"score={val:.3f} screen=({sx},{sy})")
         return sx, sy
 
+    def _find_topmost_template_screen(self, template_name: str,
+                                       threshold: float = 0.6,
+                                       color_only: bool = False,
+                                       debug_save: bool = False):
+        """查找所有匹配，返回 Y 最小的（最上面的）。
+        返回 (屏幕坐标, 图片坐标, screenshot) 或 (None, None, None)
+        debug_save=True 时保存带标注的截图到 logs/
+        """
+        image_bytes, img_size, vscreen = (
+            self.window.capture_screen(max_width=9999))
+        vx, vy, vw, vh = vscreen
+
+        img_arr = np.frombuffer(image_bytes, np.uint8)
+        screenshot = cv2.imdecode(img_arr, cv2.IMREAD_COLOR)
+        sh, sw = screenshot.shape[:2]
+
+        tpl_path = TEMPLATE_DIR / template_name
+        if not tpl_path.exists():
+            print(f"[模板匹配] 找不到模板: {tpl_path}")
+            return None, None, None
+        tpl_bytes = np.fromfile(str(tpl_path), dtype=np.uint8)
+        template = cv2.imdecode(tpl_bytes, cv2.IMREAD_COLOR)
+        if template is None:
+            return None, None, None
+
+        # 确定缩放比例
+        if self._scale_cache is None:
+            best_s, _ = self._find_best_scale(
+                screenshot, template, gray=False)
+            self._scale_cache = best_s
+
+        # 查找所有匹配
+        matches = self._find_all_at_scale(
+            screenshot, template, self._scale_cache,
+            threshold, gray=False)
+        if not matches and not color_only:
+            # 彩色失败，尝试灰度
+            matches = self._find_all_at_scale(
+                screenshot, template, self._scale_cache,
+                threshold, gray=True)
+
+        if not matches:
+            print(f"[模板匹配] {template_name}: 未找到匹配")
+            return None, None, None
+
+        # 选择策略：分数相近（差值<0.1）时选最上面的，否则选分数最高的
+        matches.sort(key=lambda m: -m[0])  # 先按分数降序
+        best_score = matches[0][0]
+        # 筛选分数相近的匹配（与最高分差值<0.1）
+        similar = [m for m in matches
+                   if best_score - m[0] < 0.1]
+        # 在相近分数中选 Y 最小的（最上面的）
+        similar.sort(key=lambda m: m[2])  # 按 Y 升序
+        score, cx, cy = similar[0]
+        sx = vx + int(cx / sw * vw)
+        sy = vy + int(cy / sh * vh)
+        print(f"[模板匹配] {template_name}: "
+              f"找到{len(matches)}个, 选最上方 "
+              f"score={score:.3f} screen=({sx},{sy})")
+
+        # 调试：保存带标注的截图
+        if debug_save:
+            self._save_debug_screenshot(
+                screenshot, matches, template_name)
+
+        return (sx, sy), (cx, cy), screenshot
+
+    def _save_debug_screenshot(self, screenshot, matches,
+                               template_name):
+        """保存带标注的调试截图"""
+        import sys
+        if getattr(sys, 'frozen', False):
+            log_dir = Path(sys.executable).parent / "logs"
+        else:
+            log_dir = Path(__file__).parent.parent / "logs"
+        log_dir.mkdir(exist_ok=True)
+
+        debug_img = screenshot.copy()
+        for i, (score, cx, cy) in enumerate(matches):
+            color = (0, 255, 0) if i == 0 else (0, 0, 255)
+            cv2.rectangle(debug_img,
+                          (cx - 40, cy - 15),
+                          (cx + 40, cy + 15),
+                          color, 2)
+            cv2.putText(debug_img, f"{i}:{score:.2f}",
+                        (cx - 35, cy - 20),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.5, color, 1)
+            # 标注昵称区域（按钮左边）
+            cv2.rectangle(debug_img,
+                          (cx - 250, cy - 20),
+                          (cx - 50, cy + 20),
+                          (255, 0, 0), 1)  # 蓝色虚线区域
+
+        debug_path = log_dir / f"debug_{template_name}"
+        cv2.imwrite(str(debug_path), debug_img)
+        print(f"[调试] 截图已保存: {debug_path}")
+
+    def _extract_nickname(self, screenshot, img_pos) -> str:
+        """从截图中裁剪按钮左边区域，提取昵称。
+        img_pos = (cx, cy) 是按钮在图片中的坐标。
+        返回昵称字符串（暂时只保存裁剪图）。
+        """
+        import sys
+        cx, cy = img_pos
+        h, w = screenshot.shape[:2]
+
+        # 裁剪区域：按钮左边 50~250 像素，上下各 25 像素
+        x1 = max(0, cx - 250)
+        x2 = max(0, cx - 50)
+        y1 = max(0, cy - 25)
+        y2 = min(h, cy + 25)
+
+        if x2 <= x1 or y2 <= y1:
+            print("[昵称提取] 裁剪区域无效")
+            return ''
+
+        crop = screenshot[y1:y2, x1:x2]
+
+        # 保存裁剪图供调试
+        if getattr(sys, 'frozen', False):
+            log_dir = Path(sys.executable).parent / "logs"
+        else:
+            log_dir = Path(__file__).parent.parent / "logs"
+        log_dir.mkdir(exist_ok=True)
+        crop_path = log_dir / "nickname_crop.png"
+        cv2.imwrite(str(crop_path), crop)
+        print(f"[昵称提取] 裁剪图已保存: {crop_path}")
+
+        # TODO: 添加 OCR 识别
+        # nickname = self._ocr_image(crop)
+        # return nickname
+        return ''
+
     def _click_template_screen(self, template_name: str, fail_msg: str = None,
                                threshold: float = 0.6,
                                color_only: bool = False) -> bool:
@@ -175,9 +343,11 @@ class WeComFlow:
 
     # ========== 业务流程 ==========
 
-    def add_friend(self, phone_or_wechat: str) -> str:
+    def add_friend(self, phone_or_wechat: str) -> tuple[str, str]:
         """加好友流程，每步前检查 stopped。
-        返回: 'ok' 成功 / 'already' 已是好友 / 'fail' 失败
+        返回: (status, nickname)
+        status: 'ok' 成功 / 'already' 已是好友 / 'fail' 失败
+        nickname: 从搜索结果提取的微信昵称（可能为空）
         """
         print(f"[加好友] 开始添加: {phone_or_wechat}")
 
@@ -195,49 +365,55 @@ class WeComFlow:
 
         for tpl, msg, thr, t_min, t_max, c_only in steps:
             if self.stopped:
-                print("[加好友] 已中断"); return 'fail'
+                print("[加好友] 已中断"); return 'fail', ''
             if not self._click_template_screen(tpl, msg,
                                                threshold=thr,
                                                color_only=c_only):
-                return 'fail'
+                return 'fail', ''
             self._think(t_min, t_max)
 
         # 步骤5：输入手机号
         if self.stopped:
-            print("[加好友] 已中断"); return 'fail'
+            print("[加好友] 已中断"); return 'fail', ''
         self.actions.type_text(phone_or_wechat)
         self._think(0.2, 0.5)
         self.actions.press('enter')
         self._think(1.5, 3.0)
 
-        # 步骤5.5：先用彩色匹配找蓝色"添加"按钮
-        # "添加"是蓝色文字，"已添加"是灰色文字，
-        # 用 color_only 禁用灰度回退，靠颜色区分两者
+        # 步骤5.5：查找所有"添加"按钮，选最上面的（企业微信优先）
+        # 搜索结果可能有企微+个微两行，企微在上方
         if self.stopped:
-            print("[加好友] 已中断"); return 'fail'
-        add_coords = self._find_template_screen(
-            "btn_add_contact.png", threshold=0.4,
-            color_only=True)
-        if add_coords:
-            # 找到蓝色"添加"按钮 → 不是好友，点击
-            self.actions.click(*add_coords)
+            print("[加好友] 已中断"); return 'fail', ''
+        screen_pos, img_pos, screenshot = (
+            self._find_topmost_template_screen(
+                "btn_add_contact.png", threshold=0.4,
+                color_only=True, debug_save=True))
+        nickname = ''
+        if screen_pos:
+            # 找到"添加"按钮 → 点击
+            self.actions.click(*screen_pos)
+            # 从截图中裁剪按钮左边区域，保存供 OCR
+            if img_pos and screenshot is not None:
+                nickname = self._extract_nickname(
+                    screenshot, img_pos)
         else:
-            # 蓝色"添加"没找到 → 检测灰色"已添加"
+            # "添加"没找到 → 检测"已添加"
             if self._find_template_screen(
                     "btn_already_friends.png", threshold=0.8,
                     color_only=True):
                 print(f"[加好友] {phone_or_wechat} 已是好友，跳过")
-                return 'already'
+                return 'already', ''
             print(f"[加好友] 未找到联系人: {phone_or_wechat}")
-            return 'fail'
+            return 'fail', ''
         self._think(0.5, 1.5)
 
         # 步骤7：点击"发送"
         if self.stopped:
-            print("[加好友] 已中断"); return 'fail'
+            print("[加好友] 已中断"); return 'fail', nickname
         if not self._click_template_screen(
                 "btn_send.png", "[加好友] 无法识别发送按钮"):
-            return 'fail'
+            return 'fail', nickname
 
-        print(f"[加好友] 已发送好友申请: {phone_or_wechat}")
-        return 'ok'
+        print(f"[加好友] 已发送好友申请: {phone_or_wechat}"
+              f" 昵称={nickname or '未提取'}")
+        return 'ok', nickname

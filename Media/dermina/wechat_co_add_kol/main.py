@@ -512,7 +512,7 @@ class MainApp:
             self._log(f"  添加: {name} ({phone})")
             self._update_count()
             try:
-                result = self.wecom_flow.add_friend(phone)
+                result, nickname = self.wecom_flow.add_friend(phone)
                 if result == 'ok':
                     self.added_today[uid] = self.added_today.get(uid, 0) + 1
                     self._update_count()
@@ -520,7 +520,14 @@ class MainApp:
                     self.feishu.write_wecom_userid(
                         rec['app_token'], rec['table_id'],
                         rec['record_id'], uid)
-                    self._log(f"  成功+回写")
+                    # 写入搜索昵称（供 Step2 匹配）
+                    if nickname:
+                        self.feishu.update_field(
+                            rec['app_token'], rec['table_id'],
+                            rec['record_id'],
+                            "搜索昵称", nickname)
+                    self._log(f"  成功+回写"
+                              f" 昵称={nickname or '未提取'}")
                 elif result == 'already':
                     self._log(f"  已是好友，跳过: {name}")
                     self.feishu.update_field(

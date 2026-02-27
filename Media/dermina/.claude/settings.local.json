@@ -99,7 +99,10 @@
       "Bash(cd D:\\\\CladueProject\\\\Media\\\\dermina\\\\wechat_co_add_kol:*)",
       "Bash(gh release:*)",
       "Bash(gh auth:*)",
-      "Bash(cd \"D:/CladueProject/Media/dermina/wechat_co_add_kol\" && bash package/build.bat 2>&1)"
+      "Bash(cd \"D:/CladueProject/Media/dermina/wechat_co_add_kol\" && bash package/build.bat 2>&1)",
+      "Bash(package\\\\build.bat:*)",
+      "Bash(cmd:*)",
+      "Bash(powershell:*)"
     ]
   },
   "statusLine": {

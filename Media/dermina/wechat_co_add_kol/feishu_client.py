@@ -130,8 +130,8 @@ class FeishuClient:
         return True
 
     def mark_applied(self, record: dict) -> bool:
-        """在已申请字段写入当前时间"""
-        now = datetime.now().strftime("%Y-%m-%d %H:%M")
+        """在已申请字段写入当前时间（秒级，供 Step2 排序匹配）"""
+        now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         return self.update_field(
             record["app_token"], record["table_id"],
             record["record_id"], "已申请", now)
@@ -194,18 +194,95 @@ class FeishuClient:
             page_token = data["data"].get("page_token")
         return results
 
+    def get_known_eids(self, app_token: str,
+                        table_id: str,
+                        wecom_userid: str = "") -> set[str]:
+        """获取飞书中已有 external_userid 的记录（已处理过的好友）"""
+        records = self._get_all_records(app_token, table_id)
+        eids = set()
+        for item in records:
+            fields = item.get("fields", {})
+            eid = self._text_val(fields.get("external_userid", ""))
+            wecom = self._text_val(fields.get("操作微信", ""))
+            if eid and (not wecom_userid or wecom == wecom_userid):
+                eids.add(eid)
+        return eids
+
+    # ========== 基线表操作 ==========
+
+    def get_baseline_eids(self, app_token: str,
+                          table_id: str,
+                          userid: str = "") -> set[str]:
+        """读取基线表中指定 userid 列的所有 eid"""
+        if not table_id:
+            return set()
+        records = self._get_all_records(app_token, table_id)
+        eids = set()
+        field_name = userid or "external_userid"
+        for item in records:
+            fields = item.get("fields", {})
+            eid = self._text_val(fields.get(field_name, ""))
+            if eid:
+                eids.add(eid)
+        logger.debug(f"基线表 {field_name}: {len(eids)} 条")
+        return eids
+
+    def add_baseline_eids(self, app_token: str,
+                          table_id: str,
+                          eids: list[str],
+                          userid: str = "") -> int:
+        """批量添加 eid 到基线表，返回成功数"""
+        if not table_id or not eids:
+            return 0
+        field_name = userid or "external_userid"
+        url = (f"{self.BASE}/bitable/v1/apps/{app_token}"
+               f"/tables/{table_id}/records/batch_create")
+        added = 0
+        for i in range(0, len(eids), 500):
+            batch = eids[i:i+500]
+            records = [{"fields": {field_name: eid}}
+                       for eid in batch]
+            resp = requests.post(
+                url, headers=self._headers(),
+                json={"records": records}, timeout=30)
+            data = resp.json()
+            if data.get("code") == 0:
+                added += len(batch)
+            else:
+                logger.error(f"基线表写入失败: {data}")
+        logger.info(f"基线表新增 {added} 条")
+        return added
+
+    def init_baseline(self, app_token: str,
+                      table_id: str,
+                      all_eids: list[str],
+                      userid: str = "") -> int:
+        """初始化基线表（只添加新的 eid）"""
+        if not table_id:
+            logger.error("基线表 table_id 未配置")
+            return 0
+        existing = self.get_baseline_eids(
+            app_token, table_id, userid)
+        new_eids = [e for e in all_eids if e not in existing]
+        if not new_eids:
+            logger.info("基线表已是最新")
+            return 0
+        return self.add_baseline_eids(
+            app_token, table_id, new_eids, userid)
+
     def get_pending_check(self, app_token: str,
                           table_id: str,
                           wecom_userid: str = "") -> list[dict]:
-        """已申请非空 & 已拉群为空 & 操作微信==userid → Step2 待检测"""
+        """已申请非空 & 已通过为空 & 已拉群为空 & 操作微信==userid → Step2 待检测"""
         records = self._get_all_records(app_token, table_id)
         results = []
         for item in records:
             fields = item.get("fields", {})
             applied = self._text_val(fields.get("已申请", ""))
+            passed = self._text_val(fields.get("已通过", ""))
             grouped = self._text_val(fields.get("已拉群", ""))
             wecom = self._text_val(fields.get("操作微信", ""))
-            if not applied or grouped:
+            if not applied or passed or grouped:
                 continue
             if wecom_userid and wecom != wecom_userid:
                 continue
@@ -214,9 +291,12 @@ class FeishuClient:
             results.append({
                 "record_id": item["record_id"],
                 "name": name,
+                "applied_time": applied,
                 "app_token": app_token,
                 "table_id": table_id,
             })
+        # 按已申请时间排序（早的在前）
+        results.sort(key=lambda r: r.get("applied_time", ""))
         logger.debug(f"待检测记录({wecom_userid or '全部'}): "
                      f"{len(results)} 条")
         return results

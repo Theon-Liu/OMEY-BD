@@ -1,8 +1,10 @@
 """Step2: 轮询企业微信 API 检测好友通过
 
-从飞书读取"已申请非空 & 已拉群为空"的记录，
-调用企微 API 获取好友列表，按名称匹配，
-匹配成功则写"已通过"时间 + external_userid。
+飞书基线表方案：
+- 基线表 = Step1 之前的所有老好友 eid（需手动初始化）
+- 新增好友 = 当前好友 - 基线表 - 达人表已处理
+- 新增好友按申请时间顺序分配给待检测记录
+- 完全不依赖名称匹配
 """
 import time
 import logging
@@ -51,6 +53,11 @@ class PollService:
         self.watch_userids = poll_cfg.get(
             'watch_userids', ['LiGang'])
         self.interval = poll_cfg.get('interval', 300)
+        # 基线表配置
+        self.baseline_app_token = poll_cfg.get(
+            'baseline_app_token', '')
+        self.baseline_table_id = poll_cfg.get(
+            'baseline_table_id', '')
 
         self.feishu = feishu
         self.sources = config.get(
@@ -101,7 +108,8 @@ class PollService:
             f"{userid} 当前好友数: {len(contacts)}")
         return contacts
 
-    def _get_detail(self, eid: str) -> dict:
+    def _get_detail(self, eid: str,
+                    userid: str = "") -> dict:
         token = self._get_token()
         if not token:
             return {}
@@ -116,10 +124,17 @@ class PollService:
                 f"获取联系人详情失败: {eid} {data}")
             return {}
         info = data.get("external_contact", {})
+        # 从 follow_user 中提取 add_time
+        add_time = 0
+        for fu in data.get("follow_user", []):
+            if not userid or fu.get("userid") == userid:
+                add_time = fu.get("add_time", 0)
+                break
         return {
             "external_userid": eid,
             "name": info.get("name", ""),
             "type": info.get("type", 0),
+            "add_time": add_time,
         }
 
     def _get_contact_names(self, userid: str) -> dict[str, str]:
@@ -134,40 +149,101 @@ class PollService:
         logger.debug(f"{userid} 好友映射: {len(name_map)} 人")
         return name_map
 
+    def init_baseline(self) -> int:
+        """初始化基线表（把当前所有好友写入）"""
+        if not self.baseline_table_id:
+            logger.error("基线表未配置")
+            return 0
+        all_eids = []
+        for userid in self.watch_userids:
+            eids = self._get_contacts(userid)
+            all_eids.extend(eids)
+        if not all_eids:
+            logger.warning("当前无好友，基线表为空")
+            return 0
+        return self.feishu.init_baseline(
+            self.baseline_app_token,
+            self.baseline_table_id,
+            all_eids)
+
     def poll_once(self) -> list[dict]:
-        """执行一次轮询，按 userid 分别检测，返回新通过的记录列表"""
+        """基于飞书基线表的增量检测。
+
+        逻辑：
+        1. 基线 = 基线表 + 达人表已处理（有 external_userid 的）
+        2. 新增好友 = 当前好友 - 基线
+        3. 获取新好友详情（含 add_time），按 add_time 排序
+        4. 待检测记录按"已申请"时间排序
+        5. 两边按时间顺序一一匹配
+        6. 无待检测记录的新好友暂不加入基线（等下次轮询再匹配）
+        """
         if not self.feishu:
             logger.error("未注入 feishu 客户端")
             return []
 
         all_passed = []
         for userid in self.watch_userids:
-            # 1. 从飞书读取该 userid 的待检测记录
+            # 1. 从基线表读取老好友 eid
+            baseline_eids = self.feishu.get_baseline_eids(
+                self.baseline_app_token,
+                self.baseline_table_id)
+
+            # 2. 从达人表读取已处理的 eid
+            processed_eids = set()
+            for src in self.sources:
+                eids = self.feishu.get_known_eids(
+                    src['app_token'], src['table_id'],
+                    wecom_userid=userid)
+                processed_eids.update(eids)
+
+            # 3. 获取企微当前好友列表
+            current_eids = set(self._get_contacts(userid))
+            if not current_eids:
+                continue
+
+            # 4. 新增好友 = 当前 - 基线 - 已处理
+            new_eids = current_eids - baseline_eids - processed_eids
+            if not new_eids:
+                logger.debug(f"{userid}: 无新增好友")
+                continue
+
+            # 5. 获取新好友详情（含 add_time），按 add_time 排序
+            new_details = []
+            for eid in new_eids:
+                detail = self._get_detail(eid, userid)
+                if detail:
+                    new_details.append(detail)
+            new_details.sort(key=lambda d: d.get("add_time", 0))
+
+            # 6. 读取待检测记录（已按已申请时间排序）
             pending = []
             for src in self.sources:
                 recs = self.feishu.get_pending_check(
                     src['app_token'], src['table_id'],
                     wecom_userid=userid)
                 pending.extend(recs)
-            if not pending:
-                logger.debug(f"{userid}: 无待检测记录")
-                continue
-            logger.info(f"{userid}: 待检测 {len(pending)} 条")
+            # 跨表合并后重新排序
+            pending.sort(key=lambda r: r.get("applied_time", ""))
 
-            # 2. 获取该 userid 的企微好友映射
-            name_map = self._get_contact_names(userid)
-            if not name_map:
-                logger.debug(f"{userid}: 好友列表为空")
-                continue
+            logger.info(
+                f"{userid}: {len(new_details)} 个新好友, "
+                f"{len(pending)} 条待检测")
 
-            # 3. 名称匹配
-            for rec in pending:
-                name = rec.get("name", "")
-                eid = name_map.get(name)
-                if not eid:
+            # 7. 按时间顺序一一匹配
+            for detail in new_details:
+                eid = detail["external_userid"]
+                wx_name = detail.get("name", "")
+                add_ts = detail.get("add_time", 0)
+                if not pending:
+                    logger.info(
+                        f"新好友 {wx_name}({eid}) 无待检测记录，"
+                        "保留待下次匹配")
                     continue
+                rec = pending.pop(0)
                 logger.info(
-                    f"好友已通过: {name} ({eid}) [{userid}]")
+                    f"匹配: {wx_name}(add={add_ts}) -> "
+                    f"{rec.get('name')}(applied={rec.get('applied_time')})")
+                # 写回飞书
                 self.feishu.mark_passed(
                     rec['app_token'], rec['table_id'],
                     rec['record_id'])
@@ -176,9 +252,11 @@ class PollService:
                     rec['record_id'], eid)
                 self.feishu.update_field(
                     rec['app_token'], rec['table_id'],
-                    rec['record_id'], "微信昵称", name)
+                    rec['record_id'], "微信昵称", wx_name)
                 rec['external_userid'] = eid
+                rec['wx_name'] = wx_name
                 all_passed.append(rec)
+
         return all_passed
 
     def run_loop(self):
