@@ -1,0 +1,25 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-IfnzOGi3hQrGRDvHSaijWLk1z7myrCF7mznAzqjrZ4AwdEGG",
+    "ANTHROPIC_BASE_URL": "https://api.lvis.lol",
+    "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
+    "DISABLE_TELEMETRY": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(ssh-keyscan:*)",
+      "Bash(ssh:*)",
+      "Bash(xxd:*)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "ccline",
+    "padding": 0
+  },
+  "MAX_THINKING_TOKENS": "10000",
+  "maxContextTokens": 200000,
+  "verbose": false
+}

@@ -1,6 +1,6 @@
 {
   "env": {
-    "ANTHROPIC_AUTH_TOKEN": "sk-WOD22e2eD1TRdw6WBkLYndoWyXVCS3ekklPlNB5kOc4aDUup",
+    "ANTHROPIC_AUTH_TOKEN": "sk-IfnzOGi3hQrGRDvHSaijWLk1z7myrCF7mznAzqjrZ4AwdEGG",
     "ANTHROPIC_BASE_URL": "https://api.lvis.lol",
     "CLAUDE_CODE_DISABLE_COST_WARNINGS": "1",
     "DISABLE_TELEMETRY": "1"

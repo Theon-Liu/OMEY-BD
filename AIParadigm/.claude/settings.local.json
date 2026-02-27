@@ -6,5 +6,9 @@
       "WebFetch(domain:www.turing.com)",
       "WebFetch(domain:r.jina.ai)"
     ]
+  },
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.lvis.lol",
+    "ANTHROPIC_AUTH_TOKEN": "sk-IfnzOGi3hQrGRDvHSaijWLk1z7myrCF7mznAzqjrZ4AwdEGG"
   }
 }
