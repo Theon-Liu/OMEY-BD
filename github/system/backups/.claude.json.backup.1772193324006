@@ -1,37 +1,37 @@
 {
-  "numStartups": 155,
+  "numStartups": 182,
   "installMethod": "native",
   "autoUpdates": false,
   "hasSeenTasksHint": true,
   "tipsHistory": {
     "new-user-warmup": 8,
     "plan-mode-for-complex-tasks": 104,
-    "terminal-setup": 148,
-    "memory-command": 143,
-    "theme-command": 148,
+    "terminal-setup": 181,
+    "memory-command": 179,
+    "theme-command": 168,
     "prompt-queue": 4,
-    "enter-to-steer-in-relatime": 148,
-    "todo-list": 148,
-    "ide-upsell-external-terminal": 116,
-    "install-github-app": 153,
-    "install-slack-app": 153,
-    "drag-and-drop-images": 153,
-    "double-esc-code-restore": 153,
-    "continue": 153,
-    "shift-tab": 155,
-    "image-paste": 148,
-    "desktop-app": 147,
-    "web-app": 148,
-    "mobile-app": 148,
+    "enter-to-steer-in-relatime": 168,
+    "todo-list": 170,
+    "ide-upsell-external-terminal": 166,
+    "install-github-app": 179,
+    "install-slack-app": 179,
+    "drag-and-drop-images": 179,
+    "double-esc-code-restore": 181,
+    "continue": 181,
+    "shift-tab": 181,
+    "image-paste": 170,
+    "desktop-app": 179,
+    "web-app": 181,
+    "mobile-app": 181,
     "default-permission-mode-config": 143,
-    "custom-agents": 145,
-    "agent-flag": 147,
-    "permissions": 151,
-    "rename-conversation": 149,
-    "custom-commands": 149,
-    "git-worktrees": 153
+    "custom-agents": 179,
+    "agent-flag": 179,
+    "permissions": 181,
+    "rename-conversation": 181,
+    "custom-commands": 181,
+    "git-worktrees": 179
   },
-  "promptQueueUseCount": 275,
+  "promptQueueUseCount": 327,
   "cachedGrowthBookFeatures": {
     "tengu_1p_event_batch_config": {
       "scheduledDelayMillis": 5000,
@@ -59,10 +59,10 @@
   "opusProMigrationComplete": true,
   "thinkingMigrationComplete": true,
   "cachedChromeExtensionInstalled": false,
-  "changelogLastFetched": 1772162049877,
+  "changelogLastFetched": 1772185308623,
   "autoUpdatesProtectedForNative": true,
   "hasCompletedOnboarding": true,
-  "lastReleaseNotesSeen": "2.1.59",
+  "lastReleaseNotesSeen": "2.1.62",
   "projects": {
     "C:/Users/24234": {
       "allowedTools": [],
@@ -132,47 +132,62 @@
         "version": null,
         "packageManager": null
       },
-      "lastCost": 0.001666,
-      "lastAPIDuration": 4807,
-      "lastAPIDurationWithoutRetries": 4806,
-      "lastToolDuration": 0,
-      "lastDuration": 62378,
-      "lastLinesAdded": 0,
-      "lastLinesRemoved": 0,
-      "lastTotalInputTokens": 601,
-      "lastTotalOutputTokens": 213,
-      "lastTotalCacheCreationInputTokens": 0,
-      "lastTotalCacheReadInputTokens": 0,
+      "lastCost": 4.376127750000005,
+      "lastAPIDuration": 1454481,
+      "lastAPIDurationWithoutRetries": 1454434,
+      "lastToolDuration": 82755,
+      "lastDuration": 2184640,
+      "lastLinesAdded": 24,
+      "lastLinesRemoved": 26,
+      "lastTotalInputTokens": 456433,
+      "lastTotalOutputTokens": 32199,
+      "lastTotalCacheCreationInputTokens": 250481,
+      "lastTotalCacheReadInputTokens": 144779,
       "lastTotalWebSearchRequests": 0,
-      "lastFpsAverage": 1.26,
-      "lastFpsLow1Pct": 13.83,
+      "lastFpsAverage": 9.24,
+      "lastFpsLow1Pct": 80.66,
       "lastModelUsage": {
         "claude-haiku-4-5-20251001": {
-          "inputTokens": 601,
-          "outputTokens": 213,
+          "inputTokens": 64542,
+          "outputTokens": 4537,
           "cacheReadInputTokens": 0,
           "cacheCreationInputTokens": 0,
           "webSearchRequests": 0,
-          "costUSD": 0.001666
+          "costUSD": 0.08722700000000003
+        },
+        "claude-opus-4-6": {
+          "inputTokens": 391891,
+          "outputTokens": 27662,
+          "cacheReadInputTokens": 144779,
+          "cacheCreationInputTokens": 250481,
+          "webSearchRequests": 0,
+          "costUSD": 4.2889007500000025
         }
       },
-      "lastSessionId": "dccc48cc-53fb-48ce-ab12-5f659b31b555",
+      "lastSessionId": "72ec1056-486c-4c73-babb-4a2ed4b02c5b",
       "hasCompletedProjectOnboarding": true,
       "lastSessionMetrics": {
-        "frame_duration_ms_count": 2,
-        "frame_duration_ms_min": 1.5774000000000115,
-        "frame_duration_ms_max": 2.1353000000000293,
-        "frame_duration_ms_avg": 1.8563500000000204,
-        "frame_duration_ms_p50": 1.8563500000000204,
-        "frame_duration_ms_p95": 2.1074050000000284,
-        "frame_duration_ms_p99": 2.1297210000000293,
-        "hook_duration_ms_count": 1,
-        "hook_duration_ms_min": 170,
-        "hook_duration_ms_max": 170,
-        "hook_duration_ms_avg": 170,
-        "hook_duration_ms_p50": 170,
-        "hook_duration_ms_p95": 170,
-        "hook_duration_ms_p99": 170
+        "frame_duration_ms_count": 15069,
+        "frame_duration_ms_min": 0.17969999997876585,
+        "frame_duration_ms_max": 51.01380000007339,
+        "frame_duration_ms_avg": 2.2177536465600465,
+        "frame_duration_ms_p50": 1.8773000000219326,
+        "frame_duration_ms_p95": 3.938180000009015,
+        "frame_duration_ms_p99": 9.59913599999039,
+        "hook_duration_ms_count": 71,
+        "hook_duration_ms_min": 0,
+        "hook_duration_ms_max": 302320,
+        "hook_duration_ms_avg": 10251.323943661971,
+        "hook_duration_ms_p50": 4,
+        "hook_duration_ms_p95": 10663.5,
+        "hook_duration_ms_p99": 301699.1,
+        "pre_tool_hook_duration_ms_count": 49,
+        "pre_tool_hook_duration_ms_min": 0,
+        "pre_tool_hook_duration_ms_max": 10709,
+        "pre_tool_hook_duration_ms_avg": 2529.061224489796,
+        "pre_tool_hook_duration_ms_p50": 1683,
+        "pre_tool_hook_duration_ms_p95": 10637.8,
+        "pre_tool_hook_duration_ms_p99": 10697.48
       }
     },
     "D:/": {
@@ -246,16 +261,16 @@
       "lastUsedAt": 1769825479874
     },
     "gh-push": {
-      "usageCount": 39,
-      "lastUsedAt": 1772153100597
+      "usageCount": 40,
+      "lastUsedAt": 1772162584835
     },
     "sync-config": {
       "usageCount": 1,
       "lastUsedAt": 1769828954995
     },
     "me-update": {
-      "usageCount": 27,
-      "lastUsedAt": 1772001198507
+      "usageCount": 31,
+      "lastUsedAt": 1772180828717
     },
     "pipeline-eval": {
       "usageCount": 1,
@@ -278,55 +293,59 @@
       "lastUsedAt": 1770696061992
     },
     "research": {
-      "usageCount": 7,
-      "lastUsedAt": 1772116174407
+      "usageCount": 14,
+      "lastUsedAt": 1772174422496
+    },
+    "extract": {
+      "usageCount": 1,
+      "lastUsedAt": 1772182731027
     }
   },
   "lastPlanModeUse": 1771936235403,
   "hasUsedBackslashReturn": true,
   "clientDataCache": {
     "data": null,
-    "timestamp": 1772162130823
+    "timestamp": 1772186156643
   },
   "showSpinnerTree": false,
   "sonnet1m45MigrationComplete": true,
   "effortCalloutDismissed": true,
   "toolUsage": {
     "Glob": {
-      "usageCount": 35,
-      "lastUsedAt": 1772156993161
+      "usageCount": 37,
+      "lastUsedAt": 1772189283370
     },
     "Read": {
-      "usageCount": 656,
-      "lastUsedAt": 1772162096008
+      "usageCount": 734,
+      "lastUsedAt": 1772192182357
     },
     "Task": {
-      "usageCount": 50,
-      "lastUsedAt": 1772119278842
+      "usageCount": 51,
+      "lastUsedAt": 1772162527575
     },
     "Bash": {
-      "usageCount": 774,
-      "lastUsedAt": 1772162076762
+      "usageCount": 1074,
+      "lastUsedAt": 1772192207682
     },
     "Write": {
-      "usageCount": 52,
-      "lastUsedAt": 1772113054607
+      "usageCount": 55,
+      "lastUsedAt": 1772189482511
     },
     "Edit": {
-      "usageCount": 408,
-      "lastUsedAt": 1772157044257
+      "usageCount": 450,
+      "lastUsedAt": 1772192197179
     },
     "WebSearch": {
-      "usageCount": 117,
-      "lastUsedAt": 1772151477840
+      "usageCount": 141,
+      "lastUsedAt": 1772174521522
     },
     "Grep": {
-      "usageCount": 76,
-      "lastUsedAt": 1772119287657
+      "usageCount": 78,
+      "lastUsedAt": 1772189464344
     },
     "WebFetch": {
-      "usageCount": 169,
-      "lastUsedAt": 1772151488767
+      "usageCount": 197,
+      "lastUsedAt": 1772177620284
     },
     "TaskCreate": {
       "usageCount": 71,
@@ -337,16 +356,16 @@
       "lastUsedAt": 1772119379862
     },
     "EnterPlanMode": {
-      "usageCount": 7,
-      "lastUsedAt": 1772119352401
+      "usageCount": 8,
+      "lastUsedAt": 1772162465299
     },
     "AskUserQuestion": {
       "usageCount": 14,
       "lastUsedAt": 1772115537008
     },
     "TaskOutput": {
-      "usageCount": 16,
-      "lastUsedAt": 1772113263214
+      "usageCount": 18,
+      "lastUsedAt": 1772172100522
     },
     "TaskList": {
       "usageCount": 3,
@@ -357,8 +376,12 @@
       "lastUsedAt": 1772084511939
     },
     "Skill": {
+      "usageCount": 2,
+      "lastUsedAt": 1772173099484
+    },
+    "ExitPlanMode": {
       "usageCount": 1,
-      "lastUsedAt": 1772084327482
+      "lastUsedAt": 1772162700061
     }
   }
 }
