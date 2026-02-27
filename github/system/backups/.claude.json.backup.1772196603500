@@ -31,7 +31,7 @@
     "custom-commands": 181,
     "git-worktrees": 179
   },
-  "promptQueueUseCount": 327,
+  "promptQueueUseCount": 333,
   "cachedGrowthBookFeatures": {
     "tengu_1p_event_batch_config": {
       "scheduledDelayMillis": 5000,
@@ -261,8 +261,8 @@
       "lastUsedAt": 1769825479874
     },
     "gh-push": {
-      "usageCount": 40,
-      "lastUsedAt": 1772162584835
+      "usageCount": 41,
+      "lastUsedAt": 1772193332500
     },
     "sync-config": {
       "usageCount": 1,
@@ -293,8 +293,8 @@
       "lastUsedAt": 1770696061992
     },
     "research": {
-      "usageCount": 14,
-      "lastUsedAt": 1772174422496
+      "usageCount": 16,
+      "lastUsedAt": 1772195955991
     },
     "extract": {
       "usageCount": 1,
@@ -316,24 +316,24 @@
       "lastUsedAt": 1772189283370
     },
     "Read": {
-      "usageCount": 730,
-      "lastUsedAt": 1772190169340
+      "usageCount": 743,
+      "lastUsedAt": 1772196426041
     },
     "Task": {
       "usageCount": 51,
       "lastUsedAt": 1772162527575
     },
     "Bash": {
-      "usageCount": 1072,
-      "lastUsedAt": 1772190588885
+      "usageCount": 1122,
+      "lastUsedAt": 1772196561714
     },
     "Write": {
       "usageCount": 55,
       "lastUsedAt": 1772189482511
     },
     "Edit": {
-      "usageCount": 446,
-      "lastUsedAt": 1772190231215
+      "usageCount": 462,
+      "lastUsedAt": 1772196473594
     },
     "WebSearch": {
       "usageCount": 141,
@@ -344,8 +344,8 @@
       "lastUsedAt": 1772189464344
     },
     "WebFetch": {
-      "usageCount": 197,
-      "lastUsedAt": 1772177620284
+      "usageCount": 200,
+      "lastUsedAt": 1772195561921
     },
     "TaskCreate": {
       "usageCount": 71,
