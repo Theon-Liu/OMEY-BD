@@ -324,6 +324,8 @@ class GroupFlowUIA:
                             if rect.width() > 0 and rect.height() > 0:
                                 found_buttons.append(name)
                                 print(f"[拉群]   发现按钮: {name} | {ctrl_type}")
+                    except:
+                        pass
             except:
                 pass
 
