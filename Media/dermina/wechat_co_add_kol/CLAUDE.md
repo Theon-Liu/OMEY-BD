@@ -13,9 +13,13 @@
   ├── 联系人详情（获取客户信息）
   └── Token 缓存（进程内，7200s 有效期）
 
-pyautogui GUI 自动化（API 覆盖不到的操作）
-  ├── 加好友（搜索手机号 → 发送申请）
-  └── 拉群（搜索好友 → 邀请入群 → 发送话术）
+GUI 自动化（API 覆盖不到的操作）
+  ├── UIA 方案（推荐）：pywinauto 控件定位，稳定可靠
+  │   ├── step1_uia：加好友流程
+  │   └── step3_uia：拉群+话术流程
+  └── 图像方案（备用）：pyautogui + OpenCV 模板匹配
+      ├── step1：加好友流程
+      └── step3：拉群流程
 
 飞书多维表格 API
   ├── 读取待申请手机号（Step1 数据源）
@@ -24,14 +28,14 @@ pyautogui GUI 自动化（API 覆盖不到的操作）
   ├── 读取话术文字 + 下载附件（Step3）
   └── FeishuClient 统一封装
 
-OpenCV 模板匹配
+OpenCV 模板匹配（图像方案使用）
   ├── 两阶段自适应缩放（粗扫 0.5~4.0 + 细搜 ±0.5）
   ├── 灰度回退（彩色失败自动转灰度匹配）
   ├── color_only 模式（禁用灰度回退，靠颜色区分相似模板）
   └── 缩放比例缓存（首次锁定，会话内复用）
 ```
 
-**原则**：能用 API 就不用 GUI，GUI 只补 API 的盲区。
+**原则**：能用 API 就不用 GUI，GUI 优先用 UIA 控件定位，图像匹配作为备用。
 
 ## 项目分步
 
@@ -91,6 +95,10 @@ OpenCV 模板匹配
 22. `_update.bat` 编码问题：bat 文件用 GBK 编码写入，但 `chcp 65001` 把 cmd 切到 UTF-8 模式，导致中文路径（如"达播SOP"）乱码。修复：移除 `chcp 65001`，保持 GBK 编码一致
 23. 客户 125% DPI（1920x1080 + DPI 120）下模板匹配分数普遍偏低（0.76~0.88），自适应缩放解决尺寸差异但无法消除 DPI 渲染差异（抗锯齿、字体渲染）。所有默认阈值从 0.8 降到 0.6
 24. Step2 盲分配问题：原逻辑把无待检测记录的新好友直接加入基线表，导致程序重启后检测不到已通过的好友。修复：(1) 获取企微 `add_time` 排序新好友；(2) 飞书"已申请"改为秒级时间戳排序待检测记录；(3) 按时间顺序一一匹配；(4) 无法匹配的新好友不再加入基线，等下次轮询继续尝试
+25. **UIA 模块打包缺失**：配置 `use_uia: true` 和代码逻辑都正确，但打包后 `step1_uia` 和 `step3_uia` 目录未被包含，导致运行时导入失败回退到图像方案。根因：`--hidden-import` 只能导入 Python 模块，不能打包目录。修复：build.bat 添加 `--add-data "%ROOT%\step1_uia;step1_uia"` 和 `--add-data "%ROOT%\step3_uia;step3_uia"`。**教训**：打包后问题优先检查打包输出文件结构，而非反复修改代码添加日志
+26. **Step3 UIA 控件名错误**：进入聊天窗口后无法点击邀请入群按钮。根因：代码查找 `create_group_btn`/`invite_btn`/`group_btn` 均不存在，实际控件名为 `add_user_button`（Tree 类型）。修复：通过 UIA 调试工具扫描控件树，确认正确控件名并更新代码。同时改进错误提示，明确告知用户需要启动企业微信
+27. **Step3 完成按钮和 hotkey 错误**：(1) 选择成员后无法点击"完成"按钮，实际控件名为 `okbtn`（Tree 类型）而非 `confirm_btn`；(2) `_hotkey('ctrl', 'a')` 报错 `ord() expected a character, but string of length 4 found`，根因是 `key_map.get()` 的默认值逻辑有缺陷。修复：(1) 通过测试脚本确认控件名为 `okbtn`；(2) 改进 `_hotkey` 方法，添加长度检查和明确的键映射
+28. **Step3 完成按钮在独立弹窗中**："发起群聊"是独立窗口（`weWorkSelectUser`），不是主窗口子控件。控件树需要激活才能暴露（点击窗口或用影刀识别）。修复：(1) 添加 `_get_popup_window` 方法查找并激活弹窗；(2) 在弹窗中查找 `okbtn` 并点击；(3) 添加详细错误提示和控件扫描；(4) 改进 UIA 调试功能，扫描主窗口和弹窗，所有控件写入日志文件，前端只显示摘要和缺失的关键控件
 
 ## 统一入口 GUI
 
@@ -132,6 +140,9 @@ wechat_co_add_kol/
 │   ├── window.py          # 窗口管理（mss 截图、DPI 感知）
 │   ├── templates/         # UI 模板图片
 │   └── TECHNICAL.md       # Step1 技术文档
+├── step1_uia/             # 自动加好友（UIA 控件定位版）
+│   ├── flow.py            # WeComFlowUIA 类
+│   └── TECHNICAL.md       # Step1 UIA 技术文档
 ├── step2/                 # 检测好友通过（API 轮询 + 飞书字段）
 │   ├── poll_contacts.py   # PollService 类（飞书字段驱动）
 │   └── TECHNICAL.md       # Step2 技术文档
@@ -140,6 +151,9 @@ wechat_co_add_kol/
 │   ├── feishu.py          # 飞书话术读取模块
 │   ├── templates/         # UI 模板图片
 │   └── TECHNICAL.md       # Step3 技术文档
+├── step3_uia/             # 自动拉群（UIA 控件定位版）
+│   ├── flow.py            # GroupFlowUIA 类
+│   └── TECHNICAL.md       # Step3 UIA 技术文档
 ├── package/               # 打包配置
 │   └── build.bat          # PyInstaller 打包脚本
 ├── exe/                   # 打包输出（wecom_bot.exe + config.yaml + 操作手册.md）
@@ -176,3 +190,4 @@ wechat_co_add_kol/
 - [x] cv2.imread 中文路径修复（np.fromfile + cv2.imdecode）
 - [x] 125% DPI 模板匹配阈值调优（默认 0.8 → 0.6）
 - [x] _update.bat 编码修复（移除 chcp 65001）
+- [x] UIA 模块打包修复（添加 --add-data 包含 step1_uia 和 step3_uia 目录）

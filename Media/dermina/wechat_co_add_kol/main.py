@@ -23,15 +23,43 @@ except Exception:
 # frozen (PyInstaller) 兼容
 if getattr(sys, 'frozen', False):
     ROOT = Path(sys.executable).parent
+    INTERNAL = ROOT / "_internal"
 else:
     ROOT = Path(__file__).parent
+    INTERNAL = ROOT
 
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "step1"))
+sys.path.insert(0, str(INTERNAL))
+sys.path.insert(0, str(INTERNAL / "step1"))  # step1/flow.py 包含 WeComFlow
+# step1_uia 和 step3_uia 用完整包名导入，不需要加入 sys.path
+
+# 记录导入错误到文件
+_import_errors = []
 
 if getattr(sys, 'frozen', False):
     # PyInstaller frozen 模式：模块已打包，直接 import
     from flow import WeComFlow
+    # 检查 step3_uia 目录是否存在
+    _step3_uia_dir = Path(sys.executable).parent / "_internal" / "step3_uia"
+    _import_errors.append(f"step3_uia dir exists: {_step3_uia_dir.exists()}, path: {_step3_uia_dir}")
+    if _step3_uia_dir.exists():
+        _import_errors.append(f"step3_uia contents: {list(_step3_uia_dir.glob('*'))}")
+    # Step1 UIA 版本
+    try:
+        from step1_uia.flow import WeComFlowUIA
+        _import_errors.append(f"WeComFlowUIA 导入成功: {WeComFlowUIA}")
+    except Exception as e:
+        import traceback
+        _import_errors.append(f"Step1 UIA 导入失败: {type(e).__name__}: {e}")
+        WeComFlowUIA = None
+    # Step3 UIA 版本
+    try:
+        from step3_uia.flow import GroupFlowUIA
+        _import_errors.append(f"GroupFlowUIA 导入成功: {GroupFlowUIA}")
+    except Exception as e:
+        import traceback
+        _import_errors.append(f"Step3 UIA 导入失败: {type(e).__name__}: {e}")
+        GroupFlowUIA = None
 else:
     # 源码模式：用文件路径加载避免 step1/flow 和 step3/flow 冲突
     import importlib.util
@@ -45,6 +73,22 @@ else:
     _step1_flow = _import_from(
         "step1_flow", ROOT / "step1" / "flow.py")
     WeComFlow = _step1_flow.WeComFlow
+
+    # UIA 版本
+    try:
+        _step1_uia_flow = _import_from(
+            "step1_uia_flow", ROOT / "step1_uia" / "flow.py")
+        WeComFlowUIA = _step1_uia_flow.WeComFlowUIA
+    except Exception:
+        WeComFlowUIA = None
+
+    # Step3 UIA 版本
+    try:
+        _step3_uia_flow = _import_from(
+            "step3_uia_flow", ROOT / "step3_uia" / "flow.py")
+        GroupFlowUIA = _step3_uia_flow.GroupFlowUIA
+    except Exception:
+        GroupFlowUIA = None
 
 from feishu_client import FeishuClient
 from step2.poll_contacts import PollService, IPNotWhitelistedError
@@ -101,6 +145,11 @@ logger.info(f"Python {sys.version}")
 logger.info(f"ROOT: {ROOT}")
 logger.info(f"frozen: {getattr(sys, 'frozen', False)}")
 logger.info(f"日志文件: {_log_file}")
+
+# 记录导入错误
+if _import_errors:
+    for _err in _import_errors:
+        logger.warning(f"[导入失败] {_err}")
 
 # 屏幕 & DPI
 try:
@@ -250,6 +299,8 @@ class MainApp:
         self.reporter = Reporter(self.config, ROOT, log_func=self._log)
         ttk.Button(ctrl, text="报告问题",
                    command=self._report_issue).pack(side=tk.RIGHT, padx=2)
+        ttk.Button(ctrl, text="UIA调试",
+                   command=self._debug_uia).pack(side=tk.RIGHT, padx=2)
 
         # === Step1 加好友（从飞书读取） ===
         f1 = ttk.LabelFrame(main, text="Step1 加好友（飞书）", padding=10)
@@ -449,7 +500,14 @@ class MainApp:
 
     def _ensure_wecom_flow(self):
         if not self.wecom_flow:
-            self.wecom_flow = WeComFlow(self.config)
+            # 根据配置选择 UIA 或图像匹配方案
+            use_uia = self.config.get('wecom', {}).get('use_uia', False)
+            if use_uia and WeComFlowUIA:
+                self._log("[Step1] 使用 UIA 控件定位方案")
+                self.wecom_flow = WeComFlowUIA(self.config)
+            else:
+                self._log("[Step1] 使用图像匹配方案")
+                self.wecom_flow = WeComFlow(self.config)
 
     def _run_step1(self):
         """一键执行 Step1: 读取飞书 → 批量添加"""
@@ -540,7 +598,11 @@ class MainApp:
                         rec['app_token'], rec['table_id'],
                         rec['record_id'], uid)
                 else:
-                    self._log(f"  失败: {name}")
+                    # 显示具体错误信息
+                    error_msg = ''
+                    if hasattr(self.wecom_flow, 'last_error') and self.wecom_flow.last_error:
+                        error_msg = f" ({self.wecom_flow.last_error})"
+                    self._log(f"  失败: {name}{error_msg}")
             except Exception as e:
                 self._log_exception("Step1 添加好友", e)
         self.running_batch = False
@@ -679,7 +741,15 @@ class MainApp:
     def _run_group_sync(self):
         """持续监听飞书待拉群记录"""
         if not self.group_flow:
-            self.group_flow = GroupFlow(self.config)
+            # 根据配置选择 UIA 或图像方案
+            use_uia = self.config.get('wecom', {}).get('use_uia', False)
+            self._log(f"[Step3] use_uia={use_uia}, GroupFlowUIA={GroupFlowUIA}")
+            if use_uia and GroupFlowUIA:
+                self._log("[Step3] 使用 UIA 控件定位方案")
+                self.group_flow = GroupFlowUIA(self.config)
+            else:
+                self._log("[Step3] 使用图像匹配方案")
+                self.group_flow = GroupFlow(self.config)
         self.group_flow.stopped = False
         interval = self.config.get(
             'group', {}).get('poll_interval', 30)
@@ -885,6 +955,142 @@ class MainApp:
         else:
             self.root.after(0, lambda: messagebox.showerror(
                 "报告问题", "发送失败，请检查网络或联系开发者"))
+
+    # ========== UIA 调试 ==========
+
+    def _debug_uia(self):
+        """扫描企业微信 UIA 控件树，输出到日志"""
+        self._log("[UIA调试] 开始扫描...")
+        threading.Thread(target=self._debug_uia_sync, daemon=True).start()
+
+    def _debug_uia_sync(self):
+        import ctypes
+        import win32gui
+        try:
+            from pywinauto import Application
+        except ImportError:
+            self._log("[UIA调试] pywinauto 未安装")
+            return
+
+        # 1. 找企业微信主窗口
+        hwnd = win32gui.FindWindow('WeWorkWindow', None)
+        if not hwnd:
+            self._log("[UIA调试] 未找到企业微信窗口")
+            return
+
+        rect = win32gui.GetWindowRect(hwnd)
+        logger.info(f"[UIA调试] 企业微信主窗口 hwnd={hwnd}, 位置={rect}")
+
+        # 2. 激活窗口
+        user32 = ctypes.windll.user32
+        user32.ShowWindow(hwnd, 9)
+        user32.BringWindowToTop(hwnd)
+        user32.keybd_event(0x12, 0, 0, 0)
+        user32.keybd_event(0x12, 0, 2, 0)
+        user32.SetForegroundWindow(hwnd)
+        time.sleep(0.5)
+
+        # 点击窗口中心
+        cx = (rect[0] + rect[2]) // 2
+        cy = (rect[1] + rect[3]) // 2
+        user32.SetCursorPos(cx, cy)
+        user32.mouse_event(2, 0, 0, 0, 0)
+        user32.mouse_event(4, 0, 0, 0, 0)
+        time.sleep(1)
+
+        # 3. 连接主窗口 UIA
+        try:
+            app = Application(backend='uia').connect(handle=hwnd)
+            win = app.window(handle=hwnd)
+        except Exception as e:
+            self._log(f"[UIA调试] 连接主窗口失败: {e}")
+            return
+
+        # 4. 扫描主窗口控件
+        main_controls = []
+        for ctrl in win.iter_descendants():
+            try:
+                name = ctrl.element_info.name
+                ctype = ctrl.element_info.control_type
+                r = ctrl.rectangle()
+                if name:
+                    main_controls.append((name, ctype, f"({r.left},{r.top},{r.right},{r.bottom})"))
+                    # 所有控件写入日志文件
+                    logger.debug(f"[UIA主窗口] {name} | {ctype} | ({r.left},{r.top},{r.right},{r.bottom})")
+            except:
+                pass
+
+        # 5. 查找"发起群聊"弹窗
+        dialog_hwnd = win32gui.FindWindow('weWorkSelectUser', None)
+        dialog_controls = []
+        if dialog_hwnd:
+            logger.info(f"[UIA调试] 发起群聊弹窗 hwnd={dialog_hwnd}")
+            # 激活弹窗
+            user32.ShowWindow(dialog_hwnd, 9)
+            user32.SetForegroundWindow(dialog_hwnd)
+            time.sleep(0.5)
+
+            # 点击弹窗中心触发控件树暴露
+            dialog_rect = win32gui.GetWindowRect(dialog_hwnd)
+            dcx = (dialog_rect[0] + dialog_rect[2]) // 2
+            dcy = (dialog_rect[1] + dialog_rect[3]) // 2
+            user32.SetCursorPos(dcx, dcy)
+            user32.mouse_event(2, 0, 0, 0, 0)
+            user32.mouse_event(4, 0, 0, 0, 0)
+            time.sleep(1)
+
+            try:
+                dialog_app = Application(backend='uia').connect(handle=dialog_hwnd)
+                dialog_win = dialog_app.window(handle=dialog_hwnd)
+
+                for ctrl in dialog_win.descendants():
+                    try:
+                        name = ctrl.element_info.name
+                        ctype = ctrl.element_info.control_type
+                        r = ctrl.rectangle()
+                        if name:
+                            dialog_controls.append((name, ctype, f"({r.left},{r.top},{r.right},{r.bottom})"))
+                            # 所有控件写入日志文件
+                            logger.debug(f"[UIA弹窗] {name} | {ctype} | ({r.left},{r.top},{r.right},{r.bottom})")
+                    except:
+                        pass
+            except Exception as e:
+                logger.error(f"[UIA调试] 连接弹窗失败: {e}")
+        else:
+            logger.info("[UIA调试] 未找到发起群聊弹窗")
+
+        # 6. 前端显示摘要
+        self._log(f"[UIA调试] 主窗口控件数: {len(main_controls)}")
+        if dialog_controls:
+            self._log(f"[UIA调试] 弹窗控件数: {len(dialog_controls)}")
+
+        # 7. 检查关键控件是否存在
+        all_controls = main_controls + dialog_controls
+        all_names = [name.lower() for name, _, _ in all_controls]
+
+        required_controls = {
+            'con_op': '消息按钮',
+            'searchedit': '搜索框',
+            'add_user_button': '邀请入群按钮',
+            'okbtn': '完成按钮',
+            'cancelbtn': '取消按钮'
+        }
+
+        missing = []
+        found = []
+        for ctrl_name, desc in required_controls.items():
+            if ctrl_name.lower() in all_names:
+                found.append(f"{desc}({ctrl_name})")
+            else:
+                missing.append(f"{desc}({ctrl_name})")
+
+        if found:
+            self._log(f"[UIA调试] 已找到: {', '.join(found)}")
+        if missing:
+            self._log(f"[UIA调试] 缺失: {', '.join(missing)}")
+            self._log("[UIA调试] 提示: 缺失的控件可能需要手动触发暴露（点击窗口/使用影刀识别）")
+
+        self._log("[UIA调试] 扫描完成，详细日志已写入 logs/wecom_bot.log")
 
     def run(self):
         # Step2 启动时自动开始轮询

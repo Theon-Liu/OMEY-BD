@@ -19,24 +19,36 @@ if exist "%ROOT%\build" rmdir /s /q "%ROOT%\build"
 if exist "%ROOT%\dist" rmdir /s /q "%ROOT%\dist"
 
 echo Building ...
+REM 注意：--hidden-import 只能导入 Python 模块，不能打包整个目录
+REM step1_uia 和 step3_uia 必须用 --add-data 显式添加，否则打包后目录不存在导致导入失败
 python -m PyInstaller --noconfirm --name wecom_bot --windowed ^
     --paths "%ROOT%" ^
     --paths "%ROOT%\step1" ^
+    --paths "%ROOT%\step1_uia" ^
     --paths "%ROOT%\step2" ^
     --paths "%ROOT%\step3" ^
+    --paths "%ROOT%\step3_uia" ^
     --add-data "%ROOT%\step1\templates;step1\templates" ^
     --add-data "%ROOT%\step3\templates;step3\templates" ^
+    --add-data "%ROOT%\step1_uia;step1_uia" ^
+    --add-data "%ROOT%\step3_uia;step3_uia" ^
     --hidden-import yaml --hidden-import requests ^
     --hidden-import certifi ^
     --hidden-import cv2 --hidden-import numpy ^
     --hidden-import pyautogui --hidden-import pyperclip ^
     --hidden-import mss --hidden-import PIL ^
     --hidden-import win32gui --hidden-import win32con ^
+    --hidden-import win32api ^
+    --hidden-import pywinauto ^
+    --hidden-import pywinauto.application ^
+    --hidden-import pywinauto.controls.uiawrapper ^
     --hidden-import feishu_client --hidden-import flow ^
     --hidden-import actions --hidden-import window ^
+    --hidden-import step1_uia --hidden-import step1_uia.flow ^
     --hidden-import step2 --hidden-import step2.poll_contacts ^
     --hidden-import step3 --hidden-import step3.flow ^
     --hidden-import step3.feishu ^
+    --hidden-import step3_uia --hidden-import step3_uia.flow ^
     --hidden-import updater ^
     --hidden-import reporter ^
     --hidden-import winocr ^
