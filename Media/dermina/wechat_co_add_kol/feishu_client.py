@@ -288,9 +288,12 @@ class FeishuClient:
                 continue
             name = self._text_val(
                 fields.get("达人名称", ""))
+            search_name = self._text_val(
+                fields.get("搜索昵称", ""))
             results.append({
                 "record_id": item["record_id"],
                 "name": name,
+                "search_name": search_name,
                 "applied_time": applied,
                 "app_token": app_token,
                 "table_id": table_id,
